@@ -1,0 +1,22 @@
+# AppUserMergeCelRule
+
+A rule that matches when both CEL expressions produce the same key. Each expression
+ reads the variable `account` and returns a string or a list of strings; an empty key
+ never matches.
+
+## Example Usage
+
+```typescript
+import { AppUserMergeCelRule } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: AppUserMergeCelRule = {};
+```
+
+## Fields
+
+| Field                                                                                                                                                                    | Type                                                                                                                                                                     | Required                                                                                                                                                                 | Description                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `description`                                                                                                                                                            | *string*                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                       | Optional. What the rule is for. Empty in AppUserSourceReasonRuleMatch.                                                                                                   |
+| `displayName`                                                                                                                                                            | *string*                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                       | The rule's name, shown in the rules list. Unique among the app's rules, ignoring case.<br/> Empty for rules saved before names existed, and in AppUserSourceReasonRuleMatch. |
+| `existingAppUserKeyCel`                                                                                                                                                  | *string*                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                       | The expression evaluated against each existing account. Required.                                                                                                        |
+| `incomingKeyCel`                                                                                                                                                         | *string*                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                       | The expression evaluated against the incoming account record.                                                                                                            |

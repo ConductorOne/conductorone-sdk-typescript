@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,6 +19,13 @@ export type SystemLogServiceListEventsResponse = {
    * The nextPageToken field.
    */
   nextPageToken?: string | undefined;
+  /**
+   * Resume polling from this position, including after an empty page.
+   *
+   * @remarks
+   *  Unlike next_page_token, this does not indicate more results in this traversal.
+   */
+  pollingCheckpoint?: string | undefined;
 };
 
 /** @internal */
@@ -26,10 +33,13 @@ export const SystemLogServiceListEventsResponse$inboundSchema: z.ZodType<
   SystemLogServiceListEventsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  list: z.nullable(z.array(z.record(z.any()))).optional(),
-  nextPageToken: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    list: z.nullable(z.array(z.record(z.any()))).optional(),
+    nextPageToken: z.string().optional(),
+    pollingCheckpoint: z.string().optional(),
+  })
+);
 
 export function systemLogServiceListEventsResponseFromJSON(
   jsonString: string,

@@ -29,9 +29,12 @@ import { Result } from "../sdk/types/fp.js";
  * List Usable Edges
  *
  * @remarks
- * List connection targets the calling person can currently use, without
- *  administrative configuration. Supports the person's own human session
- *  and device DPoP session; service principals are refused.
+ * List connection targets, including live inference routes, the calling
+ *  person can currently use, without administrative configuration. Accepts
+ *  any API token acting for an enabled human user, whatever flow issued it
+ *  (browser login, device, OAuth client, or personal client credentials);
+ *  grants are evaluated as that person's own session. Service principals and
+ *  other non-human users are refused. Listing grants nothing.
  */
 export function edgeListUsableEdges(
   client: ConductoroneSDKTypescriptCore,
