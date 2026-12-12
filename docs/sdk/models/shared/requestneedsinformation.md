@@ -1,0 +1,18 @@
+# RequestNeedsInformation
+
+A request waiting for information from the caller.
+
+## Example Usage
+
+```typescript
+import { RequestNeedsInformation } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: RequestNeedsInformation = {};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                              | Type                                                                                                                                                                                               | Required                                                                                                                                                                                           | Description                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `form`                                                                                                                                                                                             | [shared.RequestSchemaForm](../../../sdk/models/shared/requestschemaform.md)                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                 | N/A                                                                                                                                                                                                |
+| `stepId`                                                                                                                                                                                           | *string*                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                 | The policy step ID. Send it back when submitting; it is checked against the current step before submission, but the submission applies to the step that is current when ConductorOne processes it. |

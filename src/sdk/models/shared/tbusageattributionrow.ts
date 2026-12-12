@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -33,6 +33,10 @@ export type TBUsageAttributionRow = {
    */
   cacheWriteTokens?: string | undefined;
   /**
+   * Logical requests cancelled by the client.
+   */
+  cancelledRequestCount?: string | undefined;
+  /**
    * List-price estimate for observed usage in this group, in nano-USD.
    *
    * @remarks
@@ -48,6 +52,10 @@ export type TBUsageAttributionRow = {
    *  logical-request dimensions (not PROVIDER, MODEL or CALL_ROLE).
    */
   deniedRequestCount?: string | undefined;
+  /**
+   * Logical requests that failed without a policy denial or client cancellation.
+   */
+  failedRequestCount?: string | undefined;
   /**
    * PROVIDER and MODEL values include only provider-reported per-attempt usage.
    */
@@ -84,6 +92,10 @@ export type TBUsageAttributionRow = {
    */
   judgeOutputTokens?: string | undefined;
   /**
+   * Judge attempts with observed usage but no list price for the served model.
+   */
+  judgeUnpricedAttemptCount?: string | undefined;
+  /**
    * Provider attempts with contact started but no observed token usage.
    *
    * @remarks
@@ -97,6 +109,13 @@ export type TBUsageAttributionRow = {
    *  Parent counters include these children; do not sum both for scope totals.
    */
   modelBreakdown?: Array<TBUsageAttributionModelRow> | null | undefined;
+  /**
+   * Recorded root inference flows by outcome class for this group. On model
+   *
+   * @remarks
+   *  rows this is separate from request_count, which counts provider attempts.
+   */
+  outcomeCounts?: { [k: string]: string } | undefined;
   /**
    * The outputTokens field.
    */
@@ -128,26 +147,33 @@ export const TBUsageAttributionRow$inboundSchema: z.ZodType<
   TBUsageAttributionRow,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attributionId: z.string().optional(),
-  cacheReadTokens: z.string().optional(),
-  cacheWriteTokens: z.string().optional(),
-  costNanoUsd: z.string().transform(v => parseInt(v, 10)).optional(),
-  deniedRequestCount: z.string().optional(),
-  inputTokens: z.string().optional(),
-  judgeAttemptCount: z.string().optional(),
-  judgeCostNanoUsd: z.string().transform(v => parseInt(v, 10)).optional(),
-  judgeInputTokens: z.string().optional(),
-  judgeMissingUsageCount: z.string().optional(),
-  judgeOutputTokens: z.string().optional(),
-  missingUsageCallCount: z.string().optional(),
-  modelBreakdown: z.nullable(z.array(TBUsageAttributionModelRow$inboundSchema))
-    .optional(),
-  outputTokens: z.string().optional(),
-  requestCount: z.string().optional(),
-  retryAttemptCount: z.string().optional(),
-  unpricedRequestCount: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attributionId: z.string().optional(),
+    cacheReadTokens: z.string().optional(),
+    cacheWriteTokens: z.string().optional(),
+    cancelledRequestCount: z.string().optional(),
+    costNanoUsd: z.string().transform(v => parseInt(v, 10)).optional(),
+    deniedRequestCount: z.string().optional(),
+    failedRequestCount: z.string().optional(),
+    inputTokens: z.string().optional(),
+    judgeAttemptCount: z.string().optional(),
+    judgeCostNanoUsd: z.string().transform(v => parseInt(v, 10)).optional(),
+    judgeInputTokens: z.string().optional(),
+    judgeMissingUsageCount: z.string().optional(),
+    judgeOutputTokens: z.string().optional(),
+    judgeUnpricedAttemptCount: z.string().optional(),
+    missingUsageCallCount: z.string().optional(),
+    modelBreakdown: z.nullable(
+      z.array(TBUsageAttributionModelRow$inboundSchema),
+    ).optional(),
+    outcomeCounts: z.record(z.string()).optional(),
+    outputTokens: z.string().optional(),
+    requestCount: z.string().optional(),
+    retryAttemptCount: z.string().optional(),
+    unpricedRequestCount: z.string().optional(),
+  })
+);
 
 export function tbUsageAttributionRowFromJSON(
   jsonString: string,

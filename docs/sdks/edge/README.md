@@ -6,6 +6,7 @@
 
 * [list](#list) - List
 * [create](#create) - Create
+* [refreshInferenceModelDiscovery](#refreshinferencemodeldiscovery) - Refresh Inference Model Discovery
 * [delete](#delete) - Delete
 * [get](#get) - Get
 * [update](#update) - Update
@@ -18,6 +19,7 @@
 * [listEgressTrafficEvents](#listegresstrafficevents) - List Egress Traffic Events
 * [getEgressTrafficSummary](#getegresstrafficsummary) - Get Egress Traffic Summary
 * [getEgressTrafficEvent](#getegresstrafficevent) - Get Egress Traffic Event
+* [getInferenceHealth](#getinferencehealth) - Get Inference Health
 * [listInferenceTopAgents](#listinferencetopagents) - List Inference Top Agents
 * [listInferenceTopTools](#listinferencetoptools) - List Inference Top Tools
 * [listInferenceTrafficEvents](#listinferencetrafficevents) - List Inference Traffic Events
@@ -25,6 +27,7 @@
 * [getInferenceUsageAttribution](#getinferenceusageattribution) - Get Inference Usage Attribution
 * [checkInferenceVaultAccess](#checkinferencevaultaccess) - Check Inference Vault Access
 * [getPublicTrust](#getpublictrust) - Get Public Trust
+* [checkVaultAccess](#checkvaultaccess) - Check Vault Access
 * [listInferenceRoutes](#listinferenceroutes) - List Inference Routes
 * [listAuditAttestationKeys](#listauditattestationkeys) - List Audit Attestation Keys
 * [listAuditAttestationManifests](#listauditattestationmanifests) - List Audit Attestation Manifests
@@ -198,6 +201,87 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## refreshInferenceModelDiscovery
+
+RefreshInferenceModelDiscovery requests updated model suggestions for an Edge's saved inference configuration.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="c1.api.edge.v1.EdgeService.RefreshInferenceModelDiscovery" method="post" path="/api/v1/apps/{app_id}/edges/{edge_id}/inference/model-discovery/refresh" -->
+```typescript
+import { ConductoroneSDKTypescript } from "conductorone-sdk-typescript";
+
+const conductoroneSDKTypescript = new ConductoroneSDKTypescript({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const result = await conductoroneSDKTypescript.edge.refreshInferenceModelDiscovery({
+    appId: "<id>",
+    edgeId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ConductoroneSDKTypescriptCore } from "conductorone-sdk-typescript/core.js";
+import { edgeRefreshInferenceModelDiscovery } from "conductorone-sdk-typescript/funcs/edgeRefreshInferenceModelDiscovery.js";
+
+// Use `ConductoroneSDKTypescriptCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const conductoroneSDKTypescript = new ConductoroneSDKTypescriptCore({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const res = await edgeRefreshInferenceModelDiscovery(conductoroneSDKTypescript, {
+    appId: "<id>",
+    edgeId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("edgeRefreshInferenceModelDiscovery failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.C1ApiEdgeV1EdgeServiceRefreshInferenceModelDiscoveryRequest](../../sdk/models/operations/c1apiedgev1edgeservicerefreshinferencemodeldiscoveryrequest.md)           | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.C1ApiEdgeV1EdgeServiceRefreshInferenceModelDiscoveryResponse](../../sdk/models/operations/c1apiedgev1edgeservicerefreshinferencemodeldiscoveryresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## delete
 
 Delete an Edge and its associated entitlements. New egress requests are
@@ -363,7 +447,7 @@ run();
 
 ## update
 
-Update edits an Edge's mode, credential injections, or inference route via update_mask.
+Update an Edge's hosting, egress policy, required checks, credentials, or inference routes via update_mask.
 
 ### Example Usage
 
@@ -1178,6 +1262,89 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## getInferenceHealth
+
+Summarizes inference request failures for this Edge in the requested time window:
+ the callers with the most failed requests, the requested models that could not be
+ routed, and per-route request, failure, latency and escalation figures.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="c1.api.edge.v1.EdgeService.GetInferenceHealth" method="get" path="/api/v1/apps/{app_id}/edges/{id}/inference/health" -->
+```typescript
+import { ConductoroneSDKTypescript } from "conductorone-sdk-typescript";
+
+const conductoroneSDKTypescript = new ConductoroneSDKTypescript({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const result = await conductoroneSDKTypescript.edge.getInferenceHealth({
+    appId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ConductoroneSDKTypescriptCore } from "conductorone-sdk-typescript/core.js";
+import { edgeGetInferenceHealth } from "conductorone-sdk-typescript/funcs/edgeGetInferenceHealth.js";
+
+// Use `ConductoroneSDKTypescriptCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const conductoroneSDKTypescript = new ConductoroneSDKTypescriptCore({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const res = await edgeGetInferenceHealth(conductoroneSDKTypescript, {
+    appId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("edgeGetInferenceHealth failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.C1ApiEdgeV1EdgeServiceGetInferenceHealthRequest](../../sdk/models/operations/c1apiedgev1edgeservicegetinferencehealthrequest.md)                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.C1ApiEdgeV1EdgeServiceGetInferenceHealthResponse](../../sdk/models/operations/c1apiedgev1edgeservicegetinferencehealthresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listInferenceTopAgents
 
 Lists agents ranked by inference request count for this Edge in the requested time window.
@@ -1741,6 +1908,88 @@ run();
 ### Response
 
 **Promise\<[operations.C1ApiEdgeV1EdgeServiceGetPublicTrustResponse](../../sdk/models/operations/c1apiedgev1edgeservicegetpublictrustresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## checkVaultAccess
+
+CheckVaultAccess reports whether the bound Edge runtime holds a Vault's
+ OpenSecret entitlement. It does not grant access or read a secret.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="c1.api.edge.v1.EdgeService.CheckVaultAccess" method="get" path="/api/v1/apps/{app_id}/edges/{id}/vault-access" -->
+```typescript
+import { ConductoroneSDKTypescript } from "conductorone-sdk-typescript";
+
+const conductoroneSDKTypescript = new ConductoroneSDKTypescript({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const result = await conductoroneSDKTypescript.edge.checkVaultAccess({
+    appId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ConductoroneSDKTypescriptCore } from "conductorone-sdk-typescript/core.js";
+import { edgeCheckVaultAccess } from "conductorone-sdk-typescript/funcs/edgeCheckVaultAccess.js";
+
+// Use `ConductoroneSDKTypescriptCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const conductoroneSDKTypescript = new ConductoroneSDKTypescriptCore({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const res = await edgeCheckVaultAccess(conductoroneSDKTypescript, {
+    appId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("edgeCheckVaultAccess failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.C1ApiEdgeV1EdgeServiceCheckVaultAccessRequest](../../sdk/models/operations/c1apiedgev1edgeservicecheckvaultaccessrequest.md)                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.C1ApiEdgeV1EdgeServiceCheckVaultAccessResponse](../../sdk/models/operations/c1apiedgev1edgeservicecheckvaultaccessresponse.md)\>**
 
 ### Errors
 
@@ -2669,9 +2918,12 @@ run();
 
 ## listUsableEdges
 
-List connection targets the calling person can currently use, without
- administrative configuration. Supports the person's own human session
- and device DPoP session; service principals are refused.
+List connection targets, including live inference routes, the calling
+ person can currently use, without administrative configuration. Accepts
+ any API token acting for an enabled human user, whatever flow issued it
+ (browser login, device, OAuth client, or personal client credentials);
+ grants are evaluated as that person's own session. Service principals and
+ other non-human users are refused. Listing grants nothing.
 
 ### Example Usage
 

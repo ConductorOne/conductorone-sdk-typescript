@@ -3,6 +3,9 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
  * The AppRef message.
@@ -15,6 +18,13 @@ export type AppRef = {
 };
 
 /** @internal */
+export const AppRef$inboundSchema: z.ZodType<AppRef, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.string().optional(),
+    })
+  );
+/** @internal */
 export type AppRef$Outbound = {
   id?: string | undefined;
 };
@@ -24,10 +34,21 @@ export const AppRef$outboundSchema: z.ZodType<
   AppRef$Outbound,
   z.ZodTypeDef,
   AppRef
-> = z.object({
-  id: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+  })
+);
 
 export function appRefToJSON(appRef: AppRef): string {
   return JSON.stringify(AppRef$outboundSchema.parse(appRef));
+}
+export function appRefFromJSON(
+  jsonString: string,
+): SafeParseResult<AppRef, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AppRef$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AppRef' from JSON`,
+  );
 }

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -30,9 +31,24 @@ export type SystemLogServiceListEventsRequest = {
    */
   pageSize?: number | undefined;
   /**
-   * The pageToken field.
+   * The next_page_token from a previous page, or a polling_checkpoint from
+   *
+   * @remarks
+   *  a previous response when resuming polling. Treat this value as opaque.
    */
   pageToken?: string | undefined;
+  /**
+   * Resume the stored checkpoint for the requested direction. Omit page_token,
+   *
+   * @remarks
+   *  since, until, since_event_uid, and until_event_uid when using this option.
+   *  For eligible unfiltered polling, the server saves a checkpoint when it is
+   *  sent back as page_token. Saved checkpoints are scoped to the authenticated
+   *  principal and direction and stored on a best-effort basis. Resuming may
+   *  replay events if a save failed or was delayed. Retain the returned
+   *  checkpoint for reliable continuation.
+   */
+  resumeStoredCheckpoint?: boolean | undefined;
   since?: Date | null | undefined;
   /**
    * The sinceEventUid field.
@@ -55,12 +71,15 @@ export const SystemLogServiceListEventsRequestSortDirection$outboundSchema:
     string,
     z.ZodTypeDef,
     SystemLogServiceListEventsRequestSortDirection
-  > = openEnums.outboundSchema(SystemLogServiceListEventsRequestSortDirection);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(SystemLogServiceListEventsRequestSortDirection)
+  );
 
 /** @internal */
 export type SystemLogServiceListEventsRequest$Outbound = {
   pageSize?: number | undefined;
   pageToken?: string | undefined;
+  resumeStoredCheckpoint?: boolean | undefined;
   since?: string | null | undefined;
   sinceEventUid?: string | undefined;
   sortDirection?: string | undefined;
@@ -73,16 +92,19 @@ export const SystemLogServiceListEventsRequest$outboundSchema: z.ZodType<
   SystemLogServiceListEventsRequest$Outbound,
   z.ZodTypeDef,
   SystemLogServiceListEventsRequest
-> = z.object({
-  pageSize: z.number().int().optional(),
-  pageToken: z.string().optional(),
-  since: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  sinceEventUid: z.string().optional(),
-  sortDirection: SystemLogServiceListEventsRequestSortDirection$outboundSchema
-    .optional(),
-  until: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  untilEventUid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    pageSize: z.number().int().optional(),
+    pageToken: z.string().optional(),
+    resumeStoredCheckpoint: z.boolean().optional(),
+    since: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    sinceEventUid: z.string().optional(),
+    sortDirection: SystemLogServiceListEventsRequestSortDirection$outboundSchema
+      .optional(),
+    until: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    untilEventUid: z.string().optional(),
+  })
+);
 
 export function systemLogServiceListEventsRequestToJSON(
   systemLogServiceListEventsRequest: SystemLogServiceListEventsRequest,
