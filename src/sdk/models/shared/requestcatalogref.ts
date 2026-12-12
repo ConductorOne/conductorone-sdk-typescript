@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,10 +22,34 @@ export const RequestCatalogRef$inboundSchema: z.ZodType<
   RequestCatalogRef,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+  })
+);
+/** @internal */
+export type RequestCatalogRef$Outbound = {
+  id?: string | undefined;
+};
 
+/** @internal */
+export const RequestCatalogRef$outboundSchema: z.ZodType<
+  RequestCatalogRef$Outbound,
+  z.ZodTypeDef,
+  RequestCatalogRef
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+  })
+);
+
+export function requestCatalogRefToJSON(
+  requestCatalogRef: RequestCatalogRef,
+): string {
+  return JSON.stringify(
+    RequestCatalogRef$outboundSchema.parse(requestCatalogRef),
+  );
+}
 export function requestCatalogRefFromJSON(
   jsonString: string,
 ): SafeParseResult<RequestCatalogRef, SDKValidationError> {

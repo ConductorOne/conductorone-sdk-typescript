@@ -3,14 +3,23 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  TBObservedModelTokens,
+  TBObservedModelTokens$inboundSchema,
+} from "./tbobservedmodeltokens.js";
+import {
+  TBUsageFirstByte,
+  TBUsageFirstByte$inboundSchema,
+} from "./tbusagefirstbyte.js";
 
 /**
  * TBUsageModelBreakdown is one (logical_model, model_target) group.
  */
 export type TBUsageModelBreakdown = {
+  firstByte?: TBUsageFirstByte | null | undefined;
   /**
    * The inputTokens field.
    */
@@ -23,6 +32,9 @@ export type TBUsageModelBreakdown = {
    * The modelTarget field.
    */
   modelTarget?: string | undefined;
+  observedCachedInputTokens?: TBObservedModelTokens | null | undefined;
+  observedInputTokens?: TBObservedModelTokens | null | undefined;
+  observedOutputTokens?: TBObservedModelTokens | null | undefined;
   /**
    * The outputTokens field.
    */
@@ -38,13 +50,22 @@ export const TBUsageModelBreakdown$inboundSchema: z.ZodType<
   TBUsageModelBreakdown,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  inputTokens: z.string().optional(),
-  logicalModel: z.string().optional(),
-  modelTarget: z.string().optional(),
-  outputTokens: z.string().optional(),
-  requestCount: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstByte: z.nullable(TBUsageFirstByte$inboundSchema).optional(),
+    inputTokens: z.string().optional(),
+    logicalModel: z.string().optional(),
+    modelTarget: z.string().optional(),
+    observedCachedInputTokens: z.nullable(TBObservedModelTokens$inboundSchema)
+      .optional(),
+    observedInputTokens: z.nullable(TBObservedModelTokens$inboundSchema)
+      .optional(),
+    observedOutputTokens: z.nullable(TBObservedModelTokens$inboundSchema)
+      .optional(),
+    outputTokens: z.string().optional(),
+    requestCount: z.string().optional(),
+  })
+);
 
 export function tbUsageModelBreakdownFromJSON(
   jsonString: string,

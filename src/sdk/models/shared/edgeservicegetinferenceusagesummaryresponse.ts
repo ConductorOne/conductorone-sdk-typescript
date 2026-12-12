@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -32,6 +32,10 @@ export type EdgeServiceGetInferenceUsageSummaryResponse = {
    */
   modelBreakdown?: Array<TBUsageModelBreakdown> | null | undefined;
   /**
+   * Recorded root inference flows counted by outcome class across the window.
+   */
+  outcomeCounts?: { [k: string]: string } | undefined;
+  /**
    * The series field.
    */
   series?: Array<TBUsageSummaryBucket> | null | undefined;
@@ -52,6 +56,14 @@ export type EdgeServiceGetInferenceUsageSummaryResponse = {
    */
   totalOutputTokens?: string | undefined;
   /**
+   * Prompt tokens in the window: input plus cache write, plus cache read for
+   *
+   * @remarks
+   *  providers that report input excluding cached tokens. The denominator of the
+   *  cache hit rate (total_cache_read_tokens / total_prompt_tokens).
+   */
+  totalPromptTokens?: string | undefined;
+  /**
    * The totalRequests field.
    */
   totalRequests?: string | undefined;
@@ -63,18 +75,23 @@ export const EdgeServiceGetInferenceUsageSummaryResponse$inboundSchema:
     EdgeServiceGetInferenceUsageSummaryResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    authRejectedCount: z.string().optional(),
-    authRejectedTotal: z.string().optional(),
-    modelBreakdown: z.nullable(z.array(TBUsageModelBreakdown$inboundSchema))
-      .optional(),
-    series: z.nullable(z.array(TBUsageSummaryBucket$inboundSchema)).optional(),
-    totalCacheReadTokens: z.string().optional(),
-    totalCacheWriteTokens: z.string().optional(),
-    totalInputTokens: z.string().optional(),
-    totalOutputTokens: z.string().optional(),
-    totalRequests: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      authRejectedCount: z.string().optional(),
+      authRejectedTotal: z.string().optional(),
+      modelBreakdown: z.nullable(z.array(TBUsageModelBreakdown$inboundSchema))
+        .optional(),
+      outcomeCounts: z.record(z.string()).optional(),
+      series: z.nullable(z.array(TBUsageSummaryBucket$inboundSchema))
+        .optional(),
+      totalCacheReadTokens: z.string().optional(),
+      totalCacheWriteTokens: z.string().optional(),
+      totalInputTokens: z.string().optional(),
+      totalOutputTokens: z.string().optional(),
+      totalPromptTokens: z.string().optional(),
+      totalRequests: z.string().optional(),
+    })
+  );
 
 export function edgeServiceGetInferenceUsageSummaryResponseFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -63,6 +63,35 @@ export const DefaultToolClassification = {
 export type DefaultToolClassification = OpenEnum<
   typeof DefaultToolClassification
 >;
+
+/**
+ * Default for local agent harnesses calling registered MCP sources. Unspecified requires the C1 gateway.
+ */
+export const AIGovernanceSettingsLocalMcpDirectMode = {
+  LocalMcpDirectModeUnspecified: "LOCAL_MCP_DIRECT_MODE_UNSPECIFIED",
+  LocalMcpDirectModeGatewayRequired: "LOCAL_MCP_DIRECT_MODE_GATEWAY_REQUIRED",
+  LocalMcpDirectModeDirectWithHooks: "LOCAL_MCP_DIRECT_MODE_DIRECT_WITH_HOOKS",
+  LocalMcpDirectModeBlocked: "LOCAL_MCP_DIRECT_MODE_BLOCKED",
+} as const;
+/**
+ * Default for local agent harnesses calling registered MCP sources. Unspecified requires the C1 gateway.
+ */
+export type AIGovernanceSettingsLocalMcpDirectMode = OpenEnum<
+  typeof AIGovernanceSettingsLocalMcpDirectMode
+>;
+
+/**
+ * Behavior for local agent harnesses calling unregistered MCP servers. Unspecified observes calls.
+ */
+export const LocalMcpUnknownMode = {
+  LocalMcpUnknownModeUnspecified: "LOCAL_MCP_UNKNOWN_MODE_UNSPECIFIED",
+  LocalMcpUnknownModeObserve: "LOCAL_MCP_UNKNOWN_MODE_OBSERVE",
+  LocalMcpUnknownModeBlocked: "LOCAL_MCP_UNKNOWN_MODE_BLOCKED",
+} as const;
+/**
+ * Behavior for local agent harnesses calling unregistered MCP servers. Unspecified observes calls.
+ */
+export type LocalMcpUnknownMode = OpenEnum<typeof LocalMcpUnknownMode>;
 
 /**
  * AIGovernanceSettings holds the tenant-wide AI governance policy that controls
@@ -134,6 +163,14 @@ export type AIGovernanceSettings = {
    */
   enabled?: boolean | undefined;
   /**
+   * Default for local agent harnesses calling registered MCP sources. Unspecified requires the C1 gateway.
+   */
+  localMcpDirectMode?: AIGovernanceSettingsLocalMcpDirectMode | undefined;
+  /**
+   * Behavior for local agent harnesses calling unregistered MCP servers. Unspecified observes calls.
+   */
+  localMcpUnknownMode?: LocalMcpUnknownMode | undefined;
+  /**
    * When true, the MCP server hides direct tool listings from capable clients
    *
    * @remarks
@@ -196,72 +233,120 @@ export const AIGovernanceSettingsAllowedClientTypes$inboundSchema: z.ZodType<
   AIGovernanceSettingsAllowedClientTypes,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AIGovernanceSettingsAllowedClientTypes);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AIGovernanceSettingsAllowedClientTypes)
+);
 /** @internal */
 export const AIGovernanceSettingsAllowedClientTypes$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AIGovernanceSettingsAllowedClientTypes
-> = openEnums.outboundSchema(AIGovernanceSettingsAllowedClientTypes);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AIGovernanceSettingsAllowedClientTypes)
+);
 
 /** @internal */
 export const AuditVerbosity$inboundSchema: z.ZodType<
   AuditVerbosity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AuditVerbosity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AuditVerbosity));
 /** @internal */
 export const AuditVerbosity$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AuditVerbosity
-> = openEnums.outboundSchema(AuditVerbosity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(AuditVerbosity));
 
 /** @internal */
 export const DefaultToolClassification$inboundSchema: z.ZodType<
   DefaultToolClassification,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(DefaultToolClassification);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DefaultToolClassification)
+);
 /** @internal */
 export const DefaultToolClassification$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   DefaultToolClassification
-> = openEnums.outboundSchema(DefaultToolClassification);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(DefaultToolClassification)
+);
+
+/** @internal */
+export const AIGovernanceSettingsLocalMcpDirectMode$inboundSchema: z.ZodType<
+  AIGovernanceSettingsLocalMcpDirectMode,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AIGovernanceSettingsLocalMcpDirectMode)
+);
+/** @internal */
+export const AIGovernanceSettingsLocalMcpDirectMode$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  AIGovernanceSettingsLocalMcpDirectMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AIGovernanceSettingsLocalMcpDirectMode)
+);
+
+/** @internal */
+export const LocalMcpUnknownMode$inboundSchema: z.ZodType<
+  LocalMcpUnknownMode,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LocalMcpUnknownMode)
+);
+/** @internal */
+export const LocalMcpUnknownMode$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  LocalMcpUnknownMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LocalMcpUnknownMode)
+);
 
 /** @internal */
 export const AIGovernanceSettings$inboundSchema: z.ZodType<
   AIGovernanceSettings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  allowedClientTypes: z.nullable(
-    z.array(AIGovernanceSettingsAllowedClientTypes$inboundSchema),
-  ).optional(),
-  auditVerbosity: AuditVerbosity$inboundSchema.optional(),
-  autoDiscoveryEnabled: z.boolean().optional(),
-  c1awAutospillDisabled: z.boolean().optional(),
-  c1awAutospillThresholdBytes: z.number().int().optional(),
-  codeModeConcurrency: z.number().int().optional(),
-  createdAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  defaultClientLifecycle: z.nullable(MCPClientLifecycleConfig$inboundSchema)
-    .optional(),
-  defaultToolClassification: DefaultToolClassification$inboundSchema.optional(),
-  discoveryInterval: z.nullable(z.string()).optional(),
-  enabled: z.boolean().optional(),
-  preferCodeModeOverDirectTools: z.boolean().optional(),
-  requireToolApproval: z.boolean().optional(),
-  surfaceRequestableTools: z.boolean().optional(),
-  untrustedJudgeDisable: z.boolean().optional(),
-  updatedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  usageAttributionCostCenterAttribute: z.string().optional(),
-  usageAttributionTeamAttribute: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allowedClientTypes: z.nullable(
+      z.array(AIGovernanceSettingsAllowedClientTypes$inboundSchema),
+    ).optional(),
+    auditVerbosity: AuditVerbosity$inboundSchema.optional(),
+    autoDiscoveryEnabled: z.boolean().optional(),
+    c1awAutospillDisabled: z.boolean().optional(),
+    c1awAutospillThresholdBytes: z.number().int().optional(),
+    codeModeConcurrency: z.number().int().optional(),
+    createdAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    defaultClientLifecycle: z.nullable(MCPClientLifecycleConfig$inboundSchema)
+      .optional(),
+    defaultToolClassification: DefaultToolClassification$inboundSchema
+      .optional(),
+    discoveryInterval: z.nullable(z.string()).optional(),
+    enabled: z.boolean().optional(),
+    localMcpDirectMode: AIGovernanceSettingsLocalMcpDirectMode$inboundSchema
+      .optional(),
+    localMcpUnknownMode: LocalMcpUnknownMode$inboundSchema.optional(),
+    preferCodeModeOverDirectTools: z.boolean().optional(),
+    requireToolApproval: z.boolean().optional(),
+    surfaceRequestableTools: z.boolean().optional(),
+    untrustedJudgeDisable: z.boolean().optional(),
+    updatedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    usageAttributionCostCenterAttribute: z.string().optional(),
+    usageAttributionTeamAttribute: z.string().optional(),
+  })
+);
 /** @internal */
 export type AIGovernanceSettings$Outbound = {
   allowedClientTypes?: Array<string> | null | undefined;
@@ -275,6 +360,8 @@ export type AIGovernanceSettings$Outbound = {
   defaultToolClassification?: string | undefined;
   discoveryInterval?: string | null | undefined;
   enabled?: boolean | undefined;
+  localMcpDirectMode?: string | undefined;
+  localMcpUnknownMode?: string | undefined;
   preferCodeModeOverDirectTools?: boolean | undefined;
   requireToolApproval?: boolean | undefined;
   surfaceRequestableTools?: boolean | undefined;
@@ -289,30 +376,35 @@ export const AIGovernanceSettings$outboundSchema: z.ZodType<
   AIGovernanceSettings$Outbound,
   z.ZodTypeDef,
   AIGovernanceSettings
-> = z.object({
-  allowedClientTypes: z.nullable(
-    z.array(AIGovernanceSettingsAllowedClientTypes$outboundSchema),
-  ).optional(),
-  auditVerbosity: AuditVerbosity$outboundSchema.optional(),
-  autoDiscoveryEnabled: z.boolean().optional(),
-  c1awAutospillDisabled: z.boolean().optional(),
-  c1awAutospillThresholdBytes: z.number().int().optional(),
-  codeModeConcurrency: z.number().int().optional(),
-  createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  defaultClientLifecycle: z.nullable(MCPClientLifecycleConfig$outboundSchema)
-    .optional(),
-  defaultToolClassification: DefaultToolClassification$outboundSchema
-    .optional(),
-  discoveryInterval: z.nullable(z.string()).optional(),
-  enabled: z.boolean().optional(),
-  preferCodeModeOverDirectTools: z.boolean().optional(),
-  requireToolApproval: z.boolean().optional(),
-  surfaceRequestableTools: z.boolean().optional(),
-  untrustedJudgeDisable: z.boolean().optional(),
-  updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  usageAttributionCostCenterAttribute: z.string().optional(),
-  usageAttributionTeamAttribute: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allowedClientTypes: z.nullable(
+      z.array(AIGovernanceSettingsAllowedClientTypes$outboundSchema),
+    ).optional(),
+    auditVerbosity: AuditVerbosity$outboundSchema.optional(),
+    autoDiscoveryEnabled: z.boolean().optional(),
+    c1awAutospillDisabled: z.boolean().optional(),
+    c1awAutospillThresholdBytes: z.number().int().optional(),
+    codeModeConcurrency: z.number().int().optional(),
+    createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    defaultClientLifecycle: z.nullable(MCPClientLifecycleConfig$outboundSchema)
+      .optional(),
+    defaultToolClassification: DefaultToolClassification$outboundSchema
+      .optional(),
+    discoveryInterval: z.nullable(z.string()).optional(),
+    enabled: z.boolean().optional(),
+    localMcpDirectMode: AIGovernanceSettingsLocalMcpDirectMode$outboundSchema
+      .optional(),
+    localMcpUnknownMode: LocalMcpUnknownMode$outboundSchema.optional(),
+    preferCodeModeOverDirectTools: z.boolean().optional(),
+    requireToolApproval: z.boolean().optional(),
+    surfaceRequestableTools: z.boolean().optional(),
+    untrustedJudgeDisable: z.boolean().optional(),
+    updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    usageAttributionCostCenterAttribute: z.string().optional(),
+    usageAttributionTeamAttribute: z.string().optional(),
+  })
+);
 
 export function aiGovernanceSettingsToJSON(
   aiGovernanceSettings: AIGovernanceSettings,

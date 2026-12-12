@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -16,12 +16,10 @@ import {
  */
 export type EdgeServiceGetInferenceUsageAttributionResponse = {
   /**
-   * Ordered by (input_tokens + output_tokens) descending, limited to
-   *
-   * @remarks
-   *  page_size.
+   * Highest estimated costs first, breaking ties by token usage and then by attribution ID.
    */
   rows?: Array<TBUsageAttributionRow> | null | undefined;
+  totals?: TBUsageAttributionRow | null | undefined;
 };
 
 /** @internal */
@@ -30,9 +28,12 @@ export const EdgeServiceGetInferenceUsageAttributionResponse$inboundSchema:
     EdgeServiceGetInferenceUsageAttributionResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    rows: z.nullable(z.array(TBUsageAttributionRow$inboundSchema)).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      rows: z.nullable(z.array(TBUsageAttributionRow$inboundSchema)).optional(),
+      totals: z.nullable(TBUsageAttributionRow$inboundSchema).optional(),
+    })
+  );
 
 export function edgeServiceGetInferenceUsageAttributionResponseFromJSON(
   jsonString: string,

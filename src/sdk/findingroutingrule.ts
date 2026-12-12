@@ -6,6 +6,7 @@ import { findingRoutingRuleCreateFindingRoutingRule } from "../funcs/findingRout
 import { findingRoutingRuleDeleteFindingRoutingRule } from "../funcs/findingRoutingRuleDeleteFindingRoutingRule.js";
 import { findingRoutingRuleGetFindingRoutingRule } from "../funcs/findingRoutingRuleGetFindingRoutingRule.js";
 import { findingRoutingRuleListFindingRoutingRules } from "../funcs/findingRoutingRuleListFindingRoutingRules.js";
+import { findingRoutingRuleReorderFindingRoutingRules } from "../funcs/findingRoutingRuleReorderFindingRoutingRules.js";
 import { findingRoutingRuleUpdateFindingRoutingRule } from "../funcs/findingRoutingRuleUpdateFindingRoutingRule.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
@@ -103,6 +104,28 @@ export class FindingRoutingRule extends ClientSDK {
     operations.C1ApiFindingV1FindingRoutingRuleServiceUpdateFindingRoutingRuleResponse
   > {
     return unwrapAsync(findingRoutingRuleUpdateFindingRoutingRule(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reorder Finding Routing Rules
+   *
+   * @remarks
+   * Reorder all finding routing rules in one call. Send the ID of every routing
+   *  rule in the tenant, in the order the rules should run. The server assigns
+   *  priorities 1 to N in that order, in a single transaction. The list must
+   *  contain each rule exactly once: a missing, extra, or repeated ID is rejected.
+   */
+  async reorderFindingRoutingRules(
+    request?: shared.ReorderFindingRoutingRulesRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiFindingV1FindingRoutingRuleServiceReorderFindingRoutingRulesResponse
+  > {
+    return unwrapAsync(findingRoutingRuleReorderFindingRoutingRules(
       this,
       request,
       options,

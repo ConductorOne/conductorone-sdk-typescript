@@ -34,7 +34,7 @@ export class AppEntitlementOwners extends ClientSDK {
    * Delete
    *
    * @remarks
-   * Delete deletes the owners from a given app entitlement.
+   * Delete deletes the owners from a given app entitlement. Returns NOT_FOUND if the entitlement has been deleted.
    */
   async delete(
     request: operations.C1ApiAppV1AppEntitlementOwnersDeleteRequest,
@@ -68,7 +68,7 @@ export class AppEntitlementOwners extends ClientSDK {
    * Add
    *
    * @remarks
-   * Add an owner to a given app entitlement.
+   * Add an owner to a given app entitlement. Returns NOT_FOUND if the entitlement has been deleted.
    */
   async add(
     request: operations.C1ApiAppV1AppEntitlementOwnersAddRequest,
@@ -85,7 +85,7 @@ export class AppEntitlementOwners extends ClientSDK {
    * Set
    *
    * @remarks
-   * Sets the owners for a given app entitlement to the specified list of users.
+   * Sets the owners for a given app entitlement to the specified list of users. Duplicate ids are ignored; ids that are not existing users are rejected with INVALID_ARGUMENT and nothing is changed. Returns NOT_FOUND if the entitlement has been deleted.
    */
   async set(
     request: operations.C1ApiAppV1AppEntitlementOwnersSetRequest,
@@ -102,7 +102,7 @@ export class AppEntitlementOwners extends ClientSDK {
    * Remove
    *
    * @remarks
-   * Remove an owner from a given app entitlement.
+   * Remove an owner from a given app entitlement. Returns NOT_FOUND if the entitlement has been deleted.
    */
   async remove(
     request: operations.C1ApiAppV1AppEntitlementOwnersRemoveRequest,

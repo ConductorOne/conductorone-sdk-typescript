@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -38,9 +38,11 @@ import {
 } from "./stepuprequired.js";
 
 /**
- * PolicyOutcome is the effect of a matched rule. Exactly one kind is set.
+ * PolicyOutcome is the effect of a matched rule. Sign-in policies accept Allow
  *
  * @remarks
+ *  or Deny; the runtime derives any required second-factor challenge or
+ *  self-enrollment handoff from Allow.floor_level.
  *
  * This message contains a oneof named kind. Only a single field of the following list may be set at a time:
  *   - allow
@@ -62,13 +64,15 @@ export const PolicyOutcome$inboundSchema: z.ZodType<
   PolicyOutcome,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  allow: z.nullable(Allow$inboundSchema).optional(),
-  challengeRequired: z.nullable(ChallengeRequired$inboundSchema).optional(),
-  deny: z.nullable(Deny$inboundSchema).optional(),
-  enrollmentRequired: z.nullable(EnrollmentRequired$inboundSchema).optional(),
-  stepUpRequired: z.nullable(StepUpRequired$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allow: z.nullable(Allow$inboundSchema).optional(),
+    challengeRequired: z.nullable(ChallengeRequired$inboundSchema).optional(),
+    deny: z.nullable(Deny$inboundSchema).optional(),
+    enrollmentRequired: z.nullable(EnrollmentRequired$inboundSchema).optional(),
+    stepUpRequired: z.nullable(StepUpRequired$inboundSchema).optional(),
+  })
+);
 /** @internal */
 export type PolicyOutcome$Outbound = {
   allow?: Allow$Outbound | null | undefined;
@@ -83,13 +87,16 @@ export const PolicyOutcome$outboundSchema: z.ZodType<
   PolicyOutcome$Outbound,
   z.ZodTypeDef,
   PolicyOutcome
-> = z.object({
-  allow: z.nullable(Allow$outboundSchema).optional(),
-  challengeRequired: z.nullable(ChallengeRequired$outboundSchema).optional(),
-  deny: z.nullable(Deny$outboundSchema).optional(),
-  enrollmentRequired: z.nullable(EnrollmentRequired$outboundSchema).optional(),
-  stepUpRequired: z.nullable(StepUpRequired$outboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allow: z.nullable(Allow$outboundSchema).optional(),
+    challengeRequired: z.nullable(ChallengeRequired$outboundSchema).optional(),
+    deny: z.nullable(Deny$outboundSchema).optional(),
+    enrollmentRequired: z.nullable(EnrollmentRequired$outboundSchema)
+      .optional(),
+    stepUpRequired: z.nullable(StepUpRequired$outboundSchema).optional(),
+  })
+);
 
 export function policyOutcomeToJSON(policyOutcome: PolicyOutcome): string {
   return JSON.stringify(PolicyOutcome$outboundSchema.parse(policyOutcome));
