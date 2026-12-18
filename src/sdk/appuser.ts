@@ -6,6 +6,8 @@ import { appUserList } from "../funcs/appUserList.js";
 import { appUserListAppUserCredentials } from "../funcs/appUserListAppUserCredentials.js";
 import { appUserListAppUsersForUser } from "../funcs/appUserListAppUsersForUser.js";
 import { appUserListOwnedServiceAccounts } from "../funcs/appUserListOwnedServiceAccounts.js";
+import { appUserLookup } from "../funcs/appUserLookup.js";
+import { appUserMerge } from "../funcs/appUserMerge.js";
 import { appUserSearch } from "../funcs/appUserSearch.js";
 import { appUserUpdate } from "../funcs/appUserUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -71,6 +73,29 @@ export class AppUser extends ClientSDK {
   }
 
   /**
+   * Merge
+   *
+   * @remarks
+   * This endpoint is deprecated and will be removed. Manual app user merges are moving to merge plans.
+   *  Merge one app user (the source) into another app user in the same app (the target).
+   *  The source's connector and external source records, and its lookup bindings, move to
+   *  the target in one transaction. Grants, owners, and the target's identity user binding
+   *  stay as they are. The source is removed by the next uplift. A merge cannot be undone.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  async merge(
+    request: operations.C1ApiAppV1AppUserServiceMergeRequest,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiAppV1AppUserServiceMergeResponse> {
+    return unwrapAsync(appUserMerge(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List App Users For User
    *
    * @remarks
@@ -99,6 +124,41 @@ export class AppUser extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.C1ApiAppV1AppUserServiceUpdateResponse> {
     return unwrapAsync(appUserUpdate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Lookup
+   *
+   * @remarks
+   * Look up accounts in one application by the exact value of a lookup key.
+   *  Lookup keys are configured for the application by ConductorOne support; the
+   *  value is compared after trimming surrounding whitespace and ignoring case.
+   *
+   *  Results are as current as Search: an account created or changed by a sync
+   *  can be found by its new value a short time after the sync updates it, and
+   *  an account changed outside a sync is updated at the next sync.
+   *
+   *  The request fails with FAILED_PRECONDITION, rather than returning a result
+   *  that could be wrong, when the lookup key is not enabled, not configured, not
+   *  yet ready, or matches more than 1,000 accounts for one value. When the key's
+   *  data cannot confirm that no account has the value, a lookup whose first page is
+   *  empty, including when app_user_statuses excludes every match, also fails with
+   *  FAILED_PRECONDITION instead of returning an empty list; matching accounts are
+   *  still returned. Fall back to Search in either case.
+   *
+   *  The request fails with PERMISSION_DENIED for a user who can only see some
+   *  of the tenant's accounts. Use Search instead, which returns the accounts
+   *  that user can see.
+   */
+  async lookup(
+    request: operations.C1ApiAppV1AppUserServiceLookupRequest,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiAppV1AppUserServiceLookupResponse> {
+    return unwrapAsync(appUserLookup(
       this,
       request,
       options,

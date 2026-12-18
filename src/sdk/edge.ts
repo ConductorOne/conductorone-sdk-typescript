@@ -3,6 +3,7 @@
  */
 
 import { edgeCheckInferenceVaultAccess } from "../funcs/edgeCheckInferenceVaultAccess.js";
+import { edgeCheckVaultAccess } from "../funcs/edgeCheckVaultAccess.js";
 import { edgeCreate } from "../funcs/edgeCreate.js";
 import { edgeDelete } from "../funcs/edgeDelete.js";
 import { edgeGet } from "../funcs/edgeGet.js";
@@ -10,10 +11,12 @@ import { edgeGetAuditInclusionProof } from "../funcs/edgeGetAuditInclusionProof.
 import { edgeGetEgressTrafficEvent } from "../funcs/edgeGetEgressTrafficEvent.js";
 import { edgeGetEgressTrafficSummary } from "../funcs/edgeGetEgressTrafficSummary.js";
 import { edgeGetEgressTrafficSummaryRollup } from "../funcs/edgeGetEgressTrafficSummaryRollup.js";
+import { edgeGetInferenceHealth } from "../funcs/edgeGetInferenceHealth.js";
 import { edgeGetInferenceUsageAttribution } from "../funcs/edgeGetInferenceUsageAttribution.js";
 import { edgeGetInferenceUsageAttributionRollup } from "../funcs/edgeGetInferenceUsageAttributionRollup.js";
 import { edgeGetInferenceUsageSummary } from "../funcs/edgeGetInferenceUsageSummary.js";
 import { edgeGetInferenceUsageSummaryRollup } from "../funcs/edgeGetInferenceUsageSummaryRollup.js";
+import { edgeGetMyInferenceUsage } from "../funcs/edgeGetMyInferenceUsage.js";
 import { edgeGetPublicTrust } from "../funcs/edgeGetPublicTrust.js";
 import { edgeList } from "../funcs/edgeList.js";
 import { edgeListAuditAttestationKeys } from "../funcs/edgeListAuditAttestationKeys.js";
@@ -27,6 +30,7 @@ import { edgeListEgressTopDestinations } from "../funcs/edgeListEgressTopDestina
 import { edgeListEgressTopToolsRollup } from "../funcs/edgeListEgressTopToolsRollup.js";
 import { edgeListEgressTrafficEvents } from "../funcs/edgeListEgressTrafficEvents.js";
 import { edgeListInferenceCatalog } from "../funcs/edgeListInferenceCatalog.js";
+import { edgeListInferencePricingHistory } from "../funcs/edgeListInferencePricingHistory.js";
 import { edgeListInferenceRoutes } from "../funcs/edgeListInferenceRoutes.js";
 import { edgeListInferenceTopAgents } from "../funcs/edgeListInferenceTopAgents.js";
 import { edgeListInferenceTopTools } from "../funcs/edgeListInferenceTopTools.js";
@@ -35,6 +39,7 @@ import { edgeListUnattributedInferenceTrafficEvents } from "../funcs/edgeListUna
 import { edgeListUsableEdges } from "../funcs/edgeListUsableEdges.js";
 import { edgePreviewEgressHostDecision } from "../funcs/edgePreviewEgressHostDecision.js";
 import { edgePreviewEgressRulesUpdate } from "../funcs/edgePreviewEgressRulesUpdate.js";
+import { edgeRefreshInferenceModelDiscovery } from "../funcs/edgeRefreshInferenceModelDiscovery.js";
 import { edgeUpdate } from "../funcs/edgeUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
@@ -70,6 +75,46 @@ export class Edge extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.C1ApiEdgeV1EdgeServiceCreateResponse> {
     return unwrapAsync(edgeCreate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Refresh Inference Model Discovery
+   *
+   * @remarks
+   * RefreshInferenceModelDiscovery requests updated model suggestions for an Edge's saved inference configuration.
+   */
+  async refreshInferenceModelDiscovery(
+    request:
+      operations.C1ApiEdgeV1EdgeServiceRefreshInferenceModelDiscoveryRequest,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceRefreshInferenceModelDiscoveryResponse
+  > {
+    return unwrapAsync(edgeRefreshInferenceModelDiscovery(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Inference Pricing History
+   *
+   * @remarks
+   * ListInferencePricingHistory returns synced dated pricing windows for the models configured on an Edge.
+   */
+  async listInferencePricingHistory(
+    request:
+      operations.C1ApiEdgeV1EdgeServiceListInferencePricingHistoryRequest,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceListInferencePricingHistoryResponse
+  > {
+    return unwrapAsync(edgeListInferencePricingHistory(
       this,
       request,
       options,
@@ -115,7 +160,7 @@ export class Edge extends ClientSDK {
    * Update
    *
    * @remarks
-   * Update edits an Edge's mode, credential injections, or inference route via update_mask.
+   * Update an Edge's hosting, egress policy, required checks, credentials, or inference routes via update_mask.
    */
   async update(
     request: operations.C1ApiEdgeV1EdgeServiceUpdateRequest,
@@ -296,6 +341,25 @@ export class Edge extends ClientSDK {
   }
 
   /**
+   * Get Inference Health
+   *
+   * @remarks
+   * Summarizes inference request failures for this Edge in the requested time window:
+   *  the callers with the most failed requests, the requested models that could not be
+   *  routed, and per-route request, failure, latency and escalation figures.
+   */
+  async getInferenceHealth(
+    request: operations.C1ApiEdgeV1EdgeServiceGetInferenceHealthRequest,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiEdgeV1EdgeServiceGetInferenceHealthResponse> {
+    return unwrapAsync(edgeGetInferenceHealth(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List Inference Top Agents
    *
    * @remarks
@@ -420,6 +484,24 @@ export class Edge extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.C1ApiEdgeV1EdgeServiceGetPublicTrustResponse> {
     return unwrapAsync(edgeGetPublicTrust(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Check Vault Access
+   *
+   * @remarks
+   * CheckVaultAccess reports whether the bound Edge runtime holds a Vault's
+   *  OpenSecret entitlement. It does not grant access or read a secret.
+   */
+  async checkVaultAccess(
+    request: operations.C1ApiEdgeV1EdgeServiceCheckVaultAccessRequest,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiEdgeV1EdgeServiceCheckVaultAccessResponse> {
+    return unwrapAsync(edgeCheckVaultAccess(
       this,
       request,
       options,
@@ -647,6 +729,28 @@ export class Edge extends ClientSDK {
   }
 
   /**
+   * Get My Inference Usage
+   *
+   * @remarks
+   * Returns the calling human user's own inference usage and estimated cost
+   *  across Edges in their tenant, grouped by time bucket, Edge, route,
+   *  provider, and upstream model. Accepts any API token acting for an enabled
+   *  human user; service principals and other non-human users are refused.
+   */
+  async getMyInferenceUsage(
+    request?:
+      | operations.C1ApiEdgeV1EdgeServiceGetMyInferenceUsageRequest
+      | undefined,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiEdgeV1EdgeServiceGetMyInferenceUsageResponse> {
+    return unwrapAsync(edgeGetMyInferenceUsage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List Unattributed Inference Traffic Events
    *
    * @remarks
@@ -675,9 +779,12 @@ export class Edge extends ClientSDK {
    * List Usable Edges
    *
    * @remarks
-   * List connection targets the calling person can currently use, without
-   *  administrative configuration. Supports the person's own human session
-   *  and device DPoP session; service principals are refused.
+   * List connection targets, including live inference routes, the calling
+   *  person can currently use, without administrative configuration. Accepts
+   *  any API token acting for an enabled human user, whatever flow issued it
+   *  (browser login, device, OAuth client, or personal client credentials);
+   *  grants are evaluated as that person's own session. Service principals and
+   *  other non-human users are refused. Listing grants nothing.
    */
   async listUsableEdges(
     request?:

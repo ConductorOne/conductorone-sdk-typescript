@@ -3,13 +3,14 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 /**
  * The app resource expand mask lets you get information about related objects from the request.
  */
 export type AppResourceExpandMask = {
   /**
-   * The app resource expanded fields. Maybe be any combination of "*", "app_id", "app_resource_type_id".
+   * The app resource expanded fields. May be any combination of "*", "app_id", "app_resource_type_id", "parent_app_resource_type_id", and "parent_app_resource_id".
    */
   paths?: Array<string> | null | undefined;
 };
@@ -24,9 +25,11 @@ export const AppResourceExpandMask$outboundSchema: z.ZodType<
   AppResourceExpandMask$Outbound,
   z.ZodTypeDef,
   AppResourceExpandMask
-> = z.object({
-  paths: z.nullable(z.array(z.string())).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    paths: z.nullable(z.array(z.string())).optional(),
+  })
+);
 
 export function appResourceExpandMaskToJSON(
   appResourceExpandMask: AppResourceExpandMask,

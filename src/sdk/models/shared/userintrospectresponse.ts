@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -31,6 +32,10 @@ export type UserIntrospectResponse = {
    * The expanded field.
    */
   expanded?: Array<UserIntrospectResponseExpanded> | null | undefined;
+  /**
+   * Custom role actions the caller holds unconditionally, as resource_type.verb (for example "app.search"). The view action is reported as get (for example "app.get").
+   */
+  unconditionalCustomActions?: Array<string> | null | undefined;
   userView?: UserView | null | undefined;
 };
 
@@ -39,17 +44,19 @@ export const UserIntrospectResponseExpanded$inboundSchema: z.ZodType<
   UserIntrospectResponseExpanded,
   z.ZodTypeDef,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    "@type": z.string().optional(),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "@type": "atType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      "@type": z.string().optional(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "@type": "atType",
+    });
+  })
+);
 
 export function userIntrospectResponseExpandedFromJSON(
   jsonString: string,
@@ -66,12 +73,15 @@ export const UserIntrospectResponse$inboundSchema: z.ZodType<
   UserIntrospectResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  expanded: z.nullable(
-    z.array(z.lazy(() => UserIntrospectResponseExpanded$inboundSchema)),
-  ).optional(),
-  userView: z.nullable(UserView$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    expanded: z.nullable(
+      z.array(z.lazy(() => UserIntrospectResponseExpanded$inboundSchema)),
+    ).optional(),
+    unconditionalCustomActions: z.nullable(z.array(z.string())).optional(),
+    userView: z.nullable(UserView$inboundSchema).optional(),
+  })
+);
 
 export function userIntrospectResponseFromJSON(
   jsonString: string,

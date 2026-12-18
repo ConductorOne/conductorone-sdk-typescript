@@ -1,0 +1,19 @@
+# EdgeInferenceTokenRates
+
+Tenant-supplied rates in USD per million tokens.
+
+## Example Usage
+
+```typescript
+import { EdgeInferenceTokenRates } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: EdgeInferenceTokenRates = {};
+```
+
+## Fields
+
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `cachedInputUsd`                                   | *number*                                           | :heavy_minus_sign:                                 | Rate for cached input. Omit to use the input rate. |
+| `inputUsd`                                         | *number*                                           | :heavy_minus_sign:                                 | Rate for uncached input.                           |
+| `outputUsd`                                        | *number*                                           | :heavy_minus_sign:                                 | Rate for output.                                   |

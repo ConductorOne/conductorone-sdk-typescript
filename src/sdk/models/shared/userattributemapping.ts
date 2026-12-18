@@ -3,7 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -14,6 +16,40 @@ import {
   UserAttributeType,
   UserAttributeType$inboundSchema,
 } from "./userattributetype.js";
+
+/**
+ * Whether this list attribute also includes values from every directory account linked to the user. Applies to Additional Email, Additional Username, Employee ID and Manager. UNSPECIFIED keeps the attribute's built-in behavior.
+ */
+export const DirectoryValues = {
+  UserAttributeMappingDirectoryValuesUnspecified:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_UNSPECIFIED",
+  UserAttributeMappingDirectoryValuesInclude:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_INCLUDE",
+  UserAttributeMappingDirectoryValuesExclude:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_EXCLUDE",
+} as const;
+/**
+ * Whether this list attribute also includes values from every directory account linked to the user. Applies to Additional Email, Additional Username, Employee ID and Manager. UNSPECIFIED keeps the attribute's built-in behavior.
+ */
+export type DirectoryValues = OpenEnum<typeof DirectoryValues>;
+
+/**
+ * The behavior C1 applies: directory_values when set, otherwise the attribute's built-in default. Never UNSPECIFIED for the attributes listed on directory_values.
+ */
+export const EffectiveDirectoryValues = {
+  UserAttributeMappingDirectoryValuesUnspecified:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_UNSPECIFIED",
+  UserAttributeMappingDirectoryValuesInclude:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_INCLUDE",
+  UserAttributeMappingDirectoryValuesExclude:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_EXCLUDE",
+} as const;
+/**
+ * The behavior C1 applies: directory_values when set, otherwise the attribute's built-in default. Never UNSPECIFIED for the attributes listed on directory_values.
+ */
+export type EffectiveDirectoryValues = OpenEnum<
+  typeof EffectiveDirectoryValues
+>;
 
 /**
  * The UserAttributeMapping message.
@@ -34,9 +70,17 @@ export type UserAttributeMapping = {
   count?: number | undefined;
   createdAt?: Date | null | undefined;
   /**
+   * Whether this list attribute also includes values from every directory account linked to the user. Applies to Additional Email, Additional Username, Employee ID and Manager. UNSPECIFIED keeps the attribute's built-in behavior.
+   */
+  directoryValues?: DirectoryValues | undefined;
+  /**
    * The displayName field.
    */
   displayName?: string | undefined;
+  /**
+   * The behavior C1 applies: directory_values when set, otherwise the attribute's built-in default. Never UNSPECIFIED for the attributes listed on directory_values.
+   */
+  effectiveDirectoryValues?: EffectiveDirectoryValues | undefined;
   /**
    * The evaluationErrorCount field.
    */
@@ -61,29 +105,49 @@ export type UserAttributeMapping = {
 };
 
 /** @internal */
+export const DirectoryValues$inboundSchema: z.ZodType<
+  DirectoryValues,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(DirectoryValues));
+
+/** @internal */
+export const EffectiveDirectoryValues$inboundSchema: z.ZodType<
+  EffectiveDirectoryValues,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EffectiveDirectoryValues)
+);
+
+/** @internal */
 export const UserAttributeMapping$inboundSchema: z.ZodType<
   UserAttributeMapping,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  appId: z.string().optional(),
-  appUserProfileAttributeKey: z.string().optional(),
-  attributeType: z.nullable(UserAttributeType$inboundSchema).optional(),
-  count: z.number().int().optional(),
-  createdAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  displayName: z.string().optional(),
-  evaluationErrorCount: z.number().int().optional(),
-  fallbacks: z.nullable(z.array(UserAttributeMappingFallback$inboundSchema))
-    .optional(),
-  id: z.string().optional(),
-  priority: z.number().int().optional(),
-  profileTypeIds: z.nullable(z.array(z.string())).optional(),
-  updatedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appId: z.string().optional(),
+    appUserProfileAttributeKey: z.string().optional(),
+    attributeType: z.nullable(UserAttributeType$inboundSchema).optional(),
+    count: z.number().int().optional(),
+    createdAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    directoryValues: DirectoryValues$inboundSchema.optional(),
+    displayName: z.string().optional(),
+    effectiveDirectoryValues: EffectiveDirectoryValues$inboundSchema.optional(),
+    evaluationErrorCount: z.number().int().optional(),
+    fallbacks: z.nullable(z.array(UserAttributeMappingFallback$inboundSchema))
+      .optional(),
+    id: z.string().optional(),
+    priority: z.number().int().optional(),
+    profileTypeIds: z.nullable(z.array(z.string())).optional(),
+    updatedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  })
+);
 
 export function userAttributeMappingFromJSON(
   jsonString: string,

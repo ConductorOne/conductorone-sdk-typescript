@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -20,6 +20,18 @@ import {
   EdgeInferenceCredentialFailurePolicy$Outbound,
   EdgeInferenceCredentialFailurePolicy$outboundSchema,
 } from "./edgeinferencecredentialfailurepolicy.js";
+import {
+  EdgeInferenceTokenRates,
+  EdgeInferenceTokenRates$inboundSchema,
+  EdgeInferenceTokenRates$Outbound,
+  EdgeInferenceTokenRates$outboundSchema,
+} from "./edgeinferencetokenrates.js";
+import {
+  EdgeInferenceVertexChatConfig,
+  EdgeInferenceVertexChatConfig$inboundSchema,
+  EdgeInferenceVertexChatConfig$Outbound,
+  EdgeInferenceVertexChatConfig$outboundSchema,
+} from "./edgeinferencevertexchatconfig.js";
 
 /**
  * The credentialSource field.
@@ -75,6 +87,10 @@ export type EdgeInferenceTarget = {
    */
   credentialSource?: CredentialSource | undefined;
   /**
+   * ID of the custom endpoint connection on this Edge.
+   */
+  customConnectionId?: string | undefined;
+  /**
    * Empty only when a catalog variant expands it.
    */
   destination?: string | undefined;
@@ -82,6 +98,13 @@ export type EdgeInferenceTarget = {
    * Output-only: resolved active version in the distributed configuration.
    */
   expectedSecretVersion?: string | undefined;
+  /**
+   * Output token limit to advertise for this target, not a request cap. Zero uses the model's known limit, if any.
+   *
+   * @remarks
+   *  A nonzero value must not exceed a known provider limit.
+   */
+  maxOutputTokens?: number | undefined;
   /**
    * The modelIdGrammar field.
    */
@@ -103,14 +126,20 @@ export type EdgeInferenceTarget = {
    */
   secretId?: string | undefined;
   /**
+   * Reasoning effort values the custom model supports: none, minimal, low, medium, or high.
+   */
+  supportedReasoningEfforts?: Array<string> | null | undefined;
+  /**
    * The targetId field.
    */
   targetId?: string | undefined;
+  tokenRates?: EdgeInferenceTokenRates | null | undefined;
   /**
    * Empty only for credential-source targets on a route following a C1 tier; tier publication supplies
    *
    * @remarks
    *  the model and validates the expanded target in full. Ordinary targets must supply a model.
+   *  Vertex model IDs can contain up to 128 characters on each side of the slash.
    */
   upstreamModelId?: string | undefined;
   /**
@@ -121,6 +150,7 @@ export type EdgeInferenceTarget = {
    * The vaultBoundaryId field.
    */
   vaultBoundaryId?: string | undefined;
+  vertexChat?: EdgeInferenceVertexChatConfig | null | undefined;
 };
 
 /** @internal */
@@ -128,43 +158,55 @@ export const CredentialSource$inboundSchema: z.ZodType<
   CredentialSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CredentialSource);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CredentialSource)
+);
 /** @internal */
 export const CredentialSource$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CredentialSource
-> = openEnums.outboundSchema(CredentialSource);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CredentialSource)
+);
 
 /** @internal */
 export const EdgeInferenceTarget$inboundSchema: z.ZodType<
   EdgeInferenceTarget,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  catalogEntryId: z.string().optional(),
-  catalogVariantId: z.string().optional(),
-  circuitBreaker: z.nullable(EdgeInferenceCircuitBreaker$inboundSchema)
-    .optional(),
-  contentType: z.string().optional(),
-  contextLength: z.number().int().optional(),
-  credentialFailurePolicy: z.nullable(
-    EdgeInferenceCredentialFailurePolicy$inboundSchema,
-  ).optional(),
-  credentialRecipe: z.string().optional(),
-  credentialSource: CredentialSource$inboundSchema.optional(),
-  destination: z.string().optional(),
-  expectedSecretVersion: z.string().optional(),
-  modelIdGrammar: z.string().optional(),
-  providerProfile: z.string().optional(),
-  reasoningEffort: z.string().optional(),
-  region: z.string().optional(),
-  secretId: z.string().optional(),
-  targetId: z.string().optional(),
-  upstreamModelId: z.string().optional(),
-  upstreamPath: z.string().optional(),
-  vaultBoundaryId: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    catalogEntryId: z.string().optional(),
+    catalogVariantId: z.string().optional(),
+    circuitBreaker: z.nullable(EdgeInferenceCircuitBreaker$inboundSchema)
+      .optional(),
+    contentType: z.string().optional(),
+    contextLength: z.number().int().optional(),
+    credentialFailurePolicy: z.nullable(
+      EdgeInferenceCredentialFailurePolicy$inboundSchema,
+    ).optional(),
+    credentialRecipe: z.string().optional(),
+    credentialSource: CredentialSource$inboundSchema.optional(),
+    customConnectionId: z.string().optional(),
+    destination: z.string().optional(),
+    expectedSecretVersion: z.string().optional(),
+    maxOutputTokens: z.number().int().optional(),
+    modelIdGrammar: z.string().optional(),
+    providerProfile: z.string().optional(),
+    reasoningEffort: z.string().optional(),
+    region: z.string().optional(),
+    secretId: z.string().optional(),
+    supportedReasoningEfforts: z.nullable(z.array(z.string())).optional(),
+    targetId: z.string().optional(),
+    tokenRates: z.nullable(EdgeInferenceTokenRates$inboundSchema).optional(),
+    upstreamModelId: z.string().optional(),
+    upstreamPath: z.string().optional(),
+    vaultBoundaryId: z.string().optional(),
+    vertexChat: z.nullable(EdgeInferenceVertexChatConfig$inboundSchema)
+      .optional(),
+  })
+);
 /** @internal */
 export type EdgeInferenceTarget$Outbound = {
   catalogEntryId?: string | undefined;
@@ -178,17 +220,22 @@ export type EdgeInferenceTarget$Outbound = {
     | undefined;
   credentialRecipe?: string | undefined;
   credentialSource?: string | undefined;
+  customConnectionId?: string | undefined;
   destination?: string | undefined;
   expectedSecretVersion?: string | undefined;
+  maxOutputTokens?: number | undefined;
   modelIdGrammar?: string | undefined;
   providerProfile?: string | undefined;
   reasoningEffort?: string | undefined;
   region?: string | undefined;
   secretId?: string | undefined;
+  supportedReasoningEfforts?: Array<string> | null | undefined;
   targetId?: string | undefined;
+  tokenRates?: EdgeInferenceTokenRates$Outbound | null | undefined;
   upstreamModelId?: string | undefined;
   upstreamPath?: string | undefined;
   vaultBoundaryId?: string | undefined;
+  vertexChat?: EdgeInferenceVertexChatConfig$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -196,30 +243,38 @@ export const EdgeInferenceTarget$outboundSchema: z.ZodType<
   EdgeInferenceTarget$Outbound,
   z.ZodTypeDef,
   EdgeInferenceTarget
-> = z.object({
-  catalogEntryId: z.string().optional(),
-  catalogVariantId: z.string().optional(),
-  circuitBreaker: z.nullable(EdgeInferenceCircuitBreaker$outboundSchema)
-    .optional(),
-  contentType: z.string().optional(),
-  contextLength: z.number().int().optional(),
-  credentialFailurePolicy: z.nullable(
-    EdgeInferenceCredentialFailurePolicy$outboundSchema,
-  ).optional(),
-  credentialRecipe: z.string().optional(),
-  credentialSource: CredentialSource$outboundSchema.optional(),
-  destination: z.string().optional(),
-  expectedSecretVersion: z.string().optional(),
-  modelIdGrammar: z.string().optional(),
-  providerProfile: z.string().optional(),
-  reasoningEffort: z.string().optional(),
-  region: z.string().optional(),
-  secretId: z.string().optional(),
-  targetId: z.string().optional(),
-  upstreamModelId: z.string().optional(),
-  upstreamPath: z.string().optional(),
-  vaultBoundaryId: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    catalogEntryId: z.string().optional(),
+    catalogVariantId: z.string().optional(),
+    circuitBreaker: z.nullable(EdgeInferenceCircuitBreaker$outboundSchema)
+      .optional(),
+    contentType: z.string().optional(),
+    contextLength: z.number().int().optional(),
+    credentialFailurePolicy: z.nullable(
+      EdgeInferenceCredentialFailurePolicy$outboundSchema,
+    ).optional(),
+    credentialRecipe: z.string().optional(),
+    credentialSource: CredentialSource$outboundSchema.optional(),
+    customConnectionId: z.string().optional(),
+    destination: z.string().optional(),
+    expectedSecretVersion: z.string().optional(),
+    maxOutputTokens: z.number().int().optional(),
+    modelIdGrammar: z.string().optional(),
+    providerProfile: z.string().optional(),
+    reasoningEffort: z.string().optional(),
+    region: z.string().optional(),
+    secretId: z.string().optional(),
+    supportedReasoningEfforts: z.nullable(z.array(z.string())).optional(),
+    targetId: z.string().optional(),
+    tokenRates: z.nullable(EdgeInferenceTokenRates$outboundSchema).optional(),
+    upstreamModelId: z.string().optional(),
+    upstreamPath: z.string().optional(),
+    vaultBoundaryId: z.string().optional(),
+    vertexChat: z.nullable(EdgeInferenceVertexChatConfig$outboundSchema)
+      .optional(),
+  })
+);
 
 export function edgeInferenceTargetToJSON(
   edgeInferenceTarget: EdgeInferenceTarget,

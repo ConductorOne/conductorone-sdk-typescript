@@ -85,7 +85,7 @@ export class Apps extends ClientSDK {
    * Update
    *
    * @remarks
-   * Update an existing app.
+   * Update an existing app. Returns NOT_FOUND if the app has been deleted.
    */
   async update(
     request: operations.C1ApiAppV1AppsUpdateRequest,

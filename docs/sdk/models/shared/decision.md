@@ -1,15 +1,13 @@
 # Decision
 
-What to do with paused executions. UNSPECIFIED means clear the breaker
- only (backward-compatible default). RUN or CANCEL creates a bulk action
- to resolve them asynchronously.
+The decision field.
 
 ## Example Usage
 
 ```typescript
 import { Decision } from "conductorone-sdk-typescript/sdk/models/shared";
 
-let value: Decision = "PAUSED_EXECUTION_DECISION_UNSPECIFIED";
+let value: Decision = "LOCAL_MCP_DECISION_UNSPECIFIED";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -17,5 +15,5 @@ let value: Decision = "PAUSED_EXECUTION_DECISION_UNSPECIFIED";
 ## Values
 
 ```typescript
-"PAUSED_EXECUTION_DECISION_UNSPECIFIED" | "PAUSED_EXECUTION_DECISION_RUN" | "PAUSED_EXECUTION_DECISION_CANCEL" | Unrecognized<string>
+"LOCAL_MCP_DECISION_UNSPECIFIED" | "LOCAL_MCP_DECISION_ALLOW" | "LOCAL_MCP_DECISION_DENY" | "LOCAL_MCP_DECISION_USE_GATEWAY" | "LOCAL_MCP_DECISION_APPROVAL_REQUIRED" | "LOCAL_MCP_DECISION_ACCESS_REQUESTABLE" | Unrecognized<string>
 ```

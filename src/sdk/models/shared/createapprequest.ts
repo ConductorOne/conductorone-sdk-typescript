@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -77,6 +78,14 @@ export type CreateAppRequest = {
    * Instructions shown to users in the access request form when requesting access for this app.
    */
   instructions?: string | undefined;
+  /**
+   * An HTTPS URL that users with access to the app can open from the app catalog to sign in to the app.
+   */
+  loginUrl?: string | undefined;
+  /**
+   * When true, the app catalog shows login_url to users who currently have access to the app. Defaults to false.
+   */
+  loginUrlVisible?: boolean | undefined;
   matchBatonRef?: AppMatchBatonRef | null | undefined;
   /**
    * Creates the app with this monthly cost per seat. Must be between 0 and 1,000,000 (USD).
@@ -101,7 +110,9 @@ export const CreateAppRequestIdentityMatching$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateAppRequestIdentityMatching
-> = openEnums.outboundSchema(CreateAppRequestIdentityMatching);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateAppRequestIdentityMatching)
+);
 
 /** @internal */
 export type CreateAppRequest$Outbound = {
@@ -116,6 +127,8 @@ export type CreateAppRequest$Outbound = {
   grantPolicyId?: string | undefined;
   identityMatching?: string | undefined;
   instructions?: string | undefined;
+  loginUrl?: string | undefined;
+  loginUrlVisible?: boolean | undefined;
   matchBatonRef?: AppMatchBatonRef$Outbound | null | undefined;
   monthlyCostUsd?: number | undefined;
   owners?: Array<string> | null | undefined;
@@ -128,22 +141,28 @@ export const CreateAppRequest$outboundSchema: z.ZodType<
   CreateAppRequest$Outbound,
   z.ZodTypeDef,
   CreateAppRequest
-> = z.object({
-  annotations: z.record(z.string()).optional(),
-  appEntitlementOwnerRefs: z.nullable(z.array(AppEntitlementRef$outboundSchema))
-    .optional(),
-  certifyPolicyId: z.string().optional(),
-  description: z.string().optional(),
-  displayName: z.string(),
-  grantPolicyId: z.string().optional(),
-  identityMatching: CreateAppRequestIdentityMatching$outboundSchema.optional(),
-  instructions: z.string().optional(),
-  matchBatonRef: z.nullable(AppMatchBatonRef$outboundSchema).optional(),
-  monthlyCostUsd: z.number().int().optional(),
-  owners: z.nullable(z.array(z.string())).optional(),
-  revokePolicyId: z.string().optional(),
-  strictAccessEntitlementProvisioning: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    annotations: z.record(z.string()).optional(),
+    appEntitlementOwnerRefs: z.nullable(
+      z.array(AppEntitlementRef$outboundSchema),
+    ).optional(),
+    certifyPolicyId: z.string().optional(),
+    description: z.string().optional(),
+    displayName: z.string(),
+    grantPolicyId: z.string().optional(),
+    identityMatching: CreateAppRequestIdentityMatching$outboundSchema
+      .optional(),
+    instructions: z.string().optional(),
+    loginUrl: z.string().optional(),
+    loginUrlVisible: z.boolean().optional(),
+    matchBatonRef: z.nullable(AppMatchBatonRef$outboundSchema).optional(),
+    monthlyCostUsd: z.number().int().optional(),
+    owners: z.nullable(z.array(z.string())).optional(),
+    revokePolicyId: z.string().optional(),
+    strictAccessEntitlementProvisioning: z.boolean().optional(),
+  })
+);
 
 export function createAppRequestToJSON(
   createAppRequest: CreateAppRequest,

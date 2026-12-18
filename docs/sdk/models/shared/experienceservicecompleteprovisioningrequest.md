@@ -1,0 +1,20 @@
+# ExperienceServiceCompleteProvisioningRequest
+
+The ExperienceServiceCompleteProvisioningRequest message confirms that the current provisioning step was completed, or reports that it failed.
+
+## Example Usage
+
+```typescript
+import { ExperienceServiceCompleteProvisioningRequest } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: ExperienceServiceCompleteProvisioningRequest = {};
+```
+
+## Fields
+
+| Field                                                                                                                                           | Type                                                                                                                                            | Required                                                                                                                                        | Description                                                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `approvalId`                                                                                                                                    | *string*                                                                                                                                        | :heavy_minus_sign:                                                                                                                              | The approval ID.                                                                                                                                |
+| `comment`                                                                                                                                       | *string*                                                                                                                                        | :heavy_minus_sign:                                                                                                                              | An optional comment, at most 1024 bytes.                                                                                                        |
+| `outcome`                                                                                                                                       | [shared.ExperienceServiceCompleteProvisioningRequestOutcome](../../../sdk/models/shared/experienceservicecompleteprovisioningrequestoutcome.md) | :heavy_minus_sign:                                                                                                                              | The provisioning outcome.                                                                                                                       |
+| `stepId`                                                                                                                                        | *string*                                                                                                                                        | :heavy_minus_sign:                                                                                                                              | The step ID the caller reviewed. If it is no longer current, the request is rejected with reason stale.                                         |

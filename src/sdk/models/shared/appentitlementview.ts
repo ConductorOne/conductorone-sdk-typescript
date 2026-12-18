@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,15 +21,15 @@ import {
 export type AppEntitlementView = {
   appEntitlement?: AppEntitlement | null | undefined;
   /**
-   * JSONPATH expression indicating the location of the App object in the  array.
+   * JSONPATH expression indicating the location of the App object in the expanded array.
    */
   appPath?: string | undefined;
   /**
-   * JSONPATH expression indicating the location of the App Resource Type object in the expanded array.
+   * JSONPATH expression indicating the location of the App Resource object in the expanded array.
    */
   appResourcePath?: string | undefined;
   /**
-   * JSONPATH expression indicating the location of the App Resource object in the  array.
+   * JSONPATH expression indicating the location of the App Resource Type object in the expanded array.
    */
   appResourceTypePath?: string | undefined;
   objectPermissions?: ActorObjectPermissions | null | undefined;
@@ -40,14 +40,16 @@ export const AppEntitlementView$inboundSchema: z.ZodType<
   AppEntitlementView,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  appEntitlement: z.nullable(AppEntitlement$inboundSchema).optional(),
-  appPath: z.string().optional(),
-  appResourcePath: z.string().optional(),
-  appResourceTypePath: z.string().optional(),
-  objectPermissions: z.nullable(ActorObjectPermissions$inboundSchema)
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appEntitlement: z.nullable(AppEntitlement$inboundSchema).optional(),
+    appPath: z.string().optional(),
+    appResourcePath: z.string().optional(),
+    appResourceTypePath: z.string().optional(),
+    objectPermissions: z.nullable(ActorObjectPermissions$inboundSchema)
+      .optional(),
+  })
+);
 
 export function appEntitlementViewFromJSON(
   jsonString: string,

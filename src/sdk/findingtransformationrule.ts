@@ -6,6 +6,7 @@ import { findingTransformationRuleCreateFindingTransformationRule } from "../fun
 import { findingTransformationRuleDeleteFindingTransformationRule } from "../funcs/findingTransformationRuleDeleteFindingTransformationRule.js";
 import { findingTransformationRuleGetFindingTransformationRule } from "../funcs/findingTransformationRuleGetFindingTransformationRule.js";
 import { findingTransformationRuleListFindingTransformationRules } from "../funcs/findingTransformationRuleListFindingTransformationRules.js";
+import { findingTransformationRuleReorderFindingTransformationRules } from "../funcs/findingTransformationRuleReorderFindingTransformationRules.js";
 import { findingTransformationRuleUpdateFindingTransformationRule } from "../funcs/findingTransformationRuleUpdateFindingTransformationRule.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
@@ -107,5 +108,30 @@ export class FindingTransformationRule extends ClientSDK {
       request,
       options,
     ));
+  }
+
+  /**
+   * Reorder Finding Transformation Rules
+   *
+   * @remarks
+   * Reorder all finding transformation rules in one call. Send the ID of every
+   *  transformation rule in the tenant, in the order the rules should run. The
+   *  server assigns evaluation orders 1 to N in that order, in a single
+   *  transaction. The list must contain each rule exactly once: a missing, extra,
+   *  or repeated ID is rejected.
+   */
+  async reorderFindingTransformationRules(
+    request?: shared.ReorderFindingTransformationRulesRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiFindingV1FindingTransformationRuleServiceReorderFindingTransformationRulesResponse
+  > {
+    return unwrapAsync(
+      findingTransformationRuleReorderFindingTransformationRules(
+        this,
+        request,
+        options,
+      ),
+    );
   }
 }

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,6 +20,10 @@ export type C1ConnectorConfigFormComponent = {
    * The appId field.
    */
   appId?: string | undefined;
+  /**
+   * Credential set to edit: production (default) or testing.
+   */
+  configTarget?: string | undefined;
   /**
    * The connectorId field.
    */
@@ -39,12 +43,15 @@ export const C1ConnectorConfigFormComponent$inboundSchema: z.ZodType<
   C1ConnectorConfigFormComponent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  appId: z.string().optional(),
-  connectorId: z.string().optional(),
-  skipActionName: z.string().optional(),
-  submitActionName: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appId: z.string().optional(),
+    configTarget: z.string().optional(),
+    connectorId: z.string().optional(),
+    skipActionName: z.string().optional(),
+    submitActionName: z.string().optional(),
+  })
+);
 
 export function c1ConnectorConfigFormComponentFromJSON(
   jsonString: string,

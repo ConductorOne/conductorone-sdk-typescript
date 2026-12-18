@@ -1,0 +1,23 @@
+# RequestSummary
+
+A request in a list.
+
+## Example Usage
+
+```typescript
+import { RequestSummary } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: RequestSummary = {};
+```
+
+## Fields
+
+| Field                                                                                                                     | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `access`                                                                                                                  | [shared.Access](../../../sdk/models/shared/access.md)                                                                     | :heavy_minus_sign:                                                                                                        | N/A                                                                                                                       |
+| `createdAt`                                                                                                               | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                             | :heavy_minus_sign:                                                                                                        | N/A                                                                                                                       |
+| `id`                                                                                                                      | *string*                                                                                                                  | :heavy_minus_sign:                                                                                                        | The request ID.                                                                                                           |
+| `numericId`                                                                                                               | *number*                                                                                                                  | :heavy_minus_sign:                                                                                                        | The task number shown in C1, such as the number in the task's page. Use it to match the request to its counterpart in C1. |
+| `requestedBy`                                                                                                             | [shared.Person](../../../sdk/models/shared/person.md)                                                                     | :heavy_minus_sign:                                                                                                        | N/A                                                                                                                       |
+| `requestedFor`                                                                                                            | [shared.Person](../../../sdk/models/shared/person.md)                                                                     | :heavy_minus_sign:                                                                                                        | N/A                                                                                                                       |
+| `status`                                                                                                                  | [shared.RequestSummaryStatus](../../../sdk/models/shared/requestsummarystatus.md)                                         | :heavy_minus_sign:                                                                                                        | The request's status.                                                                                                     |

@@ -1,0 +1,22 @@
+# AppUserServiceLookupRequest
+
+The request to look up accounts in one application by a lookup key.
+
+## Example Usage
+
+```typescript
+import { AppUserServiceLookupRequest } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: AppUserServiceLookupRequest = {};
+```
+
+## Fields
+
+| Field                                                                                                                             | Type                                                                                                                              | Required                                                                                                                          | Description                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `appUserStatuses`                                                                                                                 | [shared.AppUserServiceLookupRequestAppUserStatuses](../../../sdk/models/shared/appuserservicelookuprequestappuserstatuses.md)[]   | :heavy_minus_sign:                                                                                                                | A list of account statuses to restrict the results to. When empty, accounts with any status are returned.                         |
+| `expandMask`                                                                                                                      | [shared.AppUserExpandMask](../../../sdk/models/shared/appuserexpandmask.md)                                                       | :heavy_minus_sign:                                                                                                                | N/A                                                                                                                               |
+| `key`                                                                                                                             | *string*                                                                                                                          | :heavy_minus_sign:                                                                                                                | The name of a lookup key configured for the application.                                                                          |
+| `pageSize`                                                                                                                        | *number*                                                                                                                          | :heavy_minus_sign:                                                                                                                | The pageSize where 0 <= pageSize <= 100. Values < 10 will be set to 10. A value of 0 returns the default page size (currently 25) |
+| `pageToken`                                                                                                                       | *string*                                                                                                                          | :heavy_minus_sign:                                                                                                                | The pageToken field.                                                                                                              |
+| `value`                                                                                                                           | *string*                                                                                                                          | :heavy_minus_sign:                                                                                                                | The value to match. Surrounding whitespace and case are ignored.                                                                  |
