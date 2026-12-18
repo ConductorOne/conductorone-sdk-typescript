@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -42,6 +43,17 @@ import {
  * Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
  */
 export type Config = {
+  /**
+   * The type of the serialized message.
+   */
+  atType?: string | undefined;
+  additionalProperties?: { [k: string]: any } | undefined;
+};
+
+/**
+ * Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+ */
+export type TestingConfig = {
   /**
    * The type of the serialized message.
    */
@@ -121,6 +133,11 @@ export type Connector = {
    * The reason the connector sync was disabled.
    */
   syncDisabledReason?: string | undefined;
+  /**
+   * Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+   */
+  testingConfig?: TestingConfig | null | undefined;
+  testingConfigUpdatedAt?: Date | null | undefined;
   updatedAt?: Date | null | undefined;
   /**
    * The userIds field is used to define the integration owners of the connector.
@@ -189,6 +206,10 @@ export type ConnectorInput = {
    */
   syncDisabledReason?: string | undefined;
   /**
+   * Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+   */
+  testingConfig?: TestingConfig | null | undefined;
+  /**
    * The userIds field is used to define the integration owners of the connector.
    */
   userIds?: Array<string> | null | undefined;
@@ -196,17 +217,19 @@ export type ConnectorInput = {
 
 /** @internal */
 export const Config$inboundSchema: z.ZodType<Config, z.ZodTypeDef, unknown> =
-  collectExtraKeys$(
-    z.object({
-      "@type": z.string().optional(),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "@type": "atType",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        "@type": z.string().optional(),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "@type": "atType",
+      });
+    })
+  );
 /** @internal */
 export type Config$Outbound = {
   "@type"?: string | undefined;
@@ -218,18 +241,20 @@ export const Config$outboundSchema: z.ZodType<
   Config$Outbound,
   z.ZodTypeDef,
   Config
-> = z.object({
-  atType: z.string().optional(),
-  additionalProperties: z.record(z.any()).optional(),
-}).transform((v) => {
-  return {
-    ...v.additionalProperties,
-    ...remap$(v, {
-      atType: "@type",
-      additionalProperties: null,
-    }),
-  };
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atType: z.string().optional(),
+    additionalProperties: z.record(z.any()).optional(),
+  }).transform((v) => {
+    return {
+      ...v.additionalProperties,
+      ...remap$(v, {
+        atType: "@type",
+        additionalProperties: null,
+      }),
+    };
+  })
+);
 
 export function configToJSON(config: Config): string {
   return JSON.stringify(Config$outboundSchema.parse(config));
@@ -245,48 +270,113 @@ export function configFromJSON(
 }
 
 /** @internal */
+export const TestingConfig$inboundSchema: z.ZodType<
+  TestingConfig,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      "@type": z.string().optional(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "@type": "atType",
+    });
+  })
+);
+/** @internal */
+export type TestingConfig$Outbound = {
+  "@type"?: string | undefined;
+  [additionalProperties: string]: unknown;
+};
+
+/** @internal */
+export const TestingConfig$outboundSchema: z.ZodType<
+  TestingConfig$Outbound,
+  z.ZodTypeDef,
+  TestingConfig
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atType: z.string().optional(),
+    additionalProperties: z.record(z.any()).optional(),
+  }).transform((v) => {
+    return {
+      ...v.additionalProperties,
+      ...remap$(v, {
+        atType: "@type",
+        additionalProperties: null,
+      }),
+    };
+  })
+);
+
+export function testingConfigToJSON(testingConfig: TestingConfig): string {
+  return JSON.stringify(TestingConfig$outboundSchema.parse(testingConfig));
+}
+export function testingConfigFromJSON(
+  jsonString: string,
+): SafeParseResult<TestingConfig, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TestingConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TestingConfig' from JSON`,
+  );
+}
+
+/** @internal */
 export const Connector$inboundSchema: z.ZodType<
   Connector,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  appId: z.string().optional(),
-  canResumeSync: z.boolean().optional(),
-  catalogId: z.string().optional(),
-  config: z.nullable(z.lazy(() => Config$inboundSchema)).optional(),
-  configUpdatedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  connectorApiVersion: z.number().int().optional(),
-  connectorSyncCronSchedule: z.nullable(ConnectorSyncCronSchedule$inboundSchema)
-    .optional(),
-  createdAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  deletedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.string().optional(),
-  disableCheckBadSync: z.boolean().optional(),
-  displayName: z.string().optional(),
-  downloadUrl: z.string().optional(),
-  id: z.string().optional(),
-  oauthAuthorizedAs: z.nullable(OAuth2AuthorizedAs$inboundSchema).optional(),
-  parallelSyncWorkerCount: z.nullable(z.number().int()).optional(),
-  profileAllowList: z.nullable(z.array(z.string())).optional(),
-  profileIgnoreList: z.nullable(z.array(z.string())).optional(),
-  status: z.nullable(ConnectorStatus$inboundSchema).optional(),
-  syncConfig: z.nullable(SyncConfig$inboundSchema).optional(),
-  syncDisabledAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  syncDisabledCategory: z.string().optional(),
-  syncDisabledReason: z.string().optional(),
-  updatedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  userIds: z.nullable(z.array(z.string())).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appId: z.string().optional(),
+    canResumeSync: z.boolean().optional(),
+    catalogId: z.string().optional(),
+    config: z.nullable(z.lazy(() => Config$inboundSchema)).optional(),
+    configUpdatedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    connectorApiVersion: z.number().int().optional(),
+    connectorSyncCronSchedule: z.nullable(
+      ConnectorSyncCronSchedule$inboundSchema,
+    ).optional(),
+    createdAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    deletedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.string().optional(),
+    disableCheckBadSync: z.boolean().optional(),
+    displayName: z.string().optional(),
+    downloadUrl: z.string().optional(),
+    id: z.string().optional(),
+    oauthAuthorizedAs: z.nullable(OAuth2AuthorizedAs$inboundSchema).optional(),
+    parallelSyncWorkerCount: z.nullable(z.number().int()).optional(),
+    profileAllowList: z.nullable(z.array(z.string())).optional(),
+    profileIgnoreList: z.nullable(z.array(z.string())).optional(),
+    status: z.nullable(ConnectorStatus$inboundSchema).optional(),
+    syncConfig: z.nullable(SyncConfig$inboundSchema).optional(),
+    syncDisabledAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    syncDisabledCategory: z.string().optional(),
+    syncDisabledReason: z.string().optional(),
+    testingConfig: z.nullable(z.lazy(() => TestingConfig$inboundSchema))
+      .optional(),
+    testingConfigUpdatedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    updatedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    userIds: z.nullable(z.array(z.string())).optional(),
+  })
+);
 
 export function connectorFromJSON(
   jsonString: string,
@@ -320,6 +410,7 @@ export type ConnectorInput$Outbound = {
   syncConfig?: SyncConfig$Outbound | null | undefined;
   syncDisabledCategory?: string | undefined;
   syncDisabledReason?: string | undefined;
+  testingConfig?: TestingConfig$Outbound | null | undefined;
   userIds?: Array<string> | null | undefined;
 };
 
@@ -328,29 +419,33 @@ export const ConnectorInput$outboundSchema: z.ZodType<
   ConnectorInput$Outbound,
   z.ZodTypeDef,
   ConnectorInput
-> = z.object({
-  appId: z.string().optional(),
-  canResumeSync: z.boolean().optional(),
-  catalogId: z.string().optional(),
-  config: z.nullable(z.lazy(() => Config$outboundSchema)).optional(),
-  connectorSyncCronSchedule: z.nullable(
-    ConnectorSyncCronSchedule$outboundSchema,
-  ).optional(),
-  description: z.string().optional(),
-  disableCheckBadSync: z.boolean().optional(),
-  displayName: z.string().optional(),
-  id: z.string().optional(),
-  oauthAuthorizedAs: z.nullable(OAuth2AuthorizedAsInput$outboundSchema)
-    .optional(),
-  parallelSyncWorkerCount: z.nullable(z.number().int()).optional(),
-  profileAllowList: z.nullable(z.array(z.string())).optional(),
-  profileIgnoreList: z.nullable(z.array(z.string())).optional(),
-  status: z.nullable(ConnectorStatus$outboundSchema).optional(),
-  syncConfig: z.nullable(SyncConfig$outboundSchema).optional(),
-  syncDisabledCategory: z.string().optional(),
-  syncDisabledReason: z.string().optional(),
-  userIds: z.nullable(z.array(z.string())).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appId: z.string().optional(),
+    canResumeSync: z.boolean().optional(),
+    catalogId: z.string().optional(),
+    config: z.nullable(z.lazy(() => Config$outboundSchema)).optional(),
+    connectorSyncCronSchedule: z.nullable(
+      ConnectorSyncCronSchedule$outboundSchema,
+    ).optional(),
+    description: z.string().optional(),
+    disableCheckBadSync: z.boolean().optional(),
+    displayName: z.string().optional(),
+    id: z.string().optional(),
+    oauthAuthorizedAs: z.nullable(OAuth2AuthorizedAsInput$outboundSchema)
+      .optional(),
+    parallelSyncWorkerCount: z.nullable(z.number().int()).optional(),
+    profileAllowList: z.nullable(z.array(z.string())).optional(),
+    profileIgnoreList: z.nullable(z.array(z.string())).optional(),
+    status: z.nullable(ConnectorStatus$outboundSchema).optional(),
+    syncConfig: z.nullable(SyncConfig$outboundSchema).optional(),
+    syncDisabledCategory: z.string().optional(),
+    syncDisabledReason: z.string().optional(),
+    testingConfig: z.nullable(z.lazy(() => TestingConfig$outboundSchema))
+      .optional(),
+    userIds: z.nullable(z.array(z.string())).optional(),
+  })
+);
 
 export function connectorInputToJSON(connectorInput: ConnectorInput): string {
   return JSON.stringify(ConnectorInput$outboundSchema.parse(connectorInput));

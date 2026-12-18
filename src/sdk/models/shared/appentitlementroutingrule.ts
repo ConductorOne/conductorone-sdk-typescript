@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -49,9 +49,9 @@ export type AppEntitlementRoutingRule = {
    *
    * @remarks
    *  (priority asc, id asc). On create, this is a 1-indexed insertion slot and
-   *  the server re-packs siblings densely; omit it to append last. Ignored on
-   *  update — use ReorderAppEntitlementRoutingRules (list order = priority order)
-   *  to change an existing rule's position.
+   *  the server re-packs siblings densely; omit it to append last. Not accepted
+   *  on update — use ReorderAppEntitlementRoutingRules (list order = priority
+   *  order) to change an existing rule's position.
    */
   priority?: number | undefined;
   settings?: AppEntitlementRoutingRuleSettings | null | undefined;
@@ -63,26 +63,28 @@ export const AppEntitlementRoutingRule$inboundSchema: z.ZodType<
   AppEntitlementRoutingRule,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  appId: z.string().optional(),
-  condition: z.string().optional(),
-  createdAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  deletedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.string().optional(),
-  displayName: z.string().optional(),
-  enabled: z.boolean().optional(),
-  id: z.string().optional(),
-  priority: z.number().int().optional(),
-  settings: z.nullable(AppEntitlementRoutingRuleSettings$inboundSchema)
-    .optional(),
-  updatedAt: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appId: z.string().optional(),
+    condition: z.string().optional(),
+    createdAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    deletedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.string().optional(),
+    displayName: z.string().optional(),
+    enabled: z.boolean().optional(),
+    id: z.string().optional(),
+    priority: z.number().int().optional(),
+    settings: z.nullable(AppEntitlementRoutingRuleSettings$inboundSchema)
+      .optional(),
+    updatedAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  })
+);
 
 export function appEntitlementRoutingRuleFromJSON(
   jsonString: string,

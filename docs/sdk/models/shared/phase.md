@@ -1,14 +1,13 @@
 # Phase
 
-Durable execution progress and milestone timestamps. Pending refreshes
- expose their current phase; terminal runs retain timings for analysis.
+The phase field.
 
 ## Example Usage
 
 ```typescript
 import { Phase } from "conductorone-sdk-typescript/sdk/models/shared";
 
-let value: Phase = "REPORT_RUN_PHASE_PREPARING_SCRATCH";
+let value: Phase = "LOCAL_MCP_REPORT_PHASE_PRE";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -16,5 +15,5 @@ let value: Phase = "REPORT_RUN_PHASE_PREPARING_SCRATCH";
 ## Values
 
 ```typescript
-"REPORT_RUN_PHASE_UNSPECIFIED" | "REPORT_RUN_PHASE_REQUESTED" | "REPORT_RUN_PHASE_PREPARING_SCRATCH" | "REPORT_RUN_PHASE_RUNNING_FUNCTION" | "REPORT_RUN_PHASE_FINALIZING_OUTPUT" | "REPORT_RUN_PHASE_SUCCEEDED" | "REPORT_RUN_PHASE_FAILED" | Unrecognized<string>
+"LOCAL_MCP_REPORT_PHASE_UNSPECIFIED" | "LOCAL_MCP_REPORT_PHASE_PRE" | "LOCAL_MCP_REPORT_PHASE_POST" | Unrecognized<string>
 ```

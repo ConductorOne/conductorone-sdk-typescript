@@ -94,7 +94,7 @@ run();
 
 ## delete
 
-Delete deletes the owners from a given app entitlement.
+Delete deletes the owners from a given app entitlement. Returns NOT_FOUND if the entitlement has been deleted.
 
 ### Example Usage
 
@@ -256,7 +256,7 @@ run();
 
 ## add
 
-Add an owner to a given app entitlement.
+Add an owner to a given app entitlement. Returns NOT_FOUND if the entitlement has been deleted.
 
 ### Example Usage
 
@@ -337,7 +337,7 @@ run();
 
 ## set
 
-Sets the owners for a given app entitlement to the specified list of users.
+Sets the owners for a given app entitlement to the specified list of users. Duplicate ids are ignored; ids that are not existing users are rejected with INVALID_ARGUMENT and nothing is changed. Returns NOT_FOUND if the entitlement has been deleted.
 
 ### Example Usage
 
@@ -418,7 +418,7 @@ run();
 
 ## remove
 
-Remove an owner from a given app entitlement.
+Remove an owner from a given app entitlement. Returns NOT_FOUND if the entitlement has been deleted.
 
 ### Example Usage
 

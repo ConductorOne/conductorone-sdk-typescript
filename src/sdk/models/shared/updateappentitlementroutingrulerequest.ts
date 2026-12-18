@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   AppEntitlementRoutingRuleSettings,
   AppEntitlementRoutingRuleSettings$Outbound,
@@ -25,7 +26,7 @@ export type UpdateAppEntitlementRoutingRuleRequest = {
    */
   description?: string | undefined;
   /**
-   * The displayName field.
+   * Required when update_mask is unset or includes display_name.
    */
   displayName?: string | undefined;
   /**
@@ -33,6 +34,7 @@ export type UpdateAppEntitlementRoutingRuleRequest = {
    */
   enabled?: boolean | undefined;
   settings?: AppEntitlementRoutingRuleSettings | null | undefined;
+  updateMask?: string | null | undefined;
 };
 
 /** @internal */
@@ -42,6 +44,7 @@ export type UpdateAppEntitlementRoutingRuleRequest$Outbound = {
   displayName?: string | undefined;
   enabled?: boolean | undefined;
   settings?: AppEntitlementRoutingRuleSettings$Outbound | null | undefined;
+  updateMask?: string | null | undefined;
 };
 
 /** @internal */
@@ -49,14 +52,17 @@ export const UpdateAppEntitlementRoutingRuleRequest$outboundSchema: z.ZodType<
   UpdateAppEntitlementRoutingRuleRequest$Outbound,
   z.ZodTypeDef,
   UpdateAppEntitlementRoutingRuleRequest
-> = z.object({
-  condition: z.string().optional(),
-  description: z.string().optional(),
-  displayName: z.string().optional(),
-  enabled: z.boolean().optional(),
-  settings: z.nullable(AppEntitlementRoutingRuleSettings$outboundSchema)
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    condition: z.string().optional(),
+    description: z.string().optional(),
+    displayName: z.string().optional(),
+    enabled: z.boolean().optional(),
+    settings: z.nullable(AppEntitlementRoutingRuleSettings$outboundSchema)
+      .optional(),
+    updateMask: z.nullable(z.string()).optional(),
+  })
+);
 
 export function updateAppEntitlementRoutingRuleRequestToJSON(
   updateAppEntitlementRoutingRuleRequest:

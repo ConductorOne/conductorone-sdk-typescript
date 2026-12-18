@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,9 +16,21 @@ export type SystemLogServiceListEventsResponse = {
    */
   list?: Array<{ [k: string]: any }> | null | undefined;
   /**
-   * The nextPageToken field.
+   * Send this value as page_token to continue the current traversal. An empty
+   *
+   * @remarks
+   *  value means there are no more pages in the traversal.
    */
   nextPageToken?: string | undefined;
+  /**
+   * An opaque position to save after processing this response and send as
+   *
+   * @remarks
+   *  page_token on the next poll, including after an empty page. Unlike
+   *  next_page_token, it does not indicate more results in the current traversal.
+   *  This field may be absent when checkpoint polling is not available.
+   */
+  pollingCheckpoint?: string | undefined;
 };
 
 /** @internal */
@@ -26,10 +38,13 @@ export const SystemLogServiceListEventsResponse$inboundSchema: z.ZodType<
   SystemLogServiceListEventsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  list: z.nullable(z.array(z.record(z.any()))).optional(),
-  nextPageToken: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    list: z.nullable(z.array(z.record(z.any()))).optional(),
+    nextPageToken: z.string().optional(),
+    pollingCheckpoint: z.string().optional(),
+  })
+);
 
 export function systemLogServiceListEventsResponseFromJSON(
   jsonString: string,

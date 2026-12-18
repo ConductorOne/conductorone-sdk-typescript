@@ -8,9 +8,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import { ConductoroneSDKTypescriptError } from "../sdk/models/errors/conductoronesdktypescripterror.js";
 import {
   ConnectionError,
@@ -29,7 +28,7 @@ import { Result } from "../sdk/types/fp.js";
  * Set
  *
  * @remarks
- * Sets the owners for a given app to the specified list of users.
+ * Sets the owners for a given app to the specified list of users. Duplicate ids are ignored; ids that are not existing users are rejected with INVALID_ARGUMENT and nothing is changed. Returns NOT_FOUND if the app has been deleted.
  */
 export function appOwnersSet(
   client: ConductoroneSDKTypescriptCore,
@@ -95,7 +94,11 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/api/v1/apps/{app_id}/owners")(pathParams);
+  const pathResult = encodePath("/api/v1/apps/{app_id}/owners", pathParams);
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",

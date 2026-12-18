@@ -3,19 +3,23 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
   EdgeTokenResources,
   EdgeTokenResources$inboundSchema,
 } from "./edgetokenresources.js";
+import {
+  UsableEdgeInferenceRoute,
+  UsableEdgeInferenceRoute$inboundSchema,
+} from "./usableedgeinferenceroute.js";
 
 /**
  * UsableEdge is the secret-free connection target authorized for the calling person.
  *
  * @remarks
- *  It excludes policy, routes, credential configuration, and administrative identities.
+ *  It excludes policy, upstream targets, credential configuration, and administrative identities.
  */
 export type UsableEdge = {
   /**
@@ -42,6 +46,14 @@ export type UsableEdge = {
    */
   id?: string | undefined;
   /**
+   * Inference routes (models) the caller can name on this Edge, in the Edge's
+   *
+   * @remarks
+   *  route order. Set only when an inference resource is returned, and only while
+   *  every route of the Edge is live; empty otherwise.
+   */
+  inferenceRoutes?: Array<UsableEdgeInferenceRoute> | null | undefined;
+  /**
    * Audience to use when exchanging a token for this Edge.
    */
   tokenAudience?: string | undefined;
@@ -53,15 +65,19 @@ export const UsableEdge$inboundSchema: z.ZodType<
   UsableEdge,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  allowInferenceBearerTokens: z.boolean().optional(),
-  appId: z.string().optional(),
-  displayName: z.string().optional(),
-  grantedScopes: z.nullable(z.array(z.string())).optional(),
-  id: z.string().optional(),
-  tokenAudience: z.string().optional(),
-  tokenResources: z.nullable(EdgeTokenResources$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allowInferenceBearerTokens: z.boolean().optional(),
+    appId: z.string().optional(),
+    displayName: z.string().optional(),
+    grantedScopes: z.nullable(z.array(z.string())).optional(),
+    id: z.string().optional(),
+    inferenceRoutes: z.nullable(z.array(UsableEdgeInferenceRoute$inboundSchema))
+      .optional(),
+    tokenAudience: z.string().optional(),
+    tokenResources: z.nullable(EdgeTokenResources$inboundSchema).optional(),
+  })
+);
 
 export function usableEdgeFromJSON(
   jsonString: string,

@@ -320,7 +320,7 @@ run();
 
 ## update
 
-Update an existing app.
+Update an existing app. Returns NOT_FOUND if the app has been deleted.
 
 ### Example Usage
 

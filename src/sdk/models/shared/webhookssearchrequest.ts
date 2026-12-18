@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   WebhookRef,
   WebhookRef$Outbound,
@@ -22,7 +23,7 @@ export type WebhooksSearchRequest = {
    */
   pageToken?: string | undefined;
   /**
-   * A text query to match against webhook names and descriptions.
+   * A text query to match against webhook names.
    */
   query?: string | undefined;
   /**
@@ -44,12 +45,14 @@ export const WebhooksSearchRequest$outboundSchema: z.ZodType<
   WebhooksSearchRequest$Outbound,
   z.ZodTypeDef,
   WebhooksSearchRequest
-> = z.object({
-  pageSize: z.number().int().optional(),
-  pageToken: z.string().optional(),
-  query: z.string().optional(),
-  refs: z.nullable(z.array(WebhookRef$outboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    pageSize: z.number().int().optional(),
+    pageToken: z.string().optional(),
+    query: z.string().optional(),
+    refs: z.nullable(z.array(WebhookRef$outboundSchema)).optional(),
+  })
+);
 
 export function webhooksSearchRequestToJSON(
   webhooksSearchRequest: WebhooksSearchRequest,

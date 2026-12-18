@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -13,7 +14,7 @@ import { OpenEnum } from "../../types/enums.js";
  *  only (backward-compatible default). RUN or CANCEL creates a bulk action
  *  to resolve them asynchronously.
  */
-export const Decision = {
+export const ClearAutomationCircuitBreakerRequestDecision = {
   PausedExecutionDecisionUnspecified: "PAUSED_EXECUTION_DECISION_UNSPECIFIED",
   PausedExecutionDecisionRun: "PAUSED_EXECUTION_DECISION_RUN",
   PausedExecutionDecisionCancel: "PAUSED_EXECUTION_DECISION_CANCEL",
@@ -25,7 +26,9 @@ export const Decision = {
  *  only (backward-compatible default). RUN or CANCEL creates a bulk action
  *  to resolve them asynchronously.
  */
-export type Decision = OpenEnum<typeof Decision>;
+export type ClearAutomationCircuitBreakerRequestDecision = OpenEnum<
+  typeof ClearAutomationCircuitBreakerRequestDecision
+>;
 
 /**
  * The ClearAutomationCircuitBreakerRequest message.
@@ -38,7 +41,7 @@ export type ClearAutomationCircuitBreakerRequest = {
    *  only (backward-compatible default). RUN or CANCEL creates a bulk action
    *  to resolve them asynchronously.
    */
-  decision?: Decision | undefined;
+  decision?: ClearAutomationCircuitBreakerRequestDecision | undefined;
   /**
    * Admin-supplied reason when decision is CANCEL. Up to 1024 bytes.
    */
@@ -46,11 +49,14 @@ export type ClearAutomationCircuitBreakerRequest = {
 };
 
 /** @internal */
-export const Decision$outboundSchema: z.ZodType<
-  string,
-  z.ZodTypeDef,
-  Decision
-> = openEnums.outboundSchema(Decision);
+export const ClearAutomationCircuitBreakerRequestDecision$outboundSchema:
+  z.ZodType<
+    string,
+    z.ZodTypeDef,
+    ClearAutomationCircuitBreakerRequestDecision
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(ClearAutomationCircuitBreakerRequestDecision)
+  );
 
 /** @internal */
 export type ClearAutomationCircuitBreakerRequest$Outbound = {
@@ -63,10 +69,13 @@ export const ClearAutomationCircuitBreakerRequest$outboundSchema: z.ZodType<
   ClearAutomationCircuitBreakerRequest$Outbound,
   z.ZodTypeDef,
   ClearAutomationCircuitBreakerRequest
-> = z.object({
-  decision: Decision$outboundSchema.optional(),
-  reason: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    decision: ClearAutomationCircuitBreakerRequestDecision$outboundSchema
+      .optional(),
+    reason: z.string().optional(),
+  })
+);
 
 export function clearAutomationCircuitBreakerRequestToJSON(
   clearAutomationCircuitBreakerRequest: ClearAutomationCircuitBreakerRequest,

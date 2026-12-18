@@ -7,8 +7,10 @@
 * [listOwnedServiceAccounts](#listownedserviceaccounts) - List Owned Service Accounts
 * [list](#list) - List
 * [listAppUserCredentials](#listappusercredentials) - List App User Credentials
+* [~~merge~~](#merge) - Merge :warning: **Deprecated**
 * [listAppUsersForUser](#listappusersforuser) - List App Users For User
 * [update](#update) - Update
+* [lookup](#lookup) - Lookup
 * [search](#search) - Search
 
 ## listOwnedServiceAccounts
@@ -247,6 +249,93 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## ~~merge~~
+
+This endpoint is deprecated and will be removed. Manual app user merges are moving to merge plans.
+ Merge one app user (the source) into another app user in the same app (the target).
+ The source's connector and external source records, and its lookup bindings, move to
+ the target in one transaction. Grants, owners, and the target's identity user binding
+ stay as they are. The source is removed by the next uplift. A merge cannot be undone.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="c1.api.app.v1.AppUserService.Merge" method="post" path="/api/v1/apps/{app_id}/app_users/{target_app_user_id}/merge" -->
+```typescript
+import { ConductoroneSDKTypescript } from "conductorone-sdk-typescript";
+
+const conductoroneSDKTypescript = new ConductoroneSDKTypescript({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const result = await conductoroneSDKTypescript.appUser.merge({
+    appId: "<id>",
+    targetAppUserId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ConductoroneSDKTypescriptCore } from "conductorone-sdk-typescript/core.js";
+import { appUserMerge } from "conductorone-sdk-typescript/funcs/appUserMerge.js";
+
+// Use `ConductoroneSDKTypescriptCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const conductoroneSDKTypescript = new ConductoroneSDKTypescriptCore({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const res = await appUserMerge(conductoroneSDKTypescript, {
+    appId: "<id>",
+    targetAppUserId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("appUserMerge failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.C1ApiAppV1AppUserServiceMergeRequest](../../sdk/models/operations/c1apiappv1appuserservicemergerequest.md)                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.C1ApiAppV1AppUserServiceMergeResponse](../../sdk/models/operations/c1apiappv1appuserservicemergeresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listAppUsersForUser
 
 List app user accounts within a specific app that are correlated to a given C1 user.
@@ -403,6 +492,103 @@ run();
 ### Response
 
 **Promise\<[operations.C1ApiAppV1AppUserServiceUpdateResponse](../../sdk/models/operations/c1apiappv1appuserserviceupdateresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## lookup
+
+Look up accounts in one application by the exact value of a lookup key.
+ Lookup keys are configured for the application by ConductorOne support; the
+ value is compared after trimming surrounding whitespace and ignoring case.
+
+ Results are as current as Search: an account created or changed by a sync
+ can be found by its new value a short time after the sync updates it, and
+ an account changed outside a sync is updated at the next sync.
+
+ The request fails with FAILED_PRECONDITION, rather than returning a result
+ that could be wrong, when the lookup key is not enabled, not configured, not
+ yet ready, or matches more than 1,000 accounts for one value. When the key's
+ data cannot confirm that no account has the value, a lookup whose first page is
+ empty, including when app_user_statuses excludes every match, also fails with
+ FAILED_PRECONDITION instead of returning an empty list; matching accounts are
+ still returned. Fall back to Search in either case.
+
+ The request fails with PERMISSION_DENIED for a user who can only see some
+ of the tenant's accounts. Use Search instead, which returns the accounts
+ that user can see.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="c1.api.app.v1.AppUserService.Lookup" method="post" path="/api/v1/lookup/apps/{app_id}/app_users" -->
+```typescript
+import { ConductoroneSDKTypescript } from "conductorone-sdk-typescript";
+
+const conductoroneSDKTypescript = new ConductoroneSDKTypescript({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const result = await conductoroneSDKTypescript.appUser.lookup({
+    appId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ConductoroneSDKTypescriptCore } from "conductorone-sdk-typescript/core.js";
+import { appUserLookup } from "conductorone-sdk-typescript/funcs/appUserLookup.js";
+
+// Use `ConductoroneSDKTypescriptCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const conductoroneSDKTypescript = new ConductoroneSDKTypescriptCore({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const res = await appUserLookup(conductoroneSDKTypescript, {
+    appId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("appUserLookup failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.C1ApiAppV1AppUserServiceLookupRequest](../../sdk/models/operations/c1apiappv1appuserservicelookuprequest.md)                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.C1ApiAppV1AppUserServiceLookupResponse](../../sdk/models/operations/c1apiappv1appuserservicelookupresponse.md)\>**
 
 ### Errors
 

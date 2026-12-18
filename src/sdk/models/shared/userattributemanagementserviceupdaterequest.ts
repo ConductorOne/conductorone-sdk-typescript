@@ -3,6 +3,9 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import {
   UserAttributeMapConfigExpandMask,
   UserAttributeMapConfigExpandMask$Outbound,
@@ -20,10 +23,33 @@ import {
 } from "./userattributetype.js";
 
 /**
+ * Only valid for Additional Email, Additional Username, Employee ID and Manager.
+ */
+export const UserAttributeManagementServiceUpdateRequestDirectoryValues = {
+  UserAttributeMappingDirectoryValuesUnspecified:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_UNSPECIFIED",
+  UserAttributeMappingDirectoryValuesInclude:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_INCLUDE",
+  UserAttributeMappingDirectoryValuesExclude:
+    "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_EXCLUDE",
+} as const;
+/**
+ * Only valid for Additional Email, Additional Username, Employee ID and Manager.
+ */
+export type UserAttributeManagementServiceUpdateRequestDirectoryValues =
+  OpenEnum<typeof UserAttributeManagementServiceUpdateRequestDirectoryValues>;
+
+/**
  * The UserAttributeManagementServiceUpdateRequest message.
  */
 export type UserAttributeManagementServiceUpdateRequest = {
   attributeType: UserAttributeType | null;
+  /**
+   * Only valid for Additional Email, Additional Username, Employee ID and Manager.
+   */
+  directoryValues?:
+    | UserAttributeManagementServiceUpdateRequestDirectoryValues
+    | undefined;
   expandMask?: UserAttributeMapConfigExpandMask | null | undefined;
   /**
    * The fallbacks field.
@@ -37,8 +63,21 @@ export type UserAttributeManagementServiceUpdateRequest = {
 };
 
 /** @internal */
+export const UserAttributeManagementServiceUpdateRequestDirectoryValues$outboundSchema:
+  z.ZodType<
+    string,
+    z.ZodTypeDef,
+    UserAttributeManagementServiceUpdateRequestDirectoryValues
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      UserAttributeManagementServiceUpdateRequestDirectoryValues,
+    )
+  );
+
+/** @internal */
 export type UserAttributeManagementServiceUpdateRequest$Outbound = {
   attributeType: UserAttributeType$Outbound | null;
+  directoryValues?: string | undefined;
   expandMask?: UserAttributeMapConfigExpandMask$Outbound | null | undefined;
   fallbacks?: Array<UserAttributeMappingFallback$Outbound> | null | undefined;
   profileTypeIds?: Array<string> | null | undefined;
@@ -51,15 +90,21 @@ export const UserAttributeManagementServiceUpdateRequest$outboundSchema:
     UserAttributeManagementServiceUpdateRequest$Outbound,
     z.ZodTypeDef,
     UserAttributeManagementServiceUpdateRequest
-  > = z.object({
-    attributeType: z.nullable(UserAttributeType$outboundSchema),
-    expandMask: z.nullable(UserAttributeMapConfigExpandMask$outboundSchema)
-      .optional(),
-    fallbacks: z.nullable(z.array(UserAttributeMappingFallback$outboundSchema))
-      .optional(),
-    profileTypeIds: z.nullable(z.array(z.string())).optional(),
-    updateMask: z.nullable(z.string()).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      attributeType: z.nullable(UserAttributeType$outboundSchema),
+      directoryValues:
+        UserAttributeManagementServiceUpdateRequestDirectoryValues$outboundSchema
+          .optional(),
+      expandMask: z.nullable(UserAttributeMapConfigExpandMask$outboundSchema)
+        .optional(),
+      fallbacks: z.nullable(
+        z.array(UserAttributeMappingFallback$outboundSchema),
+      ).optional(),
+      profileTypeIds: z.nullable(z.array(z.string())).optional(),
+      updateMask: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function userAttributeManagementServiceUpdateRequestToJSON(
   userAttributeManagementServiceUpdateRequest:

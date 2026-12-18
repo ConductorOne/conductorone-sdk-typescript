@@ -15,9 +15,10 @@ let value: C1ConnectorConfigFormComponent = {};
 
 ## Fields
 
-| Field                       | Type                        | Required                    | Description                 |
-| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| `appId`                     | *string*                    | :heavy_minus_sign:          | The appId field.            |
-| `connectorId`               | *string*                    | :heavy_minus_sign:          | The connectorId field.      |
-| `skipActionName`            | *string*                    | :heavy_minus_sign:          | The skipActionName field.   |
-| `submitActionName`          | *string*                    | :heavy_minus_sign:          | The submitActionName field. |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `appId`                                                  | *string*                                                 | :heavy_minus_sign:                                       | The appId field.                                         |
+| `configTarget`                                           | *string*                                                 | :heavy_minus_sign:                                       | Credential set to edit: production (default) or testing. |
+| `connectorId`                                            | *string*                                                 | :heavy_minus_sign:                                       | The connectorId field.                                   |
+| `skipActionName`                                         | *string*                                                 | :heavy_minus_sign:                                       | The skipActionName field.                                |
+| `submitActionName`                                       | *string*                                                 | :heavy_minus_sign:                                       | The submitActionName field.                              |

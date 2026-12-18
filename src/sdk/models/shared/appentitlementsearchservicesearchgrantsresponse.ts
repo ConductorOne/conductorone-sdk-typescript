@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -31,14 +32,14 @@ export type AppEntitlementSearchServiceSearchGrantsResponseExpanded = {
  */
 export type AppEntitlementSearchServiceSearchGrantsResponse = {
   /**
-   * The expanded field.
+   * The objects requested by expand_mask, shared by every item in list. Empty when expand_mask is not set.
    */
   expanded?:
     | Array<AppEntitlementSearchServiceSearchGrantsResponseExpanded>
     | null
     | undefined;
   /**
-   * The list field.
+   * The grants. Each entitlement's app_path, app_resource_type_path, and app_resource_path point into the top-level expanded array.
    */
   list?: Array<AppEntitlementWithUserBinding> | null | undefined;
   /**
@@ -53,17 +54,19 @@ export const AppEntitlementSearchServiceSearchGrantsResponseExpanded$inboundSche
     AppEntitlementSearchServiceSearchGrantsResponseExpanded,
     z.ZodTypeDef,
     unknown
-  > = collectExtraKeys$(
-    z.object({
-      "@type": z.string().optional(),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "@type": "atType",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        "@type": z.string().optional(),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "@type": "atType",
+      });
+    })
+  );
 
 export function appEntitlementSearchServiceSearchGrantsResponseExpandedFromJSON(
   jsonString: string,
@@ -86,16 +89,16 @@ export const AppEntitlementSearchServiceSearchGrantsResponse$inboundSchema:
     AppEntitlementSearchServiceSearchGrantsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    expanded: z.nullable(
-      z.array(z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      expanded: z.nullable(z.array(z.lazy(() =>
         AppEntitlementSearchServiceSearchGrantsResponseExpanded$inboundSchema
-      )),
-    ).optional(),
-    list: z.nullable(z.array(AppEntitlementWithUserBinding$inboundSchema))
-      .optional(),
-    nextPageToken: z.string().optional(),
-  });
+      ))).optional(),
+      list: z.nullable(z.array(AppEntitlementWithUserBinding$inboundSchema))
+        .optional(),
+      nextPageToken: z.string().optional(),
+    })
+  );
 
 export function appEntitlementSearchServiceSearchGrantsResponseFromJSON(
   jsonString: string,
