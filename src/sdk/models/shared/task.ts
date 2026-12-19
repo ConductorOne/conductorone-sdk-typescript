@@ -146,6 +146,22 @@ export const Recommendation = {
 export type Recommendation = OpenEnum<typeof Recommendation>;
 
 /**
+ * The channel through which this task was created.
+ */
+export const TaskSource = {
+  SourceUnspecified: "SOURCE_UNSPECIFIED",
+  SourceC1: "SOURCE_C1",
+  SourceJira: "SOURCE_JIRA",
+  SourceSlack: "SOURCE_SLACK",
+  SourceCopilotAgents: "SOURCE_COPILOT_AGENTS",
+  SourceServicenow: "SOURCE_SERVICENOW",
+} as const;
+/**
+ * The channel through which this task was created.
+ */
+export type TaskSource = OpenEnum<typeof TaskSource>;
+
+/**
  * The current state of the task as defined by the `state_enum`
  */
 export const TaskState = {
@@ -242,6 +258,10 @@ export type Task = {
    *  Populated at ticket creation time for inherited grant revocations.
    */
   revocationTargets?: Array<TaskRevocationTarget> | null | undefined;
+  /**
+   * The channel through which this task was created.
+   */
+  source?: TaskSource | undefined;
   /**
    * The current state of the task as defined by the `state_enum`
    */
@@ -362,6 +382,19 @@ export const Recommendation$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Recommendation));
 
 /** @internal */
+export const TaskSource$inboundSchema: z.ZodType<
+  TaskSource,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TaskSource));
+/** @internal */
+export const TaskSource$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  TaskSource
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(TaskSource));
+
+/** @internal */
 export const TaskState$inboundSchema: z.ZodType<
   TaskState,
   z.ZodTypeDef,
@@ -407,6 +440,7 @@ export const Task$inboundSchema: z.ZodType<Task, z.ZodTypeDef, unknown> =
       recommendation: Recommendation$inboundSchema.optional(),
       revocationTargets: z.nullable(z.array(TaskRevocationTarget$inboundSchema))
         .optional(),
+      source: TaskSource$inboundSchema.optional(),
       state: TaskState$inboundSchema.optional(),
       stepApproverIds: z.nullable(z.array(z.string())).optional(),
       type: z.nullable(TaskType$inboundSchema).optional(),
@@ -441,6 +475,7 @@ export type Task$Outbound = {
   processing?: string | undefined;
   recommendation?: string | undefined;
   revocationTargets?: Array<TaskRevocationTarget$Outbound> | null | undefined;
+  source?: string | undefined;
   state?: string | undefined;
   stepApproverIds?: Array<string> | null | undefined;
   type?: TaskType$Outbound | null | undefined;
@@ -480,6 +515,7 @@ export const Task$outboundSchema: z.ZodType<Task$Outbound, z.ZodTypeDef, Task> =
       revocationTargets: z.nullable(
         z.array(TaskRevocationTarget$outboundSchema),
       ).optional(),
+      source: TaskSource$outboundSchema.optional(),
       state: TaskState$outboundSchema.optional(),
       stepApproverIds: z.nullable(z.array(z.string())).optional(),
       type: z.nullable(TaskType$outboundSchema).optional(),

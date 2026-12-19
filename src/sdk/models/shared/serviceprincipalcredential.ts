@@ -16,6 +16,13 @@ export type ServicePrincipalCredential = {
    */
   allowSourceCidrs?: Array<string> | null | undefined;
   /**
+   * Optional plain-text error message shown when a request using this credential is blocked by allow_source_cidrs.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrsErrorMessage?: string | undefined;
+  /**
    * The full client ID in format: ${cutename}@${tenant}.${installation}/spc
    */
   clientId?: string | undefined;
@@ -52,6 +59,7 @@ export const ServicePrincipalCredential$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allowSourceCidrs: z.nullable(z.array(z.string())).optional(),
+    allowSourceCidrsErrorMessage: z.string().optional(),
     clientId: z.string().optional(),
     createdAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),

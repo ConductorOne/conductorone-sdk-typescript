@@ -59,6 +59,12 @@ export const NativeFormat = {
     "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_CHAT",
   EdgeInferenceNativeFormatAnthropicMessages:
     "EDGE_INFERENCE_NATIVE_FORMAT_ANTHROPIC_MESSAGES",
+  EdgeInferenceNativeFormatOpenaiDecisions:
+    "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_DECISIONS",
+  EdgeInferenceNativeFormatTypesafeSystemone:
+    "EDGE_INFERENCE_NATIVE_FORMAT_TYPESAFE_SYSTEMONE",
+  EdgeInferenceNativeFormatGeminiDecisions:
+    "EDGE_INFERENCE_NATIVE_FORMAT_GEMINI_DECISIONS",
 } as const;
 /**
  * Accepted native client request format; never inferred from caller headers.

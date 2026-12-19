@@ -8,9 +8,18 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * CIDRRestriction defines an IP-based access restriction with an enable toggle and a list of allowed CIDRs.
+ * CIDRRestriction defines an IP-based access restriction with an enable toggle, allowed CIDRs, and an optional custom error message.
  */
 export type CIDRRestriction = {
+  /**
+   * Optional plain-text error message shown to authenticated principals blocked by this restriction.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   *  Note: configuring distinct messages on admin vs. user allowlists surfaces the matched
+   *  bucket's message to the blocked authenticated principal.
+   */
+  customErrorMessage?: string | undefined;
   /**
    * Whether this CIDR restriction is enforced.
    */
@@ -31,12 +40,14 @@ export const CIDRRestriction$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    customErrorMessage: z.string().optional(),
     enabled: z.boolean().optional(),
     sourceCidr: z.nullable(z.array(z.string())).optional(),
   })
 );
 /** @internal */
 export type CIDRRestriction$Outbound = {
+  customErrorMessage?: string | undefined;
   enabled?: boolean | undefined;
   sourceCidr?: Array<string> | null | undefined;
 };
@@ -48,6 +59,7 @@ export const CIDRRestriction$outboundSchema: z.ZodType<
   CIDRRestriction
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    customErrorMessage: z.string().optional(),
     enabled: z.boolean().optional(),
     sourceCidr: z.nullable(z.array(z.string())).optional(),
   })

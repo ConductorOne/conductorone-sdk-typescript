@@ -17,6 +17,13 @@ export type ServicePrincipalServiceCreateCredentialRequest = {
    */
   allowSourceCidrs?: Array<string> | null | undefined;
   /**
+   * Optional plain-text error message shown when a request using this credential is blocked by allow_source_cidrs.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrsErrorMessage?: string | undefined;
+  /**
    * The display name for the new credential.
    */
   displayName?: string | undefined;
@@ -34,6 +41,7 @@ export type ServicePrincipalServiceCreateCredentialRequest = {
 /** @internal */
 export type ServicePrincipalServiceCreateCredentialRequest$Outbound = {
   allowSourceCidrs?: Array<string> | null | undefined;
+  allowSourceCidrsErrorMessage?: string | undefined;
   displayName?: string | undefined;
   expires?: string | null | undefined;
   requireDpop?: boolean | undefined;
@@ -49,6 +57,7 @@ export const ServicePrincipalServiceCreateCredentialRequest$outboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       allowSourceCidrs: z.nullable(z.array(z.string())).optional(),
+      allowSourceCidrsErrorMessage: z.string().optional(),
       displayName: z.string().optional(),
       expires: z.nullable(z.string()).optional(),
       requireDpop: z.boolean().optional(),

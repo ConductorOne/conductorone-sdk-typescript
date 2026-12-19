@@ -6,6 +6,10 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  AppUserMergeRulesDecision,
+  AppUserMergeRulesDecision$inboundSchema,
+} from "./appusermergerulesdecision.js";
 
 /**
  * The merge that moved a record onto its account.
@@ -27,6 +31,7 @@ export type AppUserSourceReasonMerged = {
    * The ID of the account the record was moved off.
    */
   previousAppUserId?: string | undefined;
+  rules?: AppUserMergeRulesDecision | null | undefined;
 };
 
 /** @internal */
@@ -40,6 +45,7 @@ export const AppUserSourceReasonMerged$inboundSchema: z.ZodType<
     mergeRecordId: z.string().optional(),
     planId: z.string().optional(),
     previousAppUserId: z.string().optional(),
+    rules: z.nullable(AppUserMergeRulesDecision$inboundSchema).optional(),
   })
 );
 

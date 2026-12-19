@@ -19,6 +19,13 @@ export type PersonalClient = {
    */
   allowSourceCidr?: Array<string> | null | undefined;
   /**
+   * Optional plain-text error message shown when a request using this credential is blocked by allow_source_cidr.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrErrorMessage?: string | undefined;
+  /**
    * The clientID of the credential.
    */
   clientId?: string | undefined;
@@ -58,6 +65,7 @@ export const PersonalClient$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allowSourceCidr: z.nullable(z.array(z.string())).optional(),
+    allowSourceCidrErrorMessage: z.string().optional(),
     clientId: z.string().optional(),
     createdAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),

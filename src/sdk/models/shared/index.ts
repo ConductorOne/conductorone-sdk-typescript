@@ -335,6 +335,8 @@ export * from "./appusermappermatchcase.js";
 export * from "./appusermappermatchcaseinput.js";
 export * from "./appusermergecelrule.js";
 export * from "./appusermergerule.js";
+export * from "./appusermergerulematch.js";
+export * from "./appusermergerulesdecision.js";
 export * from "./appusermergeruleset.js";
 export * from "./appusermergerulesservicegetresponse.js";
 export * from "./appusermergerulesservicelistsourcesresponse.js";
