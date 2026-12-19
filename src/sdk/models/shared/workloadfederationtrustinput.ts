@@ -21,6 +21,13 @@ export type WorkloadFederationTrustInput = {
    * IP allowlist for token exchange requests matching this trust.
    */
   allowSourceCidrs?: Array<string> | null | undefined;
+  /**
+   * Optional plain-text error message shown when a token exchange matching this trust is blocked by allow_source_cidrs.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrsErrorMessage?: string | undefined;
   c1EdgeService?: C1EdgeServiceInput | null | undefined;
   /**
    * CEL expression evaluated against JWT claims. Must return bool.
@@ -59,6 +66,7 @@ export type WorkloadFederationTrustInput = {
 /** @internal */
 export type WorkloadFederationTrustInput$Outbound = {
   allowSourceCidrs?: Array<string> | null | undefined;
+  allowSourceCidrsErrorMessage?: string | undefined;
   c1EdgeService?: C1EdgeServiceInput$Outbound | null | undefined;
   conditionExpression?: string | undefined;
   description?: string | undefined;
@@ -76,6 +84,7 @@ export const WorkloadFederationTrustInput$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allowSourceCidrs: z.nullable(z.array(z.string())).optional(),
+    allowSourceCidrsErrorMessage: z.string().optional(),
     c1EdgeService: z.nullable(C1EdgeServiceInput$outboundSchema).optional(),
     conditionExpression: z.string().optional(),
     description: z.string().optional(),

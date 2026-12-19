@@ -320,6 +320,7 @@ export const TaskAuditViewSource = {
   SourceJira: "SOURCE_JIRA",
   SourceSlack: "SOURCE_SLACK",
   SourceCopilotAgents: "SOURCE_COPILOT_AGENTS",
+  SourceServicenow: "SOURCE_SERVICENOW",
 } as const;
 /**
  * The source field.

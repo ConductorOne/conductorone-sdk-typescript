@@ -15,5 +15,5 @@ let value: TaskAuditViewSource = "SOURCE_C1";
 ## Values
 
 ```typescript
-"SOURCE_UNSPECIFIED" | "SOURCE_C1" | "SOURCE_JIRA" | "SOURCE_SLACK" | "SOURCE_COPILOT_AGENTS" | Unrecognized<string>
+"SOURCE_UNSPECIFIED" | "SOURCE_C1" | "SOURCE_JIRA" | "SOURCE_SLACK" | "SOURCE_COPILOT_AGENTS" | "SOURCE_SERVICENOW" | Unrecognized<string>
 ```

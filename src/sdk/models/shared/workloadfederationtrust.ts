@@ -19,6 +19,13 @@ export type WorkloadFederationTrust = {
    * IP allowlist for token exchange requests matching this trust.
    */
   allowSourceCidrs?: Array<string> | null | undefined;
+  /**
+   * Optional plain-text error message shown when a token exchange matching this trust is blocked by allow_source_cidrs.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrsErrorMessage?: string | undefined;
   c1EdgeService?: C1EdgeService | null | undefined;
   /**
    * The full client ID of the trust (e.g., "clever-fox-42195@acme.conductorone.com/wfe").
@@ -79,6 +86,7 @@ export const WorkloadFederationTrust$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allowSourceCidrs: z.nullable(z.array(z.string())).optional(),
+    allowSourceCidrsErrorMessage: z.string().optional(),
     c1EdgeService: z.nullable(C1EdgeService$inboundSchema).optional(),
     clientId: z.string().optional(),
     conditionExpression: z.string().optional(),
