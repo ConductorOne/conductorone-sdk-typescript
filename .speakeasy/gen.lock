@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 59dafb44-7e9b-49d4-8e7d-679663d28f0f
 management:
-  docChecksum: 0cbf3499cea937a5f37a8479b41f7dd2
+  docChecksum: fc3b76c1db9bd9102e75b109d4db9414
   docVersion: 0.1.0-alpha
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 1.5.0
-  configChecksum: df59e70c3febe0da05e986cf695b003a
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 1.5.1
+  configChecksum: 1d1504f97919ea25af0408169fe6f491
   repoURL: https://github.com/ConductorOne/conductorone-sdk-typescript.git
   installationURL: https://github.com/ConductorOne/conductorone-sdk-typescript
   published: true
 persistentEdits:
-  generation_id: 518778aa-94e2-4c6a-ac59-75962ddefdfa
-  pristine_commit_hash: 2e450c722db2f895aef6ac0deb12ba52ebaa1106
-  pristine_tree_hash: 677abfb008ed059f14e0c6261dabf3248a3086ba
+  generation_id: 4c8e1b2b-781c-47a0-8e40-437b37a71186
+  pristine_commit_hash: 3c623c4f22631c309778a3710989f3c285459445
+  pristine_tree_hash: 8710e6bff58f81ed9e9c8565429d79038da1a7b9
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -3529,6 +3529,14 @@ trackedFiles:
     id: 9ab55bfff852
     last_write_checksum: sha1:3bc635b11cc4d784f9c1732fc129bf973612b42a
     pristine_git_object: c2abe4ffacd373e07d307e7560546723a40fca66
+  docs/sdk/models/operations/c1apiedgev1edgeservicelistinferencebillingusagerequest.md:
+    id: 80ccd085a541
+    last_write_checksum: sha1:922a9a956b406f5a3aff3d28284219a901f7f5f3
+    pristine_git_object: 37a24478c7493caefab1c122cf1f5731ed2d48eb
+  docs/sdk/models/operations/c1apiedgev1edgeservicelistinferencebillingusageresponse.md:
+    id: 57de8f5f3a6c
+    last_write_checksum: sha1:8713a0dd0e3facf3a7b8620d62a7e48085eb84a6
+    pristine_git_object: 166ceec6b625ccb2326f55812201b8d59cf0ca0a
   docs/sdk/models/operations/c1apiedgev1edgeservicelistinferencecatalogrequest.md:
     id: b05c92fbcb44
     last_write_checksum: sha1:c611f26109a4a4e8826939763cda1a5c86dc02ac
@@ -8333,6 +8341,18 @@ trackedFiles:
     id: b836e4739f4c
     last_write_checksum: sha1:cb2e4918e6f4c8a53d4264afd65a8d04677b4c28
     pristine_git_object: 577b725ea6a7c0cebb785c4869122917538a4451
+  docs/sdk/models/shared/appusermergerulematch.md:
+    id: b60292ac6acb
+    last_write_checksum: sha1:ad08c786b88df90f19fb13ef3ea5c0ff0270ee41
+    pristine_git_object: 1ea89336488ce52c2fe7af6e6fe98a4cbee37481
+  docs/sdk/models/shared/appusermergerulematchbuiltin.md:
+    id: 13907b9aa215
+    last_write_checksum: sha1:828c7879956dc404114cb75fee1c8d04b7424ef7
+    pristine_git_object: 705d407a440e4683c23f31fa790683db897b4d21
+  docs/sdk/models/shared/appusermergerulesdecision.md:
+    id: 04716472dae3
+    last_write_checksum: sha1:826cac9827863da63fb1f53d2812617f5566b5f7
+    pristine_git_object: 724d336fe4c36073f36a8f6c6d8431335aaac4c5
   docs/sdk/models/shared/appusermergeruleset.md:
     id: c27e2970a626
     last_write_checksum: sha1:7084da37b1cfdb68e54c32c65e43be95348c03b3
@@ -8479,8 +8499,8 @@ trackedFiles:
     pristine_git_object: f70a4bd0a9c6843475d04f1450b00b2e58de7469
   docs/sdk/models/shared/appusersourcereasonmerged.md:
     id: 291024fc949d
-    last_write_checksum: sha1:0f9a0d9dc4855f999f22d221bf17939ea02325b0
-    pristine_git_object: c09e6fff89f2440c18e72cf041f24ce01645122d
+    last_write_checksum: sha1:ee5131d928347e9daee92e71f0d78fad12cecc7a
+    pristine_git_object: ba69497ab19dc1bd63c3ca7f90ba8e2139aeb4b0
   docs/sdk/models/shared/appusersourcereasonresourceidmatch.md:
     id: c9836130c152
     last_write_checksum: sha1:b3bf7be5aad188eaf9fdbb2e5fb3375fc3bcfe8d
@@ -9339,8 +9359,8 @@ trackedFiles:
     pristine_git_object: 3f512609b3d894f3d5d480c220336383358cf926
   docs/sdk/models/shared/cidrrestriction.md:
     id: 2536fae84ca4
-    last_write_checksum: sha1:7813b9b7c36836e7f4897d7f0f91090fc0f03fb3
-    pristine_git_object: c451dbb8adcc6765658dc420a4bddbe93230dd0b
+    last_write_checksum: sha1:634f0b02b77f1fc7b8ac11d1e4bcb882574fc2d1
+    pristine_git_object: 04728e7572dbca8388df160706517e5b88d07d1d
   docs/sdk/models/shared/circuitbreakerperiod.md:
     id: 9810e9f0b9fb
     last_write_checksum: sha1:0a4ac693c8590916e6395fcf04dc1bad55038c8a
@@ -11459,8 +11479,8 @@ trackedFiles:
     pristine_git_object: 2a51da85672847b6e3fbd1d329b1f99761ce427d
   docs/sdk/models/shared/edgeinferencecatalogvariantnativeformat.md:
     id: 32fdaefc9965
-    last_write_checksum: sha1:08158bc8e36bb7a26c895e9b4f9b4a1b7da71766
-    pristine_git_object: cf3fdaaf2cbdfe16953f7426c4bef95d2249e941
+    last_write_checksum: sha1:0fd5f6eb396bda6088a554058f073b01efdf04e6
+    pristine_git_object: 89ba26e94651877d74ecb4a4316f72704d27c6b9
   docs/sdk/models/shared/edgeinferencecircuitbreaker.md:
     id: 07808349495e
     last_write_checksum: sha1:441babbddbc25bad4093a8ea5e0541c9d47dd768
@@ -11543,8 +11563,8 @@ trackedFiles:
     pristine_git_object: ffca1f4705afaec882f7cf9c2e3451b3cac60d30
   docs/sdk/models/shared/edgeinferenceserveoptionnativeformat.md:
     id: b6952e9a91f1
-    last_write_checksum: sha1:582268b9437f6faff5ba2a93f8c9306820c75754
-    pristine_git_object: 1218ad1f1c1fcdce73e7612f31f36d3635b1e7c3
+    last_write_checksum: sha1:abc7cff320999b5ac878be2a10ffd150b5b5d75e
+    pristine_git_object: 4a809d08702808c2f5bf98bf71a13569a2359315
   docs/sdk/models/shared/edgeinferencestage.md:
     id: b6414dc23ab8
     last_write_checksum: sha1:1c195d1c90b8ec73d769a0586faafaf1d937953c
@@ -11563,8 +11583,8 @@ trackedFiles:
     pristine_git_object: bf0147a0af5eab022eea6b7cc139b624a440d040
   docs/sdk/models/shared/edgeinferencetokenrates.md:
     id: 36e7be0ce844
-    last_write_checksum: sha1:40e084f01622fe02a915205058baf0d778ced760
-    pristine_git_object: 0057625a4d1dc71708591fdb067f803d3636bf36
+    last_write_checksum: sha1:24d9dcea6feedd2eeb0271c7e0a34aaa77f87cb5
+    pristine_git_object: b786609b33df5dac61b9051ecb11f7f6cd5bfe4c
   docs/sdk/models/shared/edgeinferenceunservedtarget.md:
     id: b3c36e39b035
     last_write_checksum: sha1:6985dda09096d7618c13c58f2d2a9df5556773d3
@@ -11777,6 +11797,10 @@ trackedFiles:
     id: 4fd037d85125
     last_write_checksum: sha1:eaa61e689e0989b17fa5e0240568657dac009ac3
     pristine_git_object: 5ff67a9f6dea416d49b1be8d0a98820195d0f5ed
+  docs/sdk/models/shared/edgeservicelistinferencebillingusageresponse.md:
+    id: 301c76f7bf63
+    last_write_checksum: sha1:06f2a52fa57f5af4114d085a85f680efacf21e60
+    pristine_git_object: 7139b9962b745194b8c4f22c8a2e8ae0754512da
   docs/sdk/models/shared/edgeservicelistinferencecatalogresponse.md:
     id: 1488ac6e655b
     last_write_checksum: sha1:775fd0a8abe217c47c12277f7b89b5e3cec13beb
@@ -12887,8 +12911,8 @@ trackedFiles:
     pristine_git_object: 4f90be32c620d7bbe6ce282e5fb13280daa756d0
   docs/sdk/models/shared/formstringfield.md:
     id: e60db7dcfcfd
-    last_write_checksum: sha1:e7d8063148c09b0ab641d5a5ed06021957111e2a
-    pristine_git_object: 8fbd836a75f6623f8f299217f25ca073a614cd4d
+    last_write_checksum: sha1:d457e0e4e6019a8dbeb3602178ae75cec2827200
+    pristine_git_object: 131df745172b8d449297f5887c5d198e55e0821d
   docs/sdk/models/shared/formstringmapfield.md:
     id: 57dfaa3547a9
     last_write_checksum: sha1:838f712434c6d1052d791f2f4c0682ae6f26a2f7
@@ -15435,8 +15459,8 @@ trackedFiles:
     pristine_git_object: f3947279d5ec9e51ef501d187313c0b6dae9fa36
   docs/sdk/models/shared/nativeformat.md:
     id: 54aed2a537c0
-    last_write_checksum: sha1:7e1232b352f93d2d600a0982c6c8d80e9296d6a9
-    pristine_git_object: ac23ad0b8746ec0f1317049800d45d0c0741f44b
+    last_write_checksum: sha1:e5e0d618e927ae67b7a9bde1cf1a1fd8337928e7
+    pristine_git_object: 0542314e1ce051a53d27e8cbcab719c502c507da
   docs/sdk/models/shared/nhitype.md:
     id: cd9fed66bc0f
     last_write_checksum: sha1:1c9e462064a3b819d27ebf38478dd85caadfa56f
@@ -15939,12 +15963,12 @@ trackedFiles:
     pristine_git_object: 80edd1eac7e290dc7b38513a9fe47a01858ec2c7
   docs/sdk/models/shared/personalclient.md:
     id: e2ec67bea51f
-    last_write_checksum: sha1:b2782a4c09f6cdd901cebabe158fd53ed57ee46b
-    pristine_git_object: fbf547852711f0ce20e0154221d8bb247803f034
+    last_write_checksum: sha1:6329961aafe622c9173cea5a722095afb3b54f0a
+    pristine_git_object: 347807a593403ff5fbcdcf2e7ab942be2c6670b6
   docs/sdk/models/shared/personalclientinput.md:
     id: d389b77eb6ec
-    last_write_checksum: sha1:03334133a8371665becb6de8895480599519ca66
-    pristine_git_object: 8ca2c7c2f7b52257109b20db88e3e973e88d440f
+    last_write_checksum: sha1:c000e19fae9299c4b1db4fe82208759c85c2477b
+    pristine_git_object: 3e95f810dcc2454c80a4155ed1811059048ad550
   docs/sdk/models/shared/personalclientref.md:
     id: 45747c2cf928
     last_write_checksum: sha1:2281aadae0c034cee5c2b9bfbd9a7365cadfd23c
@@ -15959,8 +15983,8 @@ trackedFiles:
     pristine_git_object: ad4ee3a7a65af5057903562a5a61826a67a3a287
   docs/sdk/models/shared/personalclientservicecreaterequest.md:
     id: c9f55dad1649
-    last_write_checksum: sha1:c9a8fba6c06cedec4e91dfc88c72de2015a8a119
-    pristine_git_object: b2ee55fd8abe2dfd35834f137658042db17880ca
+    last_write_checksum: sha1:c7f7c1ad9b0d520a20ad4002231251a1b206caf0
+    pristine_git_object: 038dd110bf461c586f5dc629a9423264708c6ab5
   docs/sdk/models/shared/personalclientservicecreateresponse.md:
     id: b64927b60cd9
     last_write_checksum: sha1:632f1bc95a99923d13413e076f4606fa9148ae5f
@@ -17803,8 +17827,8 @@ trackedFiles:
     pristine_git_object: c35a459fba68b686341672b896641959ad16ecce
   docs/sdk/models/shared/serviceprincipalcredential.md:
     id: 2bd74067122d
-    last_write_checksum: sha1:b8daa6e539bcf24cc3c7bc7ba0777bb8b6351547
-    pristine_git_object: f881fdb3a62c0cdf54644e8599e35b139c96b7c7
+    last_write_checksum: sha1:2bee14918cdf9b678a5647803fbfc62437a8aa0c
+    pristine_git_object: 123ec3b76253ae24af33e995f26255a34dffef8d
   docs/sdk/models/shared/serviceprincipalcredentialinput.md:
     id: 6878a6237911
     last_write_checksum: sha1:e9ec17713a6dd5640a0ead68bcf847a7d1a6d314
@@ -17827,8 +17851,8 @@ trackedFiles:
     pristine_git_object: 0f041ec627d46c903100e1f7dc921d799e2d75df
   docs/sdk/models/shared/serviceprincipalservicecreatecredentialrequest.md:
     id: 091e7182ab55
-    last_write_checksum: sha1:bfd93f87cf0237acc72a0e6ed685a723933362c5
-    pristine_git_object: dee25c3007b75842c696c1eed236ed2c70688b81
+    last_write_checksum: sha1:d0802f14939845955fd19082dee13345bdab188f
+    pristine_git_object: b47c019cfce534498f329905b87af7603169882e
   docs/sdk/models/shared/serviceprincipalservicecreatecredentialresponse.md:
     id: 4fbd1b59ee97
     last_write_checksum: sha1:e6b22a8debcbaff688876198f144873e6537d69e
@@ -18391,8 +18415,8 @@ trackedFiles:
     pristine_git_object: e81c6c6e878279eb81c8944b15af7a839b484f08
   docs/sdk/models/shared/source.md:
     id: fffc69ad7304
-    last_write_checksum: sha1:39b57da80c72a6e7a99c5de2b2362d0c927dcd99
-    pristine_git_object: d0758c607953a10f05964c06057b7e1b6a79829f
+    last_write_checksum: sha1:9765b4a5035a17c4f6332908be6d80bd9274d364
+    pristine_git_object: 87733144aba79d1402cf3c1be024093874d7ef36
   docs/sdk/models/shared/sourcefilter.md:
     id: d8a0d4acb9b8
     last_write_checksum: sha1:44ddb3dd2464970c63dee77340c8b24c12fa46f6
@@ -19025,6 +19049,10 @@ trackedFiles:
     id: bcff6b7cf726
     last_write_checksum: sha1:d3fcfcd1095adf8e8ff5d70b2ce59e882d89adbc
     pristine_git_object: 4ec9ff881ba34dae799aa640bab2cf70219cbf07
+  docs/sdk/models/shared/survivorchosenby.md:
+    id: f11b026a0dd7
+    last_write_checksum: sha1:cc7d7aa72e3f7932a17aaa7f25d59019f15cebce
+    pristine_git_object: 14b1e811100e52a1a798f50f31af11522bb73f75
   docs/sdk/models/shared/syncchangetimelineevent.md:
     id: 35cd9f9c9e2a
     last_write_checksum: sha1:c4d51ecda985c71ba92f16050b4645c1d9bc919e
@@ -19131,8 +19159,8 @@ trackedFiles:
     pristine_git_object: a7daabd5717aa491d1f3ac47519f417a49b6bf9d
   docs/sdk/models/shared/task.md:
     id: c56e1228508d
-    last_write_checksum: sha1:51af52067eeb3160dbfbf598fb4397168c8b0931
-    pristine_git_object: 15327871dd8b73f22c8bf24e278165d109a2b7fc
+    last_write_checksum: sha1:34acefa27d57d6c0afcb043ee2c7764f83a19929
+    pristine_git_object: 3f2af548274a50c2db8b3df14687f49b3889dd44
   docs/sdk/models/shared/taskaction.md:
     id: 15aba50206bd
     last_write_checksum: sha1:75e69603458c0a9b65a7e6729db95347af8bebcf
@@ -19309,6 +19337,10 @@ trackedFiles:
     id: d75db562c6ab
     last_write_checksum: sha1:b7606a635b839a37b1e3cb427c3e4feaeeed0aed
     pristine_git_object: 16d99b8a3b096e32f7b535e0a170536e7026d52f
+  docs/sdk/models/shared/taskauditaccountcreated.md:
+    id: ec81fc7360ab
+    last_write_checksum: sha1:7e5213983c09e6af59de3c649e38311da1dc8f99
+    pristine_git_object: ec181fd9d2e0abadaf87508f8d066de36b2ecc5d
   docs/sdk/models/shared/taskauditaccountdeleted.md:
     id: 1ace1a261dce
     last_write_checksum: sha1:560ebf8482e82a215e15291e559e47a55d2e24b4
@@ -19571,8 +19603,8 @@ trackedFiles:
     pristine_git_object: 7b77b0fc80fa96e6e8f8ed6fe91fb936b1d98607
   docs/sdk/models/shared/taskauditview.md:
     id: bfcb6864b0b2
-    last_write_checksum: sha1:fad6fc268dca14b9ce524c4e97a8d39d286ea275
-    pristine_git_object: f943c91efaacf9b448cb1a52d19322ee958e245c
+    last_write_checksum: sha1:61b3206e13603345f3fb7a6da2f5acc8e1a60870
+    pristine_git_object: bf761562de03866bd9adc1d90c6e6470451ca524
   docs/sdk/models/shared/taskauditvieweventtype.md:
     id: 51054bc22b16
     last_write_checksum: sha1:5cdf6cbec7f514510b69800b5b0f89ac87d00953
@@ -19583,8 +19615,8 @@ trackedFiles:
     pristine_git_object: 9ebffb6cc06d51b3ca7f49831ef0fd13ab47f266
   docs/sdk/models/shared/taskauditviewsource.md:
     id: 7f0264ea3079
-    last_write_checksum: sha1:88b739d7409f28d874fb78103ee0abc8bdec0b3d
-    pristine_git_object: 53642b0e96f6d8e202661d15b9da3fef903edf95
+    last_write_checksum: sha1:24b5544e8179ab3aa17a92c793d421c14ad6a8c4
+    pristine_git_object: 91e851a3c3d6606ad07ea8dedf529520701c6d16
   docs/sdk/models/shared/taskauditwaitforanalysisstepsuccess.md:
     id: 0124656f8e89
     last_write_checksum: sha1:673e43714256831b2ee6f361acc9c1cd178dadb0
@@ -19797,6 +19829,10 @@ trackedFiles:
     id: 8ab03086d59a
     last_write_checksum: sha1:2dc7697a935a38c6088cf7d7a986cef6fbc3f93c
     pristine_git_object: c879e4be6c0e1d6f5aa1c58da6cc3f30a135e9a4
+  docs/sdk/models/shared/tasksource.md:
+    id: 71480f554949
+    last_write_checksum: sha1:98417661542fb101afbb1d9aeaa6745c0a9b8769
+    pristine_git_object: 81f705fb3ffae4f2cd6ee7e61bf63f633bfbbfe5
   docs/sdk/models/shared/taskstate.md:
     id: 166cdea800b6
     last_write_checksum: sha1:1dea8792ef38743ca07d2a6ecd14169f2bfd5bc1
@@ -19929,6 +19965,10 @@ trackedFiles:
     id: c531a0a35786
     last_write_checksum: sha1:640be19d81bf147fc5f77e03d729e8624aa529f6
     pristine_git_object: c8bcccf5bdd5c612419ea40fb8ed34ac2823eee7
+  docs/sdk/models/shared/tbinferencebillingusagerow.md:
+    id: 9beb7dcd0456
+    last_write_checksum: sha1:db8c0863e6428aa5be753ccc2a95325682ba355a
+    pristine_git_object: ae676635edb866b73d1e08cc5ad6b598920f4421
   docs/sdk/models/shared/tbinferencecallerhealth.md:
     id: 6a5ffa84dd43
     last_write_checksum: sha1:54342593bec1aac46966d1dd7c4d07ab5522ed41
@@ -20153,6 +20193,14 @@ trackedFiles:
     id: 85a11501f425
     last_write_checksum: sha1:efd2fd5ce59ca3ec98a2e02867bd8e60e3d6332a
     pristine_git_object: 9cf7b328e78a38e8fb50d8ab4dee65cfade39878
+  docs/sdk/models/shared/textfieldpreset.md:
+    id: e6b3e49f1d62
+    last_write_checksum: sha1:91b4900da377d241b36a43697b1428c48c3d3654
+    pristine_git_object: 4cd4cc419b176573fb238a1c69c5c066d7dffe71
+  docs/sdk/models/shared/textfieldwithpresets.md:
+    id: bade95902c14
+    last_write_checksum: sha1:7fae9b0c1a5c34affa3981da94ae800314b7fbfb
+    pristine_git_object: c82a4bfdabb4804b0e69a088353589daac602964
   docs/sdk/models/shared/tffieldmapping.md:
     id: b9ec3b6b7d5f
     last_write_checksum: sha1:248ccfec934696928133f2f32ba581148595a1a4
@@ -20763,8 +20811,8 @@ trackedFiles:
     pristine_git_object: d9a0b93b1ebe0eb450fe30a3ae5e227b1f3c4443
   docs/sdk/models/shared/usableedgeinferenceroutenativeformat.md:
     id: 517e06488279
-    last_write_checksum: sha1:fa0b1bb60cbfe6e4a3ed87f1a1428e0b57841b5a
-    pristine_git_object: c0d90916b2db03aecd1589b8d29a10c2166b3e54
+    last_write_checksum: sha1:1bce07cd1126270f20c925fa5b226fe20fd699af
+    pristine_git_object: 5ed6c9be0da70a8ebb3611d59ec703d8647f375d
   docs/sdk/models/shared/usableedgeinferenceroutepublication.md:
     id: 45dd3d81f47e
     last_write_checksum: sha1:ef990437f113f9bd120120609a3fb93d921900e2
@@ -21475,8 +21523,8 @@ trackedFiles:
     pristine_git_object: 1cf419e659f1929c3a6d456d93783b0dac0579ab
   docs/sdk/models/shared/workloadfederationservicecreatetrustrequest.md:
     id: ec1b67adf31f
-    last_write_checksum: sha1:a17fd9ae89f49d651f0d0bae52298ab13cc83610
-    pristine_git_object: c09ecf79ee64f12c3f46358b94209146d086d626
+    last_write_checksum: sha1:35e7a73d1643c98f64dd4783f27b0f90bb4912d7
+    pristine_git_object: 5db321a231aec82b9610517440530cd3fa7f5c36
   docs/sdk/models/shared/workloadfederationservicecreatetrustresponse.md:
     id: a40a7db32afd
     last_write_checksum: sha1:0422185ad7e8e4a523d42c773aed07e475b06c7f
@@ -21555,12 +21603,12 @@ trackedFiles:
     pristine_git_object: ff0dd77432064826c98bfc01a11ddaf9bf3ebb28
   docs/sdk/models/shared/workloadfederationtrust.md:
     id: 3069795f8772
-    last_write_checksum: sha1:cc2f724afbf5e6379695664394184edd2eb7e134
-    pristine_git_object: 824ad1d351d9500a694a2b2d6668661c63d5b229
+    last_write_checksum: sha1:9841772aa2d966614dc0dde4ca257128ebf008bb
+    pristine_git_object: 34773fbf32471c1a961eaff2adc1c4f4576fab42
   docs/sdk/models/shared/workloadfederationtrustinput.md:
     id: 09345ebc0f79
-    last_write_checksum: sha1:18f9417da53f9ac1e8caf9b12c2903f6c0986e5d
-    pristine_git_object: 9de9ade3a23e788b69c771d0913d8da4e9f26b4f
+    last_write_checksum: sha1:9d006fac00a2c7c79caab35ea468bfa3116b34c8
+    pristine_git_object: a853571d23fdb4f733413ba57f50c84b868cefdb
   docs/sdk/models/shared/writeauthorizationconfig.md:
     id: c30a09c5c0b9
     last_write_checksum: sha1:f7fa4a8368d8b9b2ecbd3c96f81c3cf82529ea13
@@ -22199,8 +22247,8 @@ trackedFiles:
     pristine_git_object: 43bb3f899e6c71cdfb9d6c56b9c4456a91e7dfdf
   docs/sdks/edge/README.md:
     id: 1eed554496d4
-    last_write_checksum: sha1:2120cb7206ab79dd2e7ec9b29082e969420540e7
-    pristine_git_object: afe78d87443fd82568d00b89bf328afcfd74c156
+    last_write_checksum: sha1:d02a7588559b720e4cb6af2fa85fb996adeafb0f
+    pristine_git_object: 7213225cb676871799e9526f6cac8a1b4e27398e
   docs/sdks/edgeintegration/README.md:
     id: a23af74bacfb
     last_write_checksum: sha1:458d2929f630895aa897a2190374c9703ea7080e
@@ -22663,12 +22711,12 @@ trackedFiles:
     pristine_git_object: 4197193c1b6f3312ff719fdc18664af74a9a2e92
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:07f559af394063b34c434671808eacdfa05c3f13
-    pristine_git_object: a0a3b36b8ef91dcfc861f0b2af4605da7b24d0e9
+    last_write_checksum: sha1:2a189d8f94364dc7f2de92808573e04a50b6c8bb
+    pristine_git_object: 0de05a491af749c0f47b01005abacb94a22276df
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:52dd524c4a468158f203f280d7f9e9e6b9f1a4de
-    pristine_git_object: 3a40481eaa33150e444c5a6eedeffbe3843ab744
+    last_write_checksum: sha1:a934cc7a27e18da03185a7062c19e4624d23978c
+    pristine_git_object: 1d6c993b790a0d1623c9bebbdcb403514e295a2a
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9e9467bb3a3695fbb9dbea72f3ff87ffff00287a
@@ -24113,6 +24161,10 @@ trackedFiles:
     id: a6f5eac0f376
     last_write_checksum: sha1:8ddf6c388aea09f8f4a93aa36e58610fa6d7b320
     pristine_git_object: 4503c67fd5465417b98837eb4bc7d700ec36ad9d
+  src/funcs/edgeListInferenceBillingUsage.ts:
+    id: f3677dca5cdb
+    last_write_checksum: sha1:d44fcf8e71f1b8209d23fa0aa1129f8d729d9b42
+    pristine_git_object: c7b7bcf8391b494e38757ff8166fb6572d1f94a3
   src/funcs/edgeListInferenceCatalog.ts:
     id: a8ddb41c37e5
     last_write_checksum: sha1:44ea2c7db340524f0f479f2870444aee2efa6135
@@ -26459,8 +26511,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:1a190ac45e362d01b1e66476bae34f687ced9ad5
-    pristine_git_object: c3a721ab23e6cbbb9b8e0eab1bcbdc9599c2ac4a
+    last_write_checksum: sha1:f6fd384ff1ed1ff3382ff05174b119928237caef
+    pristine_git_object: eabe9f1a4601d9e76dd35dfe74b7f9b3d5892199
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -27071,12 +27123,12 @@ trackedFiles:
     pristine_git_object: 8c0924e7bef61d1063f3a108ed41eaf964220745
   src/sdk/edge.lazy.ts:
     id: 3e40bdfef281
-    last_write_checksum: sha1:8088cc56464485b02045cc3cfee7860a7a9e3b0d
-    pristine_git_object: 7062303c6b5421e8d5e78618151fbd8aaa27a5ff
+    last_write_checksum: sha1:77e651277f849b0b3219718e5b48d6186861467a
+    pristine_git_object: 29d0c5754dc863ef9ed85b4a4dc780323569b12f
   src/sdk/edge.ts:
     id: f04fac79c2a3
-    last_write_checksum: sha1:e3ecf246afe2a30c8d2bed6475de8d823c7335f8
-    pristine_git_object: ee1603105b0080393533aac124064776dfc842da
+    last_write_checksum: sha1:6550e8d39fae23a18dece4b4d316a6b658055fe5
+    pristine_git_object: 291aec766ba72a4211f87d21dd45dcfcf71efc44
   src/sdk/edgeintegration.lazy.ts:
     id: 0b235020ac32
     last_write_checksum: sha1:0e04504252ceb203c6eb8b78d5fce36c5dba1a8d
@@ -29285,6 +29337,10 @@ trackedFiles:
     id: 9efafd144494
     last_write_checksum: sha1:7f12de6d33889375ca3edbabf0d266cc3e0314cc
     pristine_git_object: d8b15647edc556d71eb48b30b5400e6a7d8e14c4
+  src/sdk/models/operations/c1apiedgev1edgeservicelistinferencebillingusage.ts:
+    id: 8799bdc32eff
+    last_write_checksum: sha1:1f69accd7d5ddc6ce5ec82896cbf03b21b77e120
+    pristine_git_object: 7a17653f62ed6ca69d4653135ce2621b25fdc2ee
   src/sdk/models/operations/c1apiedgev1edgeservicelistinferencecatalog.ts:
     id: 45cf4cd434d1
     last_write_checksum: sha1:c41ad648e8bea34088a14eda927a7f6a42f32cb0
@@ -31179,8 +31235,8 @@ trackedFiles:
     pristine_git_object: 6cee2f4199c088b352d7110985e318a9847e247a
   src/sdk/models/operations/index.ts:
     id: b2864d0519d7
-    last_write_checksum: sha1:0dcf76ed7b63a0e3391723e1985024aad44766c6
-    pristine_git_object: dcce01eaf8dced90557af582d9878060816b5114
+    last_write_checksum: sha1:2f601d488667a34d4fe6e2dd848e63d1720b048c
+    pristine_git_object: 4f74db8acfae6227b082c9e43ecda113f2706ffa
   src/sdk/models/shared/a2uiaction.ts:
     id: 36fd6ece39bb
     last_write_checksum: sha1:7b9c601bbfe3c20b7286151a1ec3e2567eeacc7e
@@ -32513,6 +32569,14 @@ trackedFiles:
     id: 8a23bad92bfc
     last_write_checksum: sha1:2bb45db43f830529ea18b76afba7a4626af689d5
     pristine_git_object: ba83b2d0923a95045df602088b7ab09e9f1a5b97
+  src/sdk/models/shared/appusermergerulematch.ts:
+    id: 09c00b8f1e0d
+    last_write_checksum: sha1:35f51aef35f4af78025c34b3d54370c144553c06
+    pristine_git_object: b12067285b80cd5a0aa58b6907701bf1eef6a07a
+  src/sdk/models/shared/appusermergerulesdecision.ts:
+    id: 955f2f5c3504
+    last_write_checksum: sha1:8837dc748809e7870f867c4a80bcd16d5ff4790b
+    pristine_git_object: 16a1ed79474ad6fe45684a81716a4a87abf0a2b3
   src/sdk/models/shared/appusermergeruleset.ts:
     id: c15baa675746
     last_write_checksum: sha1:cdf1c3b3153caf2550b43a235b2a9eb64ea473e1
@@ -32615,8 +32679,8 @@ trackedFiles:
     pristine_git_object: 4a172e8ebee3a281d7a7fb75eaba51ae59eded2a
   src/sdk/models/shared/appusersourcereasonmerged.ts:
     id: 853ef4fac4ed
-    last_write_checksum: sha1:5edebe0edb9528a6c525335b1a5a32718182ba4f
-    pristine_git_object: c38e733815298ac3674c1d4cc4ade93c2d7ff53e
+    last_write_checksum: sha1:dd470247ab9bdec64b074de94a04ad44f336eae6
+    pristine_git_object: 017b0b5ae75ebfb0633f0e1d975d7c67ad75ef9e
   src/sdk/models/shared/appusersourcereasonresourceidmatch.ts:
     id: cbbd1d917962
     last_write_checksum: sha1:d345eb0e252a344e1e3b7b104bd02477f1ee4ea4
@@ -33307,8 +33371,8 @@ trackedFiles:
     pristine_git_object: d3f211437e7333ad136e0736ac2c354974d10619
   src/sdk/models/shared/cidrrestriction.ts:
     id: 1a7782c0460b
-    last_write_checksum: sha1:5fbc4212690903eb47657922522ed2538880b99d
-    pristine_git_object: 5ede73a8986ae0d386f4ed2f89bd891bd4fc2801
+    last_write_checksum: sha1:a94c335eb9b4e56a64037e37a22dad2bfe3aa6be
+    pristine_git_object: 79ae88ba6c5085f43b274fd6201b77b5f8d5d2f6
   src/sdk/models/shared/classifier.ts:
     id: 34414644c29b
     last_write_checksum: sha1:f51fce2730a897708d1aee6e2a17013057cb9084
@@ -34927,8 +34991,8 @@ trackedFiles:
     pristine_git_object: da16d3c6de489459b4ed4718d290ba13e1e4ea8f
   src/sdk/models/shared/edgeinferencecatalogvariant.ts:
     id: 7659b1b3899a
-    last_write_checksum: sha1:2cdafe99c18dc7dc9c3966c060c048d48684a162
-    pristine_git_object: 1964679dc39fe283f15ba5ddb4c0fbdf009283f2
+    last_write_checksum: sha1:634317b058dfe920009872aa3cdaf041fa23b610
+    pristine_git_object: aa09f5301fc6c5d27e5d33c8b2479947135a2f09
   src/sdk/models/shared/edgeinferencecircuitbreaker.ts:
     id: e4a34ec45e4f
     last_write_checksum: sha1:25f404e78c7743423cda9fe747c1a675a150282f
@@ -34983,8 +35047,8 @@ trackedFiles:
     pristine_git_object: 0f667586b8a3afd7e52877d0cae0d4e92fd48a6f
   src/sdk/models/shared/edgeinferencepricingwindow.ts:
     id: 3c684f32425b
-    last_write_checksum: sha1:000da196352a9f03e60a8e56d8c5d2ef42afd337
-    pristine_git_object: c5c7632a384ddba750b56a1e9e933fdb9e9c36c3
+    last_write_checksum: sha1:bbf25d3b6a0bc622b1c7405c08f667c3387a4224
+    pristine_git_object: 11b7c4d914748ab092430c882e8267b9a3829148
   src/sdk/models/shared/edgeinferenceregistrymodel.ts:
     id: 5aab38682a14
     last_write_checksum: sha1:bda8167d85f7c39d009ebbbcf14226cdc93dbfe4
@@ -34995,8 +35059,8 @@ trackedFiles:
     pristine_git_object: e556f4e6e1abade58ebdedf8e91ed907e4e1d5bb
   src/sdk/models/shared/edgeinferenceroute.ts:
     id: b5825b966b8f
-    last_write_checksum: sha1:53aeb876a367e3adaa24d314c8b8056dff8bf338
-    pristine_git_object: 278588fff1c42ff44e75ccd91f51cdfa82f4162b
+    last_write_checksum: sha1:c918c0dd96f98b2be6e3c9a3e5975280114e6d11
+    pristine_git_object: ad61af267fb443cb527bbe1b555b2b6118821154
   src/sdk/models/shared/edgeinferencerouteoption.ts:
     id: 84156223f95b
     last_write_checksum: sha1:3489b4d01719383d51b03145da9dc902ab0c1b16
@@ -35007,8 +35071,8 @@ trackedFiles:
     pristine_git_object: 27676b73d2e6539ade2d8728982295200d66ee83
   src/sdk/models/shared/edgeinferenceserveoption.ts:
     id: 2bb671749984
-    last_write_checksum: sha1:3778b6f3aa3472a4e54f8d57840447c1142b0b33
-    pristine_git_object: f24fd3b9d922d12b175f1646ede233da585b8ae9
+    last_write_checksum: sha1:f3665fbbfeb816b8b3adfcfc778a16831a35c402
+    pristine_git_object: 723cfe6f5dae2a9cdfa6484fa7ed801f50670097
   src/sdk/models/shared/edgeinferencestage.ts:
     id: 66c3be8c39ed
     last_write_checksum: sha1:deb8af0e89fd33a5ba8b5904ee02b5baff52e785
@@ -35027,8 +35091,8 @@ trackedFiles:
     pristine_git_object: fe7084fcce6792ba1fa2e1a19aa4d81ae33c96ed
   src/sdk/models/shared/edgeinferencetokenrates.ts:
     id: 8a92de722130
-    last_write_checksum: sha1:b353648e52d357d8f4c92b62c494a59da924b5ce
-    pristine_git_object: b12f320ebc33ea1d3a6af22346469363df377a39
+    last_write_checksum: sha1:509ef13cba9f3393e2b5fc677ecc979c115e7efd
+    pristine_git_object: 1667151bcbefe0a33267acd4a0b9b2b9b12a8a2d
   src/sdk/models/shared/edgeinferenceunservedtarget.ts:
     id: e19473c31b37
     last_write_checksum: sha1:5a0058950b599c33c21d9f42e026cce095b355fb
@@ -35213,6 +35277,10 @@ trackedFiles:
     id: a6fc569a72ec
     last_write_checksum: sha1:e39543685628d4106176242150ba1feb388d1eb7
     pristine_git_object: 246a7a4a7c08d30bd0c70eb56dd321f7d2729dd5
+  src/sdk/models/shared/edgeservicelistinferencebillingusageresponse.ts:
+    id: 8701e6a626e5
+    last_write_checksum: sha1:7b3a5180d9fe03e0eb5b1e054855d2b6c930aead
+    pristine_git_object: 351404e2b4b20de7b00225fd28a9e8a3da96e106
   src/sdk/models/shared/edgeservicelistinferencecatalogresponse.ts:
     id: 43d897a016cd
     last_write_checksum: sha1:8455b56fa21121415c4ce8d24f80eb06afdb20ee
@@ -36067,8 +36135,8 @@ trackedFiles:
     pristine_git_object: 20980a82d1cf2e2cdb8915d75752a8973dae0c6f
   src/sdk/models/shared/formstringfield.ts:
     id: 5688893efadb
-    last_write_checksum: sha1:48d12e9213846990323b836410005694b2127e3d
-    pristine_git_object: a9a24c5c586a13b85e1c3b9b5bff0cd666d60ca5
+    last_write_checksum: sha1:eab909500abef533541daea5dcf151c33e10e14e
+    pristine_git_object: 34b0f3cd82bc904a1e9cddf227b56d62323e1594
   src/sdk/models/shared/formstringmapfield.ts:
     id: ce5de678ab9c
     last_write_checksum: sha1:6ba8270817c1b31faa01ea68857889215e9c75da
@@ -37099,8 +37167,8 @@ trackedFiles:
     pristine_git_object: 3d14f988f3cc3df073b8a21ca6def4d08160691e
   src/sdk/models/shared/index.ts:
     id: e97e906e3c14
-    last_write_checksum: sha1:ee5707bb5bc7a5396ecb5e4baab75788cd32931f
-    pristine_git_object: d1a6810416fc22530a84438a6c84638eacfed17b
+    last_write_checksum: sha1:e2a7bb7f7aeec75481c1250efa50ffc97a134db8
+    pristine_git_object: 2f3184fa1f8e8c684a8a237fd5dd472f2567ff48
   src/sdk/models/shared/informationstepaction.ts:
     id: 5d0eca62b390
     last_write_checksum: sha1:45cd45830c77c353824a4ed3c65bef78992ac0e6
@@ -38467,12 +38535,12 @@ trackedFiles:
     pristine_git_object: b79b57680c7889405a8a3673d94a4b96f9c2e7a6
   src/sdk/models/shared/personalclient.ts:
     id: e1a318176c24
-    last_write_checksum: sha1:a8471725d911fb6a3d99e90903b8494e70002ad1
-    pristine_git_object: 3b033dcf130245d7214b3c6a063c42eeac44cacf
+    last_write_checksum: sha1:18ced4104fce08a9c5b5dfefab6bafdb4bf4257b
+    pristine_git_object: c6e7f034d5b2cb08c2170fe817428ae6ab8e6450
   src/sdk/models/shared/personalclientinput.ts:
     id: db71289ad7bd
-    last_write_checksum: sha1:c89a45a17ac27090fb184138e8fe5402f4a9656c
-    pristine_git_object: dc1c83c3c7f049d7dd90d3a31817bc7269463982
+    last_write_checksum: sha1:b2565e227c9821d0eff02637276e471a85c0db8e
+    pristine_git_object: 86eb3e2cfdee308a5f2f0fa1372767073c934ed5
   src/sdk/models/shared/personalclientref.ts:
     id: 1fa68f8231e9
     last_write_checksum: sha1:a13a4daa83b61f35d7f170fc4b00f591dc8adaad
@@ -38487,8 +38555,8 @@ trackedFiles:
     pristine_git_object: f3b55e38eefe87d14df34166494dd9bec8292796
   src/sdk/models/shared/personalclientservicecreaterequest.ts:
     id: af4b5a4082b8
-    last_write_checksum: sha1:ad85880c4cd8485c494b23b2a081581350c15945
-    pristine_git_object: ed931e8a022251cbac4bc240f31489bcac2bf34e
+    last_write_checksum: sha1:1928d7b6df89c6392b5f90da39d2a1d664e13b86
+    pristine_git_object: 58e3bb58ca23a007b80a972d70e68e7de3216cf2
   src/sdk/models/shared/personalclientservicecreateresponse.ts:
     id: a0e543b92e53
     last_write_checksum: sha1:7ad04e12b4ced01dca6bce42c7e54280683d83cc
@@ -39935,8 +40003,8 @@ trackedFiles:
     pristine_git_object: 04fccb3669c05c1b0eb1336cb1eb3cc20ce0aeea
   src/sdk/models/shared/serviceprincipalcredential.ts:
     id: 65caacb43a87
-    last_write_checksum: sha1:263958235b79d6b80d021abe673de4ad61c46d47
-    pristine_git_object: 83c01f1be4e699348356f87acc9b7f78e80e0458
+    last_write_checksum: sha1:99f84803c6c418109500ea91b60300dede9b035a
+    pristine_git_object: b81508745c33495154d8b97e387dbf220621a9a1
   src/sdk/models/shared/serviceprincipalcredentialinput.ts:
     id: 4a0facc56c79
     last_write_checksum: sha1:a323c71402c72b072de75209148e52832b4e29b0
@@ -39959,8 +40027,8 @@ trackedFiles:
     pristine_git_object: ece4f8fd2a84873f8f923c504f2b9ccdc1de3213
   src/sdk/models/shared/serviceprincipalservicecreatecredentialrequest.ts:
     id: 2ac82e3601a1
-    last_write_checksum: sha1:4b5a302697251dc263a95a8d4bffd4a766b9fe3f
-    pristine_git_object: b914ec230cb6ee570f7661e261e4f8871a59ded7
+    last_write_checksum: sha1:9585dae6b597404c07b2607ee35a5ae4cded5cc5
+    pristine_git_object: 0eb2d02e98a0cefea2c8ba0e55e276273d4f56d6
   src/sdk/models/shared/serviceprincipalservicecreatecredentialresponse.ts:
     id: c1d9033d90cb
     last_write_checksum: sha1:c8ef287567e629c105fde222cc3dd6ce5f4ae57a
@@ -40967,8 +41035,8 @@ trackedFiles:
     pristine_git_object: c4b9631a025f43f241c6146f739eca10ea33e713
   src/sdk/models/shared/task.ts:
     id: 8e1995b62561
-    last_write_checksum: sha1:ee271914ceb83de046fe66b17a1466c62a4c2bbe
-    pristine_git_object: 3e6d69049baa0e48d9d31be1b048c3d86fe43ee6
+    last_write_checksum: sha1:1e9e22dc9ad77ed8c73721030eeae2d6f48e60b7
+    pristine_git_object: beff6e13b4dde2ef1a6c2dcafaffb95c41d6a8a5
   src/sdk/models/shared/taskaction.ts:
     id: 9cc5aee7d499
     last_write_checksum: sha1:e25f63bec113f34d3d55c233ac5477b99e3c8950
@@ -41101,6 +41169,10 @@ trackedFiles:
     id: 479951b0f7f5
     last_write_checksum: sha1:6cfd0f8a8b7d51574afe445f05860f4ad80b2f0f
     pristine_git_object: c26d55494cb544e15d13e665a6a2e4d6d4437e3f
+  src/sdk/models/shared/taskauditaccountcreated.ts:
+    id: b0ccad8bbd26
+    last_write_checksum: sha1:a691a5a211869473f9395336efffe3ce0872ddbb
+    pristine_git_object: 4f483d75c345fec4fd30bba601b3d0a92ef5f7b2
   src/sdk/models/shared/taskauditaccountdeleted.ts:
     id: e9995e61802a
     last_write_checksum: sha1:d192b3d80841c2f93dd6e3f1e2f3f0d8d04574e4
@@ -41339,8 +41411,8 @@ trackedFiles:
     pristine_git_object: e334bfb3560795c4f31a423072a322f5ae0bdb29
   src/sdk/models/shared/taskauditview.ts:
     id: 7de3525bd158
-    last_write_checksum: sha1:9c479a1a1aa49559570fbbab06acad9de2c5d423
-    pristine_git_object: ca71e8ce79f2caf4687b38eb1a852d8040afd4d9
+    last_write_checksum: sha1:6e6a38673cf14488e84b196c08cfd0d3ba1cacc4
+    pristine_git_object: 5cc70f9d52a5f84339b8f42ac0c7a5f110b3035a
   src/sdk/models/shared/taskauditviewref.ts:
     id: 198171bb2762
     last_write_checksum: sha1:3c5224cbdb3a3d3d0daf88f9f5805a99f6cddaa5
@@ -41593,6 +41665,10 @@ trackedFiles:
     id: f6f3d3d9f4be
     last_write_checksum: sha1:cb26d63061eaba46d2658cf5d34a4fac8197cefb
     pristine_git_object: 564f693b91bf668b2d78df3249e4750f9d60d111
+  src/sdk/models/shared/tbinferencebillingusagerow.ts:
+    id: 52e16215700d
+    last_write_checksum: sha1:c3b1f78724be2cd0880a8ac42f0a9f0134de20ef
+    pristine_git_object: 0642a4e112c7ade53ae306c4493b3aa15a479482
   src/sdk/models/shared/tbinferencecallerhealth.ts:
     id: 194eb010bba0
     last_write_checksum: sha1:1f47a5b7192783d7508f4882e014293a08936966
@@ -41785,6 +41861,14 @@ trackedFiles:
     id: b259b616a3f4
     last_write_checksum: sha1:1ecff05bac507365975f894f5103bc6f22a54c00
     pristine_git_object: 293547e1fac6abcf2c6d1c2d2fae14a70be92a2c
+  src/sdk/models/shared/textfieldpreset.ts:
+    id: 4b38065ec243
+    last_write_checksum: sha1:b63a6a6cf035eac72fc2e4d155b48351b240ae2b
+    pristine_git_object: f200bf92e7448673b91e1f0653f8d5e7044e8bf1
+  src/sdk/models/shared/textfieldwithpresets.ts:
+    id: 51c1f4ac8124
+    last_write_checksum: sha1:a20625de94eda2661ab49dfdaf27000bac122c0a
+    pristine_git_object: cdb1da3b37d15eec195025c190ff41ae3f8f4ba9
   src/sdk/models/shared/tffieldmapping.ts:
     id: 86de09953ebc
     last_write_checksum: sha1:318cac40172a623b2c462c43d1aa2a7a54c54d1d
@@ -42271,8 +42355,8 @@ trackedFiles:
     pristine_git_object: e9e1ba091208fde78fddfe69613ddfcc443e84d4
   src/sdk/models/shared/usableedgeinferenceroute.ts:
     id: 3fc80e1873a2
-    last_write_checksum: sha1:67efc90ab671080d69e3f9fd0d6ab026b21687eb
-    pristine_git_object: f4f3973c7e279aa4b212cb111d6efc277cb61542
+    last_write_checksum: sha1:64599b546c0007625015160b00db2f2f0e0234c2
+    pristine_git_object: a8942842d9bcb457627300c927b9ba3e56798788
   src/sdk/models/shared/usagebasedrevocationtrigger.ts:
     id: c9288966e96f
     last_write_checksum: sha1:161b3af9f69f9531401561f5d7eff3a64c4d75d5
@@ -42843,8 +42927,8 @@ trackedFiles:
     pristine_git_object: a1df4713eeb4b80eb119ae26ad306b6abccc1233
   src/sdk/models/shared/workloadfederationservicecreatetrustrequest.ts:
     id: d50845078d4a
-    last_write_checksum: sha1:8c33ef454391fd387d0ad74fb2835f6981b4ef8a
-    pristine_git_object: d6162f3dfeb4133ab1b57e857bd74ad01fa31687
+    last_write_checksum: sha1:2490e426bb2cbe8e1d588d5e06fd57c0378ae6ba
+    pristine_git_object: a41039f8029e40dea85aab817d009dae72fb5522
   src/sdk/models/shared/workloadfederationservicecreatetrustresponse.ts:
     id: ff00f25c79c5
     last_write_checksum: sha1:c44880a8153f85fd4e6bb8ddbefe1c17a0ca51a7
@@ -42923,12 +43007,12 @@ trackedFiles:
     pristine_git_object: 44922d3cfbdb853ed04175ae0058cd63317eca55
   src/sdk/models/shared/workloadfederationtrust.ts:
     id: 59a2402aa69a
-    last_write_checksum: sha1:082f992e272671a02d96d98c00fe299a7d69a777
-    pristine_git_object: 11090b3fb968516476ff17a297c7e4a55f112da9
+    last_write_checksum: sha1:ee04bf145491b28eda994aefe1cacf2ed8299028
+    pristine_git_object: c16ebad07e3218e6c01cd170678c11cf46da287d
   src/sdk/models/shared/workloadfederationtrustinput.ts:
     id: aa31be3f47b8
-    last_write_checksum: sha1:a250ca6f25898c9899781a313022f01a52224803
-    pristine_git_object: db75a5e1a1acd9800cafe4ac74bd60f7b4a7708c
+    last_write_checksum: sha1:600a6317211dfb89d7e3e422adefaabbd1e334b0
+    pristine_git_object: 53c53dbc03f65461559a6b97541235589226bf36
   src/sdk/models/shared/writeauthorizationconfig.ts:
     id: cdf7d0f88732
     last_write_checksum: sha1:ffd15ff129a00607ebe3d36440534eef86219e40
@@ -50878,9 +50962,14 @@ examples:
       responses:
         "200":
           application/json: {}
+  c1.api.edge.v1.EdgeService.ListInferenceBillingUsage:
+    speakeasy-default-c1-api-edge-v1-edge-service-list-inference-billing-usage:
+      responses:
+        "200":
+          application/json: {}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `conductorone-sdk-typescript.automation.updateAutomation()`: \n  *  `request.updateAutomationRequest.automation` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.localMcpGovernance.checkToolCall()`: **Added**\n* `conductorone-sdk-typescript.localMcpGovernance.reportToolCallResult()`: **Added**\n* `conductorone-sdk-typescript.claudeMcpHook.handle()`: **Added**\n* `conductorone-sdk-typescript.appUser.merge()`: **Added**\n* `conductorone-sdk-typescript.appUser.lookup()`: **Added**\n* `conductorone-sdk-typescript.appUserMergeRules.get()`: **Added**\n* `conductorone-sdk-typescript.appUserMergeRules.update()`: **Added**\n* `conductorone-sdk-typescript.appUserMergeRules.resetToDefaults()`: **Added**\n* `conductorone-sdk-typescript.appUserMergeRules.listSources()`: **Added**\n* `conductorone-sdk-typescript.mcpPrompt.list()`: **Added**\n* `conductorone-sdk-typescript.mcpPrompt.get()`: **Added**\n* `conductorone-sdk-typescript.mcpPrompt.update()`: **Added**\n* `conductorone-sdk-typescript.mcpPrompt.listHistory()`: **Added**\n* `conductorone-sdk-typescript.mcpPrompt.search()`: **Added**\n* `conductorone-sdk-typescript.connectorSyncDiagnostics.getSyncChangeTimeline()`: **Added**\n* `conductorone-sdk-typescript.connectorSyncDiagnostics.compareSyncStats()`: **Added**\n* `conductorone-sdk-typescript.connectorSyncDiagnostics.getSyncErrorDigest()`: **Added**\n* `conductorone-sdk-typescript.connectorSyncDiagnostics.getSyncHistory()`: **Added**\n* `conductorone-sdk-typescript.connectorSyncDiagnostics.getSyncStatus()`: **Added**\n* `conductorone-sdk-typescript.connectorSyncDiagnostics.listDebuggableConnectors()`: **Added**\n* `conductorone-sdk-typescript.edgeIntegration.delete()`: **Added**\n* `conductorone-sdk-typescript.edgeIntegration.get()`: **Added**\n* `conductorone-sdk-typescript.edgeIntegration.update()`: **Added**\n* `conductorone-sdk-typescript.edgeIntegration.listUsages()`: **Added**\n* `conductorone-sdk-typescript.edgeIntegration.list()`: **Added**\n* `conductorone-sdk-typescript.edgeIntegration.create()`: **Added**\n* `conductorone-sdk-typescript.edge.refreshInferenceModelDiscovery()`: **Added**\n* `conductorone-sdk-typescript.edge.listInferencePricingHistory()`: **Added**\n* `conductorone-sdk-typescript.edge.getInferenceHealth()`: **Added**\n* `conductorone-sdk-typescript.edge.checkVaultAccess()`: **Added**\n* `conductorone-sdk-typescript.edge.getMyInferenceUsage()`: **Added**\n* `conductorone-sdk-typescript.appResource.searchAppEntitlementResourceBindings()`: **Added**\n* `conductorone-sdk-typescript.automationExecutionActions.retryAutomationExecutions()`: **Added**\n* `conductorone-sdk-typescript.automation.cancelPendingAutomationExecutions()`: **Added**\n* `conductorone-sdk-typescript.connectorAuthoring.deleteCatalogEntry()`: **Added**\n* `conductorone-sdk-typescript.directoryMergeRule.listDirectoryMergeRules()`: **Added**\n* `conductorone-sdk-typescript.directoryMergeRule.setDirectoryMergeRules()`: **Added**\n* `conductorone-sdk-typescript.findingRoutingRule.reorderFindingRoutingRules()`: **Added**\n* `conductorone-sdk-typescript.findingTransformationRule.reorderFindingTransformationRules()`: **Added**\n* `conductorone-sdk-typescript.customRoleRegistry.listActions()`: **Added**\n* `conductorone-sdk-typescript.customRoleRegistry.listConditions()`: **Added**\n* `conductorone-sdk-typescript.customRoleRegistry.getJsonSchema()`: **Added**\n* `conductorone-sdk-typescript.customRoleRegistry.listResourceTypes()`: **Added**\n* `conductorone-sdk-typescript.customRole.list()`: **Added**\n* `conductorone-sdk-typescript.customRole.create()`: **Added**\n* `conductorone-sdk-typescript.customRole.delete()`: **Added**\n* `conductorone-sdk-typescript.customRole.get()`: **Added**\n* `conductorone-sdk-typescript.customRole.update()`: **Added**\n* `conductorone-sdk-typescript.customRole.analyze()`: **Added**\n* `conductorone-sdk-typescript.customRole.listApprovals()`: **Added**\n* `conductorone-sdk-typescript.customRole.previewImpact()`: **Added**\n* `conductorone-sdk-typescript.customRole.getImpactPreview()`: **Added**\n* `conductorone-sdk-typescript.customRole.retire()`: **Added**\n* `conductorone-sdk-typescript.customRole.simulate()`: **Added**\n* `conductorone-sdk-typescript.customRole.validate()`: **Added**\n* `conductorone-sdk-typescript.customRole.listVersions()`: **Added**\n* `conductorone-sdk-typescript.customRolePublish.publish()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorizationMy.listConnections()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorizationMy.disconnect()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorizationMy.listAvailable()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.list()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.create()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.delete()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.get()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.listConsents()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.revokeConsent()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.rotateSecret()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.updateClient()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.update()`: **Added**\n* `conductorone-sdk-typescript.oAuthAuthorization.searchConsents()`: **Added**\n* `conductorone-sdk-typescript.localDirectoryMember.get()`: **Added**\n* `conductorone-sdk-typescript.localDirectoryMember.disable()`: **Added**\n* `conductorone-sdk-typescript.localDirectoryMember.enable()`: **Added**\n* `conductorone-sdk-typescript.localDirectoryMember.resetSignIn()`: **Added**\n* `conductorone-sdk-typescript.localDirectoryMember.search()`: **Added**\n* `conductorone-sdk-typescript.myCredentials.list()`: **Added**\n* `conductorone-sdk-typescript.myCredentials.delete()`: **Added**\n* `conductorone-sdk-typescript.myCredentials.update()`: **Added**\n* `conductorone-sdk-typescript.myCredentials.startEnrollment()`: **Added**\n* `conductorone-sdk-typescript.myCredentials.finishEnrollment()`: **Added**\n* `conductorone-sdk-typescript.rateLimit.get()`: **Added**\n* `conductorone-sdk-typescript.rateLimit.getUsageReport()`: **Added**\n* `conductorone-sdk-typescript.apiKeyUsage.batchGet()`: **Added**\n* `conductorone-sdk-typescript.myRateLimit.get()`: **Added**\n* `conductorone-sdk-typescript.virtualMcpServer.search()`: **Added**\n* `conductorone-sdk-typescript.virtualMcpServer.summary()`: **Added**\n* `conductorone-sdk-typescript.experience.getApproval()`: **Added**\n* `conductorone-sdk-typescript.experience.decideApproval()`: **Added**\n* `conductorone-sdk-typescript.experience.completeProvisioning()`: **Added**\n* `conductorone-sdk-typescript.experience.reassignApproval()`: **Added**\n* `conductorone-sdk-typescript.experience.searchReassignCandidates()`: **Added**\n* `conductorone-sdk-typescript.experience.searchApprovals()`: **Added**\n* `conductorone-sdk-typescript.experience.getCatalogItem()`: **Added**\n* `conductorone-sdk-typescript.experience.listCatalogItemContents()`: **Added**\n* `conductorone-sdk-typescript.experience.searchCatalog()`: **Added**\n* `conductorone-sdk-typescript.experience.getContext()`: **Added**\n* `conductorone-sdk-typescript.experience.revokeGrant()`: **Added**\n* `conductorone-sdk-typescript.experience.searchGrants()`: **Added**\n* `conductorone-sdk-typescript.experience.getHome()`: **Added**\n* `conductorone-sdk-typescript.experience.getObjectImage()`: **Added**\n* `conductorone-sdk-typescript.experience.getRequest()`: **Added**\n* `conductorone-sdk-typescript.experience.searchRequestTargets()`: **Added**\n* `conductorone-sdk-typescript.experience.listRequestActivity()`: **Added**\n* `conductorone-sdk-typescript.experience.addRequestComment()`: **Added**\n* `conductorone-sdk-typescript.experience.submitRequestInformation()`: **Added**\n* `conductorone-sdk-typescript.experience.withdrawRequest()`: **Added**\n* `conductorone-sdk-typescript.experience.createAccessRequest()`: **Added**\n* `conductorone-sdk-typescript.experience.searchRequests()`: **Added**\n* `conductorone-sdk-typescript.experience.getReview()`: **Added**\n* `conductorone-sdk-typescript.experience.discardReviewDecisions()`: **Added**\n* `conductorone-sdk-typescript.experience.saveReviewDecisions()`: **Added**\n* `conductorone-sdk-typescript.experience.listReviewItems()`: **Added**\n* `conductorone-sdk-typescript.experience.submitReview()`: **Added**\n* `conductorone-sdk-typescript.experience.searchReviews()`: **Added**\n* `conductorone-sdk-typescript.userCredentials.list()`: **Added**\n* `conductorone-sdk-typescript.userOwnersV2.set()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.userOwnersV2.searchEntitlementOwners()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.userOwnersV2.deleteEntitlementOwner()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.userOwnersV2.createEntitlementOwner()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.userOwnersV2.searchUserOwners()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.userOwnersV2.deleteUserOwner()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.userOwnersV2.createUserOwner()`: **Removed** (Breaking ⚠️)\n* `conductorone-sdk-typescript.a2Ui.listSurfaces()`:  `response.surfaces[].components[].c1ConnectorConfigForm.configTarget` **Added**\n* `conductorone-sdk-typescript.accessReview.create()`:  `response.accessReview.accessReview` **Changed**\n* `conductorone-sdk-typescript.accessReview.get()`:  `response.accessReview.accessReview` **Changed**\n* `conductorone-sdk-typescript.accessReview.update()`: \n  *  `request.accessReviewServiceUpdateRequest.accessReview` **Changed**\n  *  `response.accessReview.accessReview` **Changed**\n* `conductorone-sdk-typescript.accessReview.list()`:  `response.list[].accessReview` **Changed**\n* `conductorone-sdk-typescript.accessReviewTemplate.create()`: \n  *  `request.autoSubmitPendingOnClose` **Added**\n  *  `response.accessReviewTemplate` **Changed**\n* `conductorone-sdk-typescript.accessReviewTemplate.get()`:  `response.accessReviewTemplate` **Changed**\n* `conductorone-sdk-typescript.accessReviewTemplate.update()`: \n  *  `request.accessReviewTemplateServiceUpdateRequest.accessReviewTemplate` **Changed**\n  *  `response.accessReviewTemplate` **Changed**\n* `conductorone-sdk-typescript.accessConflict.createMonitor()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.accessConflict.getMonitor()`:  `response` **Changed**\n* `conductorone-sdk-typescript.accessConflict.updateMonitor()`: \n  *  `request.conflictMonitorUpdateRequest` **Changed**\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.appUser.listOwnedServiceAccounts()`:  `response.list[].appUser.sources` **Added**\n* `conductorone-sdk-typescript.appUser.list()`:  `response.list[].appUser.sources` **Added**\n* `conductorone-sdk-typescript.appUser.listAppUsersForUser()`:  `response.list[].appUser.sources` **Added**\n* `conductorone-sdk-typescript.appUser.update()`:  `response.appUserView.appUser.sources` **Added**\n* `conductorone-sdk-typescript.appUser.search()`: \n  *  `request` **Changed**\n  *  `response.list[].appUser.sources` **Added**\n* `conductorone-sdk-typescript.apps.list()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.apps.create()`: \n  *  `request` **Changed**\n  *  `response.app` **Changed**\n* `conductorone-sdk-typescript.apps.get()`:  `response.app` **Changed**\n* `conductorone-sdk-typescript.apps.update()`: \n  *  `request.updateAppRequest.app` **Changed**\n  *  `response.app` **Changed**\n* `conductorone-sdk-typescript.connector.list()`:  `response.list[].connector` **Changed**\n* `conductorone-sdk-typescript.connector.createDelegated()`:  `response.connectorView.connector` **Changed**\n* `conductorone-sdk-typescript.connector.get()`:  `response.connectorView.connector` **Changed**\n* `conductorone-sdk-typescript.connector.update()`: \n  *  `request.connectorServiceUpdateRequest.connector.testingConfig` **Added**\n  *  `response.connectorView.connector` **Changed**\n* `conductorone-sdk-typescript.connector.create()`:  `response.connectorView.connector` **Changed**\n* `conductorone-sdk-typescript.connector.updateDelegated()`: \n  *  `request.connectorServiceUpdateDelegatedRequest.connector.testingConfig` **Added**\n  *  `response.connectorView.connector` **Changed**\n* `conductorone-sdk-typescript.mcpResource.search()`: \n  *  `request.mcpResourceServiceSearchRequest.refs` **Added**\n* `conductorone-sdk-typescript.edge.list()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.edge.create()`:  `response.edge` **Changed**\n* `conductorone-sdk-typescript.edge.get()`:  `response.edge` **Changed**\n* `conductorone-sdk-typescript.edge.update()`: \n  *  `request.edgeServiceUpdateRequest.edge` **Changed**\n  *  `response.edge` **Changed**\n* `conductorone-sdk-typescript.edge.previewEgressHostDecision()`: \n  *  `request.edgeServicePreviewEgressHostDecisionRequest.draftRules` **Changed**\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.edge.previewEgressRulesUpdate()`: \n  *  `request.edgeServicePreviewEgressRulesUpdateRequest.proposedRules` **Changed**\n  *  `response.results[].after` **Changed**\n* `conductorone-sdk-typescript.edge.listEgressTopAgents()`: \n  *  `request.bucket` **Changed**\n* `conductorone-sdk-typescript.edge.listEgressTrafficEvents()`: \n  *  `request.bucket` **Changed**\n  *  `response.events[]` **Changed**\n* `conductorone-sdk-typescript.edge.getEgressTrafficSummary()`: \n  *  `request.bucket` **Changed**\n* `conductorone-sdk-typescript.edge.getEgressTrafficEvent()`:  `response.event` **Changed**\n* `conductorone-sdk-typescript.edge.listInferenceTopAgents()`: \n  *  `request.bucket` **Changed**\n* `conductorone-sdk-typescript.edge.listInferenceTopTools()`: \n  *  `request.bucket` **Changed**\n* `conductorone-sdk-typescript.edge.listInferenceTrafficEvents()`: \n  *  `request.bucket` **Changed**\n  *  `response.events[]` **Changed**\n* `conductorone-sdk-typescript.edge.getInferenceUsageSummary()`: \n  *  `request.bucket` **Changed**\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.edge.getInferenceUsageAttribution()`: \n  *  `request.bucket` **Changed**\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.edge.getEgressTrafficSummaryRollup()`: \n  *  `request.bucket` **Changed**\n* `conductorone-sdk-typescript.edge.listInferenceCatalog()`:  `response` **Changed**\n* `conductorone-sdk-typescript.edge.getInferenceUsageSummaryRollup()`: \n  *  `request.bucket` **Changed**\n  *  `response` **Changed**\n* `conductorone-sdk-typescript.edge.getInferenceUsageAttributionRollup()`:  `response` **Changed**\n* `conductorone-sdk-typescript.edge.listUnattributedInferenceTrafficEvents()`:  `response.events[]` **Changed**\n* `conductorone-sdk-typescript.edge.listUsableEdges()`:  `response.edges[].inferenceRoutes` **Added**\n* `conductorone-sdk-typescript.appEntitlementRoutingRule.updateAppEntitlementRoutingRule()`: \n  *  `request.updateAppEntitlementRoutingRuleRequest.updateMask` **Added**\n* `conductorone-sdk-typescript.appEntitlements.listAutomationExclusions()`: \n  *  `request` **Changed**\n  *  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appEntitlements.listUsers()`:  `response.list[].appUser.appUser.sources` **Added**\n* `conductorone-sdk-typescript.appEntitlementSearch.searchAppEntitlementsWithExpired()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.appEntitlementSearch.searchGrants()`:  `response.list[].appEntitlementUserBinding.appUser.appUser.sources` **Added**\n* `conductorone-sdk-typescript.sessionPolicy.searchPolicyUsers()`:  `response.users[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appEntitlementOwners.list()`:  `response.list[].mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.mcpServer.list()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.mcpServer.register()`: \n  *  `request.mcpServerServiceRegisterRequest` **Changed**\n  *  `response.mcpServer` **Changed**\n* `conductorone-sdk-typescript.mcpServer.get()`:  `response.mcpServer` **Changed**\n* `conductorone-sdk-typescript.mcpServer.update()`: \n  *  `request.mcpServerServiceUpdateRequest.mcpServer` **Changed**\n  *  `response.mcpServer` **Changed**\n* `conductorone-sdk-typescript.mcpServer.updateCredentials()`: \n  *  `request.mcpServerServiceUpdateCredentialsRequest` **Changed**\n  *  `response.mcpServer` **Changed**\n* `conductorone-sdk-typescript.mcpServer.searchWithToolCount()`:  `response.list[].mcpServer` **Changed**\n* `conductorone-sdk-typescript.mcpServer.testConnection()`:  `request` **Changed**\n* `conductorone-sdk-typescript.appOwners.list()`:  `response.list[].mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appResourceOwners.list()`:  `response.list[].mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.auth.introspect()`:  `response.customRoleActions` **Added**\n* `conductorone-sdk-typescript.automationExecution.listAutomationExecutions()`: \n  *  `request` **Added**\n  *  `response.automationExecutions[].lastRetriedAt` **Added**\n* `conductorone-sdk-typescript.automationExecution.getAutomationExecution()`:  `response.automationExecution.lastRetriedAt` **Added**\n* `conductorone-sdk-typescript.automation.listAutomations()`: \n  *  `request` **Added**\n  *  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.automation.createAutomation()`: \n  *  `request.automationSteps[].sendSlackMessage.allowPrivateChannelFallback` **Added**\n  *  `response.automation` **Changed**\n* `conductorone-sdk-typescript.automation.getAutomation()`:  `response.automation` **Changed**\n* `conductorone-sdk-typescript.connectorAuthoringActivation.activateRevision()`: \n  *  `request.writeEvidenceTestRunId` **Added**\n* `conductorone-sdk-typescript.connectorCatalog.configurationSchema()`:  `response` **Changed**\n* `conductorone-sdk-typescript.decoy.list()`:  `request` **Added**\n* `conductorone-sdk-typescript.directory.create()`: \n  *  `request.mergeRules` **Added**\n* `conductorone-sdk-typescript.directory.update()`: \n  *  `request.directoryServiceUpdateRequest.mergeRules` **Added**\n* `conductorone-sdk-typescript.finding.createFinding()`:  `response.finding` **Changed**\n* `conductorone-sdk-typescript.finding.updateFindingAssignee()`:  `response.finding` **Changed**\n* `conductorone-sdk-typescript.finding.updateFindingState()`:  `response.finding` **Changed**\n* `conductorone-sdk-typescript.finding.createFindingTask()`:  `response.finding` **Changed**\n* `conductorone-sdk-typescript.finding.getFinding()`:  `response.finding` **Changed**\n* `conductorone-sdk-typescript.finding.bulkUpdateFindingState()`: \n  *  `request.searchRequest` **Changed**\n* `conductorone-sdk-typescript.finding.bulkCreateFindingTasks()`: \n  *  `request.searchRequest` **Changed**\n* `conductorone-sdk-typescript.findingRoutingRule.listFindingRoutingRules()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.findingRoutingRule.createFindingRoutingRule()`: \n  *  `request.routingRule` **Changed**\n  *  `response.routingRule` **Changed**\n* `conductorone-sdk-typescript.findingRoutingRule.getFindingRoutingRule()`:  `response.routingRule` **Changed**\n* `conductorone-sdk-typescript.findingRoutingRule.updateFindingRoutingRule()`: \n  *  `request.updateFindingRoutingRuleRequest.routingRule` **Changed**\n  *  `response.routingRule` **Changed**\n* `conductorone-sdk-typescript.findingSearch.search()`: \n  *  `request` **Changed**\n  *  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.findingSettings.listFindingSettings()`:  `response.list[].findingType` **Changed**\n* `conductorone-sdk-typescript.findingSettings.updateFindingSettings()`: \n  *  `request.settings[].findingType` **Changed**\n  *  `response.list[].findingType` **Changed**\n* `conductorone-sdk-typescript.findingTransformationRule.listFindingTransformationRules()`:  `response.list[].findingType` **Changed**\n* `conductorone-sdk-typescript.findingTransformationRule.createFindingTransformationRule()`: \n  *  `request.transformationRule.findingType` **Changed**\n  *  `response.transformationRule.findingType` **Changed**\n* `conductorone-sdk-typescript.findingTransformationRule.getFindingTransformationRule()`:  `response.transformationRule.findingType` **Changed**\n* `conductorone-sdk-typescript.findingTransformationRule.updateFindingTransformationRule()`: \n  *  `request.updateFindingTransformationRuleRequest.transformationRule.findingType` **Changed**\n  *  `response.transformationRule.findingType` **Changed**\n* `conductorone-sdk-typescript.functions.listFunctions()`:  `request` **Added**\n* `conductorone-sdk-typescript.functions.listCommits()`:  `request` **Changed**\n* `conductorone-sdk-typescript.functionsInvocation.list()`:  `request` **Changed**\n* `conductorone-sdk-typescript.hooks.list()`:  `response.list[].builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n* `conductorone-sdk-typescript.hooks.create()`: \n  *  `request.builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n  *  `response.hook.builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n* `conductorone-sdk-typescript.hooks.get()`:  `response.hook.builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n* `conductorone-sdk-typescript.hooks.update()`: \n  *  `request.hooksServiceUpdateRequest.hook.builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n  *  `response.hook.builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n* `conductorone-sdk-typescript.modelApiKey.list()`:  `request` **Added**\n* `conductorone-sdk-typescript.personalClient.list()`:  `request` **Added**\n* `conductorone-sdk-typescript.personalDevice.listDeviceClients()`:  `request` **Changed**\n* `conductorone-sdk-typescript.gatewayKey.list()`:  `request` **Added**\n* `conductorone-sdk-typescript.localUserInvitation.create()`:  `response.invitationUrl` **Added**\n* `conductorone-sdk-typescript.policies.list()`:  `response.list[].policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n* `conductorone-sdk-typescript.policies.create()`: \n  *  `request.policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n  *  `response.policy.policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n* `conductorone-sdk-typescript.policies.get()`:  `response.policy.policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n* `conductorone-sdk-typescript.policies.update()`: \n  *  `request.updatePolicyRequest.policy.policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n  *  `response.policy.policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n* `conductorone-sdk-typescript.reporting.list()`:  `response.list[].latestRunSummary.surfaceSnapshot.components[].c1ConnectorConfigForm.configTarget` **Added**\n* `conductorone-sdk-typescript.reporting.save()`:  `response.report.latestRunSummary.surfaceSnapshot.components[].c1ConnectorConfigForm.configTarget` **Added**\n* `conductorone-sdk-typescript.reporting.get()`:  `response.latestRun.surfaceSnapshot.components[].c1ConnectorConfigForm.configTarget` **Added**\n* `conductorone-sdk-typescript.reporting.update()`:  `response.report.latestRunSummary.surfaceSnapshot.components[].c1ConnectorConfigForm.configTarget` **Added**\n* `conductorone-sdk-typescript.reporting.run()`:  `response.run.surfaceSnapshot.components[].c1ConnectorConfigForm.configTarget` **Added**\n* `conductorone-sdk-typescript.requestSchema.create()`: \n  *  `request` **Changed**\n  *  `response.requestSchema.form` **Changed**\n* `conductorone-sdk-typescript.requestSchema.get()`:  `response.requestSchema.form` **Changed**\n* `conductorone-sdk-typescript.requestSchema.update()`: \n  *  `request.requestSchemaServiceUpdateRequest.requestSchema.form` **Changed**\n  *  `response.requestSchema.form` **Changed**\n* `conductorone-sdk-typescript.roleMiningManagement.searchCohortUsers()`:  `response.list[].mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.automationExecutionSearch.searchAllAutomationExecutions()`:  `response.list[].automationExecution.lastRetriedAt` **Added**\n* `conductorone-sdk-typescript.automationExecutionSearch.searchAutomationExecutions()`:  `response.list[].automationExecution.lastRetriedAt` **Added**\n* `conductorone-sdk-typescript.appSearch.search()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.automationSearch.searchAutomationTemplateVersions()`:  `response.list[].automationSteps[].sendSlackMessage.allowPrivateChannelFallback` **Added**\n* `conductorone-sdk-typescript.automationSearch.searchAutomations()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.findingAudit.search()`: \n  *  `request.eventTypes[].enum(findingAuditEventTypeHistoryImported)` **Added**\n  *  `response.list[].eventType.enum(findingAuditEventTypeHistoryImported)` **Added**\n* `conductorone-sdk-typescript.hooksSearch.search()`:  `response.list[].builtinPattern.writeAuthorization.blockedMutatingClassifications` **Added**\n* `conductorone-sdk-typescript.policySearch.search()`:  `response.list[].policySteps.Map<PolicySteps>.steps[].form.form` **Changed**\n* `conductorone-sdk-typescript.requestCatalogSearch.searchRequestableCredentialOfferings()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.signInPolicy.search()`:  `response.list[].selfEnrollmentWindow` **Added**\n* `conductorone-sdk-typescript.signInPolicy.list()`:  `response.list[].selfEnrollmentWindow` **Added**\n* `conductorone-sdk-typescript.signInPolicy.create()`: \n  *  `request.selfEnrollmentWindow` **Added**\n  *  `response.signInPolicy.selfEnrollmentWindow` **Added**\n* `conductorone-sdk-typescript.signInPolicy.get()`:  `response.signInPolicy.selfEnrollmentWindow` **Added**\n* `conductorone-sdk-typescript.signInPolicy.update()`: \n  *  `request.signInPolicyServiceUpdateRequest.signInPolicy.selfEnrollmentWindow` **Added**\n  *  `response.signInPolicy.selfEnrollmentWindow` **Added**\n* `conductorone-sdk-typescript.stepUpProvider.list()`:  `request` **Added**\n* `conductorone-sdk-typescript.taskSearch.search()`: \n  *  `request` **Changed**\n  *  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.userSearch.search()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.workloadFederation.listTrusts()`:  `request` **Changed**\n* `conductorone-sdk-typescript.workloadFederation.listProviders()`:  `request` **Added**\n* `conductorone-sdk-typescript.principal.list()`: \n  *  `request` **Added**\n  *  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.principal.create()`:  `response.servicePrincipal.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.principal.get()`:  `response.servicePrincipal.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.principal.update()`:  `response.servicePrincipal.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.principal.listCredentials()`:  `request` **Changed**\n* `conductorone-sdk-typescript.aiGovernanceSettings.get()`:  `response.aiGovernanceSettings` **Changed**\n* `conductorone-sdk-typescript.aiGovernanceSettings.update()`: \n  *  `request.aiGovernanceSettings` **Changed**\n  *  `response.aiGovernanceSettings` **Changed**\n* `conductorone-sdk-typescript.aiGovernanceSettings.listHistory()`:  `response.list[].snapshot` **Changed**\n* `conductorone-sdk-typescript.systemLog.listEvents()`: \n  *  `request.resumeStoredCheckpoint` **Added**\n  *  `response.pollingCheckpoint` **Added**\n* `conductorone-sdk-typescript.task.createActionTask()`: \n  *  `request.groupOnly` **Added**\n  *  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.task.createGrantTask()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.task.createOffboardingTask()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.task.createResourceActionTask()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.task.createRevokeTask()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.task.get()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskAudit.list()`:  `response.list[].approvalReassigned.users[].mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.taskActions.approve()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.approveWithStepUp()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.close()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.comment()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.deny()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.escalateToEmergencyAccess()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.processNow()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.reassign()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.hardReset()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.restart()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.retryProvisioning()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.skipStep()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.updateGrantDuration()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.taskActions.updateRequestData()`:  `response.taskView` **Changed**\n* `conductorone-sdk-typescript.userAttributeManagement.list()`:  `response.list[].userAttributeMapping` **Changed**\n* `conductorone-sdk-typescript.userAttributeManagement.create()`: \n  *  `request.directoryValues` **Added**\n  *  `response.attribute.userAttributeMapping` **Changed**\n* `conductorone-sdk-typescript.userAttributeManagement.get()`:  `response.attribute.userAttributeMapping` **Changed**\n* `conductorone-sdk-typescript.userAttributeManagement.update()`: \n  *  `request.userAttributeManagementServiceUpdateRequest.directoryValues` **Added**\n  *  `response.attribute.userAttributeMapping` **Changed**\n* `conductorone-sdk-typescript.user.list()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.user.get()`:  `response.userView.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.user.introspect()`:  `response` **Changed**\n* `conductorone-sdk-typescript.virtualMcpServer.list()`:  `response.list[].skipAutomaticAccess` **Added**\n* `conductorone-sdk-typescript.virtualMcpServer.create()`: \n  *  `request` **Changed**\n  *  `response.virtualMcpServer.skipAutomaticAccess` **Added**\n* `conductorone-sdk-typescript.virtualMcpServer.get()`:  `response.virtualMcpServer.skipAutomaticAccess` **Added**\n* `conductorone-sdk-typescript.virtualMcpServer.update()`: \n  *  `request.virtualMcpServerServiceUpdateRequest.virtualMcpServer.skipAutomaticAccess` **Added**\n  *  `response.virtualMcpServer.skipAutomaticAccess` **Added**\n* `conductorone-sdk-typescript.connectorOwnersV2.searchUserOwners()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.connectorOwnersV2.getUserOwner()`:  `response.connectorOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.connectorOwnersV2.createUserOwner()`:  `response.connectorOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appEntitlementOwnersV2.searchUserOwners()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appEntitlementOwnersV2.getUserOwner()`:  `response.appEntitlementOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appEntitlementOwnersV2.createUserOwner()`:  `response.appEntitlementOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appOwnersV2.searchUserOwners()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appOwnersV2.getUserOwner()`:  `response.appOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appOwnersV2.createUserOwner()`:  `response.appOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appResourceOwnersV2.searchUserOwners()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appResourceOwnersV2.getUserOwner()`:  `response.appResourceOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appResourceOwnersV2.createUserOwner()`:  `response.appResourceOwnerUser.user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appUserOwnersV2.searchUserOwners()`:  `response.list[].user.mergedIntoUserId` **Added**\n* `conductorone-sdk-typescript.appUserOwnersV2.createUserOwner()`:  `response.appUserOwnerUser.user.mergedIntoUserId` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `conductorone-sdk-typescript.edge.listInferenceBillingUsage()`: **Added**\n* `conductorone-sdk-typescript.appUser.listOwnedServiceAccounts()`:  `response.list[].appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUser.list()`:  `response.list[].appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUser.merge()`:  `response.appUserView.appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUser.listAppUsersForUser()`:  `response.list[].appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUser.update()`:  `response.appUserView.appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUser.lookup()`:  `response.list[].appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUser.search()`:  `response.list[].appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appUserMergeRules.listSources()`:  `response.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.edge.list()`:  `response.list[].inference` **Changed**\n* `conductorone-sdk-typescript.edge.create()`:  `response.edge.inference` **Changed**\n* `conductorone-sdk-typescript.edge.listInferencePricingHistory()`:  `response.models[].windows[].source.enum(edgeInferencePricingSourceCustomOverride)` **Added**\n* `conductorone-sdk-typescript.edge.get()`:  `response.edge.inference` **Changed**\n* `conductorone-sdk-typescript.edge.update()`: \n  *  `request.edgeServiceUpdateRequest.edge.inference` **Changed**\n  *  `response.edge.inference` **Changed**\n* `conductorone-sdk-typescript.edge.listInferenceCatalog()`:  `response` **Changed**\n* `conductorone-sdk-typescript.edge.listUsableEdges()`:  `response.edges[].inferenceRoutes[].nativeFormat` **Changed**\n* `conductorone-sdk-typescript.appEntitlements.listUsers()`:  `response.list[].appUser.appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appEntitlementSearch.searchAppEntitlementsWithExpired()`:  `response.list[].appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.appEntitlementSearch.searchGrants()`:  `response.list[].appEntitlementUserBinding.appUser.appUser.sources[].reason.merged.rules` **Added**\n* `conductorone-sdk-typescript.connectorCatalog.configurationSchema()`:  `response.formSchema.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.personalClient.list()`:  `response.list[].allowSourceCidrErrorMessage` **Added**\n* `conductorone-sdk-typescript.personalClient.create()`: \n  *  `request.allowSourceCidrErrorMessage` **Added**\n  *  `response.client.allowSourceCidrErrorMessage` **Added**\n* `conductorone-sdk-typescript.personalClient.get()`:  `response.client.allowSourceCidrErrorMessage` **Added**\n* `conductorone-sdk-typescript.personalClient.update()`: \n  *  `request.personalClientServiceUpdateRequest.client.allowSourceCidrErrorMessage` **Added**\n  *  `response.client.allowSourceCidrErrorMessage` **Added**\n* `conductorone-sdk-typescript.policies.list()`:  `response.list[].policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.policies.create()`: \n  *  `request.policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n  *  `response.policy.policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.policies.get()`:  `response.policy.policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.policies.update()`: \n  *  `request.updatePolicyRequest.policy.policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n  *  `response.policy.policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.requestSchema.create()`: \n  *  `request.fields[].stringField.textFieldWithPresets` **Added**\n  *  `response.requestSchema.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.requestSchema.get()`:  `response.requestSchema.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.requestSchema.update()`: \n  *  `request.requestSchemaServiceUpdateRequest.requestSchema.form.fields[].stringField.textFieldWithPresets` **Added**\n  *  `response.requestSchema.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.apiKeySearch.search()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.personalClientSearch.search()`:  `response.list[].allowSourceCidrErrorMessage` **Added**\n* `conductorone-sdk-typescript.policySearch.search()`:  `response.list[].policySteps.Map<PolicySteps>.steps[].form.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.requestCatalogSearch.searchRequestableCredentialOfferings()`:  `response.list[].requesterArguments[].field.field.stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.taskSearch.search()`:  `response.list[].task` **Changed**\n* `conductorone-sdk-typescript.workloadFederation.searchTrusts()`:  `response.list[].allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.workloadFederation.listTrusts()`:  `response.list[].allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.workloadFederation.createTrust()`: \n  *  `request.workloadFederationServiceCreateTrustRequest.allowSourceCidrsErrorMessage` **Added**\n  *  `response.trust.allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.workloadFederation.getTrust()`:  `response.trust.allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.workloadFederation.updateTrust()`: \n  *  `request.workloadFederationServiceUpdateTrustRequest.trust.allowSourceCidrsErrorMessage` **Added**\n  *  `response.trust.allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.principal.listCredentials()`:  `response.list[].allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.principal.createCredential()`: \n  *  `request.servicePrincipalServiceCreateCredentialRequest.allowSourceCidrsErrorMessage` **Added**\n  *  `response.credential.allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.principal.getCredential()`:  `response.credential.allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.principal.updateCredential()`:  `response.credential.allowSourceCidrsErrorMessage` **Added**\n* `conductorone-sdk-typescript.experience.getApproval()`:  `response.approval.information.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.experience.getCatalogItem()`:  `response.requestConfig.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.experience.getRequest()`:  `response.request.needsInformation.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.experience.addRequestComment()`:  `response.request.needsInformation.form.fields[].stringField.textFieldWithPresets` **Added**\n* `conductorone-sdk-typescript.sessionSettings.get()`:  `response.sessionSettings.connectorSource.customErrorMessage` **Added**\n* `conductorone-sdk-typescript.sessionSettings.update()`: \n  *  `request.sessionSettings.connectorSource.customErrorMessage` **Added**\n  *  `response.sessionSettings.connectorSource.customErrorMessage` **Added**\n* `conductorone-sdk-typescript.task.createActionTask()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.task.createGrantTask()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.task.createOffboardingTask()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.task.createResourceActionTask()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.task.createRevokeTask()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.task.get()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskAudit.list()`:  `response.list[]` **Changed**\n* `conductorone-sdk-typescript.taskActions.approve()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.approveWithStepUp()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.close()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.comment()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.deny()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.escalateToEmergencyAccess()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.processNow()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.reassign()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.hardReset()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.restart()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.retryProvisioning()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.skipStep()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.updateGrantDuration()`:  `response.taskView.task` **Changed**\n* `conductorone-sdk-typescript.taskActions.updateRequestData()`:  `response.taskView.task` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

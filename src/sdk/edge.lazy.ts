@@ -602,6 +602,26 @@ const edgeGetEgressTrafficSummaryRollup =
       ),
     )) as typeof import("../funcs/edgeGetEgressTrafficSummaryRollup.js").edgeGetEgressTrafficSummaryRollup;
 
+let edgeListInferenceBillingUsage$module:
+  | Promise<typeof import("../funcs/edgeListInferenceBillingUsage.js")>
+  | undefined;
+const edgeListInferenceBillingUsage =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/edgeListInferenceBillingUsage.js").edgeListInferenceBillingUsage
+    >
+  ) =>
+    new APIPromise(
+      (edgeListInferenceBillingUsage$module ??= import(
+        "../funcs/edgeListInferenceBillingUsage.js"
+      ).catch((error: unknown) => {
+        edgeListInferenceBillingUsage$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.edgeListInferenceBillingUsage(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/edgeListInferenceBillingUsage.js").edgeListInferenceBillingUsage;
+
 let edgeListInferenceCatalog$module:
   | Promise<typeof import("../funcs/edgeListInferenceCatalog.js")>
   | undefined;
@@ -1332,6 +1352,27 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceGetEgressTrafficSummaryRollupResponse
   > {
     return unwrapAsync(edgeGetEgressTrafficSummaryRollup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Inference Billing Usage
+   *
+   * @remarks
+   * Returns daily UTC inference billing reconciliation rows across the Edges the caller manages, or one Edge when app_id and edge_id are supplied.
+   */
+  async listInferenceBillingUsage(
+    request?:
+      | operations.C1ApiEdgeV1EdgeServiceListInferenceBillingUsageRequest
+      | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceListInferenceBillingUsageResponse
+  > {
+    return unwrapAsync(edgeListInferenceBillingUsage(
       this,
       request,
       options,

@@ -17,6 +17,13 @@ export type PersonalClientServiceCreateRequest = {
    */
   allowSourceCidr?: Array<string> | null | undefined;
   /**
+   * Optional plain-text error message shown when a request using this credential is blocked by allow_source_cidr.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrErrorMessage?: string | undefined;
+  /**
    * The display name for the new personal client.
    */
   displayName?: string | undefined;
@@ -30,6 +37,7 @@ export type PersonalClientServiceCreateRequest = {
 /** @internal */
 export type PersonalClientServiceCreateRequest$Outbound = {
   allowSourceCidr?: Array<string> | null | undefined;
+  allowSourceCidrErrorMessage?: string | undefined;
   displayName?: string | undefined;
   expires?: string | null | undefined;
   scopedRoles?: Array<string> | null | undefined;
@@ -43,6 +51,7 @@ export const PersonalClientServiceCreateRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allowSourceCidr: z.nullable(z.array(z.string())).optional(),
+    allowSourceCidrErrorMessage: z.string().optional(),
     displayName: z.string().optional(),
     expires: z.nullable(z.string()).optional(),
     scopedRoles: z.nullable(z.array(z.string())).optional(),

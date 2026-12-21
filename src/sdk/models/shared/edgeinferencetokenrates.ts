@@ -12,6 +12,10 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  */
 export type EdgeInferenceTokenRates = {
   /**
+   * Rate for prompt-cache writes. Omit to use the input rate.
+   */
+  cacheWriteUsd?: number | null | undefined;
+  /**
    * Rate for cached input. Omit to use the input rate.
    */
   cachedInputUsd?: number | null | undefined;
@@ -32,6 +36,7 @@ export const EdgeInferenceTokenRates$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    cacheWriteUsd: z.nullable(z.number()).optional(),
     cachedInputUsd: z.nullable(z.number()).optional(),
     inputUsd: z.number().optional(),
     outputUsd: z.number().optional(),
@@ -39,6 +44,7 @@ export const EdgeInferenceTokenRates$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type EdgeInferenceTokenRates$Outbound = {
+  cacheWriteUsd?: number | null | undefined;
   cachedInputUsd?: number | null | undefined;
   inputUsd?: number | undefined;
   outputUsd?: number | undefined;
@@ -51,6 +57,7 @@ export const EdgeInferenceTokenRates$outboundSchema: z.ZodType<
   EdgeInferenceTokenRates
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    cacheWriteUsd: z.nullable(z.number()).optional(),
     cachedInputUsd: z.nullable(z.number()).optional(),
     inputUsd: z.number().optional(),
     outputUsd: z.number().optional(),

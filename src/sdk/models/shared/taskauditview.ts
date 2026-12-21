@@ -13,6 +13,10 @@ import {
   TaskAuditAccessRequestOutcome$inboundSchema,
 } from "./taskauditaccessrequestoutcome.js";
 import {
+  TaskAuditAccountCreated,
+  TaskAuditAccountCreated$inboundSchema,
+} from "./taskauditaccountcreated.js";
+import {
   TaskAuditAccountDeleted,
   TaskAuditAccountDeleted$inboundSchema,
 } from "./taskauditaccountdeleted.js";
@@ -320,6 +324,7 @@ export const TaskAuditViewSource = {
   SourceJira: "SOURCE_JIRA",
   SourceSlack: "SOURCE_SLACK",
   SourceCopilotAgents: "SOURCE_COPILOT_AGENTS",
+  SourceServicenow: "SOURCE_SERVICENOW",
 } as const;
 /**
  * The source field.
@@ -400,9 +405,11 @@ export type TaskAuditViewSource = OpenEnum<typeof TaskAuditViewSource>;
  *   - accountDeleted
  *   - automationTriggered
  *   - actionOutcome
+ *   - accountCreated
  */
 export type TaskAuditView = {
   accessRequestOutcome?: TaskAuditAccessRequestOutcome | null | undefined;
+  accountCreated?: TaskAuditAccountCreated | null | undefined;
   accountDeleted?: TaskAuditAccountDeleted | null | undefined;
   accountLifecycleActionCreated?:
     | TaskAuditAccountLifecycleActionCreated
@@ -594,6 +601,8 @@ export const TaskAuditView$inboundSchema: z.ZodType<
     accessRequestOutcome: z.nullable(
       TaskAuditAccessRequestOutcome$inboundSchema,
     ).optional(),
+    accountCreated: z.nullable(TaskAuditAccountCreated$inboundSchema)
+      .optional(),
     accountDeleted: z.nullable(TaskAuditAccountDeleted$inboundSchema)
       .optional(),
     accountLifecycleActionCreated: z.nullable(
