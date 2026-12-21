@@ -737,6 +737,7 @@ run();
 * [listEgressTopAgentsRollup](docs/sdks/edge/README.md#listegresstopagentsrollup) - List Egress Top Agents Rollup
 * [listEgressTopToolsRollup](docs/sdks/edge/README.md#listegresstoptoolsrollup) - List Egress Top Tools Rollup
 * [getEgressTrafficSummaryRollup](docs/sdks/edge/README.md#getegresstrafficsummaryrollup) - Get Egress Traffic Summary Rollup
+* [listInferenceBillingUsage](docs/sdks/edge/README.md#listinferencebillingusage) - List Inference Billing Usage
 * [listInferenceCatalog](docs/sdks/edge/README.md#listinferencecatalog) - List Inference Catalog
 * [getInferenceUsageSummaryRollup](docs/sdks/edge/README.md#getinferenceusagesummaryrollup) - Get Inference Usage Summary Rollup
 * [getInferenceUsageAttributionRollup](docs/sdks/edge/README.md#getinferenceusageattributionrollup) - Get Inference Usage Attribution Rollup
@@ -2028,6 +2029,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`edgeListEgressTopDestinations`](docs/sdks/edge/README.md#listegresstopdestinations) - List Egress Top Destinations
 - [`edgeListEgressTopToolsRollup`](docs/sdks/edge/README.md#listegresstoptoolsrollup) - List Egress Top Tools Rollup
 - [`edgeListEgressTrafficEvents`](docs/sdks/edge/README.md#listegresstrafficevents) - List Egress Traffic Events
+- [`edgeListInferenceBillingUsage`](docs/sdks/edge/README.md#listinferencebillingusage) - List Inference Billing Usage
 - [`edgeListInferenceCatalog`](docs/sdks/edge/README.md#listinferencecatalog) - List Inference Catalog
 - [`edgeListInferencePricingHistory`](docs/sdks/edge/README.md#listinferencepricinghistory) - List Inference Pricing History
 - [`edgeListInferenceRoutes`](docs/sdks/edge/README.md#listinferenceroutes) - List Inference Routes

@@ -17,6 +17,13 @@ export type WorkloadFederationServiceCreateTrustRequest = {
    */
   allowSourceCidrs?: Array<string> | null | undefined;
   /**
+   * Optional plain-text error message shown when a token exchange matching this trust is blocked by allow_source_cidrs.
+   *
+   * @remarks
+   *  Maximum 255 characters; plain UTF-8 text only with no URLs, links, or HTML.
+   */
+  allowSourceCidrsErrorMessage?: string | undefined;
+  /**
    * CEL expression evaluated against JWT claims. Must return bool.
    *
    * @remarks
@@ -48,6 +55,7 @@ export type WorkloadFederationServiceCreateTrustRequest = {
 /** @internal */
 export type WorkloadFederationServiceCreateTrustRequest$Outbound = {
   allowSourceCidrs?: Array<string> | null | undefined;
+  allowSourceCidrsErrorMessage?: string | undefined;
   conditionExpression?: string | undefined;
   description?: string | undefined;
   displayName?: string | undefined;
@@ -65,6 +73,7 @@ export const WorkloadFederationServiceCreateTrustRequest$outboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       allowSourceCidrs: z.nullable(z.array(z.string())).optional(),
+      allowSourceCidrsErrorMessage: z.string().optional(),
       conditionExpression: z.string().optional(),
       description: z.string().optional(),
       displayName: z.string().optional(),

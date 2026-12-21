@@ -1,0 +1,27 @@
+# AppUserMergeRuleMatch
+
+The merge rule that paired two accounts.
+
+This message contains a oneof named rule. Only a single field of the following list may be set at a time:
+  - builtin
+  - cel
+
+
+## Example Usage
+
+```typescript
+import { AppUserMergeRuleMatch } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: AppUserMergeRuleMatch = {};
+```
+
+## Fields
+
+| Field                                                                                                                                                     | Type                                                                                                                                                      | Required                                                                                                                                                  | Description                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `builtin`                                                                                                                                                 | [shared.AppUserMergeRuleMatchBuiltin](../../../sdk/models/shared/appusermergerulematchbuiltin.md)                                                         | :heavy_minus_sign:                                                                                                                                        | The built-in rule that matched.<br/>This field is part of the `rule` oneof.<br/>See the documentation for `c1.api.app.v1.AppUserMergeRuleMatch` for more details. |
+| `cel`                                                                                                                                                     | [shared.AppUserMergeCelRule](../../../sdk/models/shared/appusermergecelrule.md)                                                                           | :heavy_minus_sign:                                                                                                                                        | N/A                                                                                                                                                       |
+| `matchedField`                                                                                                                                            | *string*                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                        | The field that produced the value, when known.                                                                                                            |
+| `matchedKey`                                                                                                                                              | *string*                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                        | The value both accounts produced.                                                                                                                         |
+| `ruleDisplayName`                                                                                                                                         | *string*                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                        | The rule's name when it ran. Empty for built-in rules and for rules without a name.                                                                       |
+| `ruleId`                                                                                                                                                  | *string*                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                        | The ID of the rule.                                                                                                                                       |

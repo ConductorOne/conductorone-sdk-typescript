@@ -29,6 +29,7 @@ import { edgeListEgressTopAgentsRollup } from "../funcs/edgeListEgressTopAgentsR
 import { edgeListEgressTopDestinations } from "../funcs/edgeListEgressTopDestinations.js";
 import { edgeListEgressTopToolsRollup } from "../funcs/edgeListEgressTopToolsRollup.js";
 import { edgeListEgressTrafficEvents } from "../funcs/edgeListEgressTrafficEvents.js";
+import { edgeListInferenceBillingUsage } from "../funcs/edgeListInferenceBillingUsage.js";
 import { edgeListInferenceCatalog } from "../funcs/edgeListInferenceCatalog.js";
 import { edgeListInferencePricingHistory } from "../funcs/edgeListInferencePricingHistory.js";
 import { edgeListInferenceRoutes } from "../funcs/edgeListInferenceRoutes.js";
@@ -643,6 +644,27 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceGetEgressTrafficSummaryRollupResponse
   > {
     return unwrapAsync(edgeGetEgressTrafficSummaryRollup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Inference Billing Usage
+   *
+   * @remarks
+   * Returns daily UTC inference billing reconciliation rows across the Edges the caller manages, or one Edge when app_id and edge_id are supplied.
+   */
+  async listInferenceBillingUsage(
+    request?:
+      | operations.C1ApiEdgeV1EdgeServiceListInferenceBillingUsageRequest
+      | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceListInferenceBillingUsageResponse
+  > {
+    return unwrapAsync(edgeListInferenceBillingUsage(
       this,
       request,
       options,

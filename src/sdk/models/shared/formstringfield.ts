@@ -42,6 +42,12 @@ import {
   TextField$Outbound,
   TextField$outboundSchema,
 } from "./textfield.js";
+import {
+  TextFieldWithPresets,
+  TextFieldWithPresets$inboundSchema,
+  TextFieldWithPresets$Outbound,
+  TextFieldWithPresets$outboundSchema,
+} from "./textfieldwithpresets.js";
 
 /**
  * The StringField message.
@@ -54,6 +60,7 @@ import {
  *   - selectField
  *   - pickerField
  *   - dateField
+ *   - textFieldWithPresets
  */
 export type FormStringField = {
   dateField?: DateField | null | undefined;
@@ -74,6 +81,7 @@ export type FormStringField = {
   rules?: StringRules | null | undefined;
   selectField?: SelectField | null | undefined;
   textField?: TextField | null | undefined;
+  textFieldWithPresets?: TextFieldWithPresets | null | undefined;
 };
 
 /** @internal */
@@ -92,6 +100,8 @@ export const FormStringField$inboundSchema: z.ZodType<
     rules: z.nullable(StringRules$inboundSchema).optional(),
     selectField: z.nullable(SelectField$inboundSchema).optional(),
     textField: z.nullable(TextField$inboundSchema).optional(),
+    textFieldWithPresets: z.nullable(TextFieldWithPresets$inboundSchema)
+      .optional(),
   })
 );
 /** @internal */
@@ -105,6 +115,7 @@ export type FormStringField$Outbound = {
   rules?: StringRules$Outbound | null | undefined;
   selectField?: SelectField$Outbound | null | undefined;
   textField?: TextField$Outbound | null | undefined;
+  textFieldWithPresets?: TextFieldWithPresets$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -123,6 +134,8 @@ export const FormStringField$outboundSchema: z.ZodType<
     rules: z.nullable(StringRules$outboundSchema).optional(),
     selectField: z.nullable(SelectField$outboundSchema).optional(),
     textField: z.nullable(TextField$outboundSchema).optional(),
+    textFieldWithPresets: z.nullable(TextFieldWithPresets$outboundSchema)
+      .optional(),
   })
 );
 

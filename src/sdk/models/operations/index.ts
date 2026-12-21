@@ -471,6 +471,7 @@ export * from "./c1apiedgev1edgeservicelistegresstopagentsrollup.js";
 export * from "./c1apiedgev1edgeservicelistegresstopdestinations.js";
 export * from "./c1apiedgev1edgeservicelistegresstoptoolsrollup.js";
 export * from "./c1apiedgev1edgeservicelistegresstrafficevents.js";
+export * from "./c1apiedgev1edgeservicelistinferencebillingusage.js";
 export * from "./c1apiedgev1edgeservicelistinferencecatalog.js";
 export * from "./c1apiedgev1edgeservicelistinferencepricinghistory.js";
 export * from "./c1apiedgev1edgeservicelistinferenceroutes.js";

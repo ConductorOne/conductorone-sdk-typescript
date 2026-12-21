@@ -8,6 +8,7 @@ This message contains a oneof named view. Only a single field of the following l
   - selectField
   - pickerField
   - dateField
+  - textFieldWithPresets
 
 
 ## Example Usage
@@ -31,3 +32,4 @@ let value: FormStringField = {};
 | `rules`                                                                            | [shared.StringRules](../../../sdk/models/shared/stringrules.md)                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
 | `selectField`                                                                      | [shared.SelectField](../../../sdk/models/shared/selectfield.md)                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
 | `textField`                                                                        | [shared.TextField](../../../sdk/models/shared/textfield.md)                        | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `textFieldWithPresets`                                                             | [shared.TextFieldWithPresets](../../../sdk/models/shared/textfieldwithpresets.md)  | :heavy_minus_sign:                                                                 | N/A                                                                                |

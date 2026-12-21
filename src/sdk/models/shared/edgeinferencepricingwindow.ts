@@ -27,6 +27,8 @@ export const Source = {
     "EDGE_INFERENCE_PRICING_SOURCE_MODELS_DEV",
   EdgeInferencePricingSourceAwsBedrock:
     "EDGE_INFERENCE_PRICING_SOURCE_AWS_BEDROCK",
+  EdgeInferencePricingSourceCustomOverride:
+    "EDGE_INFERENCE_PRICING_SOURCE_CUSTOM_OVERRIDE",
 } as const;
 /**
  * Provenance of this window.
