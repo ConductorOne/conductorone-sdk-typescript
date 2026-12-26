@@ -4,6 +4,7 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
+import * as shared from "./models/shared/index.js";
 import { APIPromise } from "./types/async.js";
 import { unwrapAsync } from "./types/fp.js";
 
@@ -680,6 +681,26 @@ const edgeGetInferenceUsageAttributionRollup =
       ),
     )) as typeof import("../funcs/edgeGetInferenceUsageAttributionRollup.js").edgeGetInferenceUsageAttributionRollup;
 
+let edgeExportInferenceUsageRollup$module:
+  | Promise<typeof import("../funcs/edgeExportInferenceUsageRollup.js")>
+  | undefined;
+const edgeExportInferenceUsageRollup =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/edgeExportInferenceUsageRollup.js").edgeExportInferenceUsageRollup
+    >
+  ) =>
+    new APIPromise(
+      (edgeExportInferenceUsageRollup$module ??= import(
+        "../funcs/edgeExportInferenceUsageRollup.js"
+      ).catch((error: unknown) => {
+        edgeExportInferenceUsageRollup$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.edgeExportInferenceUsageRollup(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/edgeExportInferenceUsageRollup.js").edgeExportInferenceUsageRollup;
+
 let edgeListEdgesRollup$module:
   | Promise<typeof import("../funcs/edgeListEdgesRollup.js")>
   | undefined;
@@ -814,7 +835,7 @@ export class Edge extends ClientSDK {
    * List Inference Pricing History
    *
    * @remarks
-   * ListInferencePricingHistory returns synced dated pricing windows for the models configured on an Edge.
+   * ListInferencePricingHistory returns dated pricing for current inference models and historical custom pricing for retired models.
    */
   async listInferencePricingHistory(
     request:
@@ -1436,6 +1457,25 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceGetInferenceUsageAttributionRollupResponse
   > {
     return unwrapAsync(edgeGetInferenceUsageAttributionRollup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Export Inference Usage Rollup
+   *
+   * @remarks
+   * Exports inference usage and estimated spend across the Edges the caller manages as one file: an Excel workbook with charts, or a zip archive with one CSV file per table. Each table also includes the period of the same length just before the requested window, when that period is within the retention window.
+   */
+  async exportInferenceUsageRollup(
+    request?: shared.EdgeServiceExportInferenceUsageRollupRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceExportInferenceUsageRollupResponse
+  > {
+    return unwrapAsync(edgeExportInferenceUsageRollup(
       this,
       request,
       options,

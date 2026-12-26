@@ -45,6 +45,7 @@ export const QueryParamDimension = {
   TbUsageAttributionDimensionRoute: "TB_USAGE_ATTRIBUTION_DIMENSION_ROUTE",
   TbUsageAttributionDimensionCallRole:
     "TB_USAGE_ATTRIBUTION_DIMENSION_CALL_ROLE",
+  TbUsageAttributionDimensionEdge: "TB_USAGE_ATTRIBUTION_DIMENSION_EDGE",
 } as const;
 /**
  * The dimension field.

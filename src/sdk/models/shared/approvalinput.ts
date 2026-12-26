@@ -99,6 +99,14 @@ export type ApprovalInput = {
    */
   allowedReassignees?: Array<string> | null | undefined;
   appOwners?: AppOwnerApproval | null | undefined;
+  /**
+   * The ID of the form schema the approver fills in when approving. Used only when require_approval_reason is true.
+   */
+  approvalFormSchemaId?: string | undefined;
+  /**
+   * The ID of the form schema the approver fills in when denying. Used only when require_denial_reason is true.
+   */
+  denialFormSchemaId?: string | undefined;
   entitlementOwners?: EntitlementOwnerApproval | null | undefined;
   escalation?: Escalation | null | undefined;
   /**
@@ -141,6 +149,8 @@ export type ApprovalInput$Outbound = {
   allowReassignment?: boolean | undefined;
   allowedReassignees?: Array<string> | null | undefined;
   appOwners?: AppOwnerApproval$Outbound | null | undefined;
+  approvalFormSchemaId?: string | undefined;
+  denialFormSchemaId?: string | undefined;
   entitlementOwners?: EntitlementOwnerApproval$Outbound | null | undefined;
   escalation?: Escalation$Outbound | null | undefined;
   escalationEnabled?: boolean | undefined;
@@ -171,6 +181,8 @@ export const ApprovalInput$outboundSchema: z.ZodType<
     allowReassignment: z.boolean().optional(),
     allowedReassignees: z.nullable(z.array(z.string())).optional(),
     appOwners: z.nullable(AppOwnerApproval$outboundSchema).optional(),
+    approvalFormSchemaId: z.string().optional(),
+    denialFormSchemaId: z.string().optional(),
     entitlementOwners: z.nullable(EntitlementOwnerApproval$outboundSchema)
       .optional(),
     escalation: z.nullable(Escalation$outboundSchema).optional(),

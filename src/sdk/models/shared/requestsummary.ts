@@ -28,6 +28,7 @@ export const RequestSummaryStatus = {
   RequestStatusFailed: "REQUEST_STATUS_FAILED",
   RequestStatusRevokePending: "REQUEST_STATUS_REVOKE_PENDING",
   RequestStatusRevoked: "REQUEST_STATUS_REVOKED",
+  RequestStatusAwaitingAssignee: "REQUEST_STATUS_AWAITING_ASSIGNEE",
 } as const;
 /**
  * The request's status.

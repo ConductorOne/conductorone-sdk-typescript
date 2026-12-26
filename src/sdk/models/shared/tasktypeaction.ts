@@ -148,6 +148,13 @@ export type TaskTypeAction = {
   finding?: FindingTarget | null | undefined;
   formValues?: { [k: string]: any } | null | undefined;
   /**
+   * Some memberships returned by the connected app were not added in ConductorOne when
+   *
+   * @remarks
+   *  the resource was set up. They appear after the next connector sync.
+   */
+  membershipsDeferredToSync?: boolean | undefined;
+  /**
    * The outcome field.
    */
   outcome?: TaskTypeActionOutcome | undefined;
@@ -156,6 +163,14 @@ export type TaskTypeAction = {
    * The resource was created, but some requested effects remain unconfirmed.
    */
   partialResult?: boolean | undefined;
+  /**
+   * The resource was created in the connected app, but ConductorOne has not finished
+   *
+   * @remarks
+   *  setting it up. While the task is running, setup is being retried. On a finished
+   *  task, the resource and its entitlements appear after the next connector sync.
+   */
+  resourceMaterializationPending?: boolean | undefined;
   scopeRole?: ScopeRole | null | undefined;
   source?: TaskActionSource | null | undefined;
   toolCall?: GatedToolCallTarget | null | undefined;
@@ -225,11 +240,13 @@ export const TaskTypeAction$inboundSchema: z.ZodType<
     displayName: z.string().optional(),
     finding: z.nullable(FindingTarget$inboundSchema).optional(),
     formValues: z.nullable(z.record(z.any())).optional(),
+    membershipsDeferredToSync: z.boolean().optional(),
     outcome: TaskTypeActionOutcome$inboundSchema.optional(),
     outcomeTime: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
     partialResult: z.boolean().optional(),
+    resourceMaterializationPending: z.boolean().optional(),
     scopeRole: z.nullable(ScopeRole$inboundSchema).optional(),
     source: z.nullable(TaskActionSource$inboundSchema).optional(),
     toolCall: z.nullable(GatedToolCallTarget$inboundSchema).optional(),
@@ -252,9 +269,11 @@ export type TaskTypeAction$Outbound = {
   displayName?: string | undefined;
   finding?: FindingTarget$Outbound | null | undefined;
   formValues?: { [k: string]: any } | null | undefined;
+  membershipsDeferredToSync?: boolean | undefined;
   outcome?: string | undefined;
   outcomeTime?: string | null | undefined;
   partialResult?: boolean | undefined;
+  resourceMaterializationPending?: boolean | undefined;
   scopeRole?: ScopeRole$Outbound | null | undefined;
   source?: TaskActionSource$Outbound | null | undefined;
   toolCall?: GatedToolCallTarget$Outbound | null | undefined;
@@ -282,10 +301,12 @@ export const TaskTypeAction$outboundSchema: z.ZodType<
     displayName: z.string().optional(),
     finding: z.nullable(FindingTarget$outboundSchema).optional(),
     formValues: z.nullable(z.record(z.any())).optional(),
+    membershipsDeferredToSync: z.boolean().optional(),
     outcome: TaskTypeActionOutcome$outboundSchema.optional(),
     outcomeTime: z.nullable(z.date().transform(v => v.toISOString()))
       .optional(),
     partialResult: z.boolean().optional(),
+    resourceMaterializationPending: z.boolean().optional(),
     scopeRole: z.nullable(ScopeRole$outboundSchema).optional(),
     source: z.nullable(TaskActionSource$outboundSchema).optional(),
     toolCall: z.nullable(GatedToolCallTarget$outboundSchema).optional(),

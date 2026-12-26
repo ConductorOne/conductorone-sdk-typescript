@@ -101,3 +101,13 @@ Based on:
 - [typescript v1.5.1] .
 ### Releases
 - [NPM v1.5.1] https://www.npmjs.com/package/conductorone-sdk-typescript/v/1.5.1 - .
+
+## 2026-12-26 00:25:25
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.5.2] .
+### Releases
+- [NPM v1.5.2] https://www.npmjs.com/package/conductorone-sdk-typescript/v/1.5.2 - .

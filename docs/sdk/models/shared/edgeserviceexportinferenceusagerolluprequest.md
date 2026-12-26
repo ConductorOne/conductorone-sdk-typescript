@@ -1,0 +1,20 @@
+# EdgeServiceExportInferenceUsageRollupRequest
+
+EdgeServiceExportInferenceUsageRollupRequest selects the time window and file format for an inference usage export.
+
+## Example Usage
+
+```typescript
+import { EdgeServiceExportInferenceUsageRollupRequest } from "conductorone-sdk-typescript/sdk/models/shared";
+
+let value: EdgeServiceExportInferenceUsageRollupRequest = {};
+```
+
+## Fields
+
+| Field                                                                                                                                         | Type                                                                                                                                          | Required                                                                                                                                      | Description                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bucket`                                                                                                                                      | [shared.Bucket](../../../sdk/models/shared/bucket.md)                                                                                         | :heavy_minus_sign:                                                                                                                            | Bucket width for the usage-over-time table. Unspecified uses hourly buckets.                                                                  |
+| `format`                                                                                                                                      | [shared.EdgeServiceExportInferenceUsageRollupRequestFormat](../../../sdk/models/shared/edgeserviceexportinferenceusagerolluprequestformat.md) | :heavy_minus_sign:                                                                                                                            | File format to produce.                                                                                                                       |
+| `since`                                                                                                                                       | *number*                                                                                                                                      | :heavy_minus_sign:                                                                                                                            | Start of the requested window as Unix epoch seconds. Defaults to 24 hours before until.                                                       |
+| `until`                                                                                                                                       | *number*                                                                                                                                      | :heavy_minus_sign:                                                                                                                            | End of the requested window as Unix epoch seconds. Defaults to now.                                                                           |

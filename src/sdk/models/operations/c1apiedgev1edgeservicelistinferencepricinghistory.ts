@@ -28,10 +28,7 @@ export type C1ApiEdgeV1EdgeServiceListInferencePricingHistoryResponse = {
    */
   rawResponse: Response;
   /**
-   * EdgeServiceListInferencePricingHistoryResponse returns the synced pricing
-   *
-   * @remarks
-   *  history for the Edge's configured inference models.
+   * EdgeServiceListInferencePricingHistoryResponse returns pricing history for current and retired inference models.
    */
   edgeServiceListInferencePricingHistoryResponse?:
     | shared.EdgeServiceListInferencePricingHistoryResponse

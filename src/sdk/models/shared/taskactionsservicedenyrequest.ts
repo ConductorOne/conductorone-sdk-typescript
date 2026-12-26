@@ -18,6 +18,7 @@ export type TaskActionsServiceDenyRequest = {
    * The comment attached to the request.
    */
   comment?: string | undefined;
+  decisionFormData?: { [k: string]: any } | null | undefined;
   expandMask?: TaskExpandMask | null | undefined;
   /**
    * The ID of the current policy step. This is the step you want to deny.
@@ -28,6 +29,7 @@ export type TaskActionsServiceDenyRequest = {
 /** @internal */
 export type TaskActionsServiceDenyRequest$Outbound = {
   comment?: string | undefined;
+  decisionFormData?: { [k: string]: any } | null | undefined;
   expandMask?: TaskExpandMask$Outbound | null | undefined;
   policyStepId?: string | undefined;
 };
@@ -40,6 +42,7 @@ export const TaskActionsServiceDenyRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     comment: z.string().optional(),
+    decisionFormData: z.nullable(z.record(z.any())).optional(),
     expandMask: z.nullable(TaskExpandMask$outboundSchema).optional(),
     policyStepId: z.string().optional(),
   })
