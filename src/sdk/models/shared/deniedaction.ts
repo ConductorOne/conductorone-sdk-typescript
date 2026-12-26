@@ -6,11 +6,18 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  DecisionFormSubmission,
+  DecisionFormSubmission$inboundSchema,
+  DecisionFormSubmission$Outbound,
+  DecisionFormSubmission$outboundSchema,
+} from "./decisionformsubmission.js";
 
 /**
  * The denied action indicates that the c1.api.policy.v1.ApprovalInstance had an outcome of denied.
  */
 export type DeniedAction = {
+  decisionForm?: DecisionFormSubmission | null | undefined;
   deniedAt?: Date | null | undefined;
   /**
    * The UserID that denied this step.
@@ -25,6 +32,7 @@ export const DeniedAction$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    decisionForm: z.nullable(DecisionFormSubmission$inboundSchema).optional(),
     deniedAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
@@ -33,6 +41,7 @@ export const DeniedAction$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type DeniedAction$Outbound = {
+  decisionForm?: DecisionFormSubmission$Outbound | null | undefined;
   deniedAt?: string | null | undefined;
   userId?: string | undefined;
 };
@@ -44,6 +53,7 @@ export const DeniedAction$outboundSchema: z.ZodType<
   DeniedAction
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    decisionForm: z.nullable(DecisionFormSubmission$outboundSchema).optional(),
     deniedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
     userId: z.string().optional(),
   })

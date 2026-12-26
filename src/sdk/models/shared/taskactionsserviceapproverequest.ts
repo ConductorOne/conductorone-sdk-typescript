@@ -18,6 +18,7 @@ export type TaskActionsServiceApproveRequest = {
    * The comment attached to the request.
    */
   comment?: string | undefined;
+  decisionFormData?: { [k: string]: any } | null | undefined;
   expandMask?: TaskExpandMask | null | undefined;
   /**
    * The ID of the policy step on the given task to approve.
@@ -28,6 +29,7 @@ export type TaskActionsServiceApproveRequest = {
 /** @internal */
 export type TaskActionsServiceApproveRequest$Outbound = {
   comment?: string | undefined;
+  decisionFormData?: { [k: string]: any } | null | undefined;
   expandMask?: TaskExpandMask$Outbound | null | undefined;
   policyStepId: string;
 };
@@ -40,6 +42,7 @@ export const TaskActionsServiceApproveRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     comment: z.string().optional(),
+    decisionFormData: z.nullable(z.record(z.any())).optional(),
     expandMask: z.nullable(TaskExpandMask$outboundSchema).optional(),
     policyStepId: z.string(),
   })

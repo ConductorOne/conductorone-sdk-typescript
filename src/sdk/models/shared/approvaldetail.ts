@@ -4,6 +4,8 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -31,9 +33,29 @@ import {
   ProvisioningStepAction$inboundSchema,
 } from "./provisioningstepaction.js";
 import {
+  ServiceNowInsight,
+  ServiceNowInsight$inboundSchema,
+} from "./servicenowinsight.js";
+import {
   ServiceNowPolicyStep,
   ServiceNowPolicyStep$inboundSchema,
 } from "./servicenowpolicystep.js";
+
+/**
+ * The decision ConductorOne recommends. Set only for an approval step while it is current and assigned to the caller.
+ */
+export const ApprovalDetailRecommendation = {
+  RecommendationUnspecified: "RECOMMENDATION_UNSPECIFIED",
+  RecommendationApprove: "RECOMMENDATION_APPROVE",
+  RecommendationDeny: "RECOMMENDATION_DENY",
+  RecommendationReview: "RECOMMENDATION_REVIEW",
+} as const;
+/**
+ * The decision ConductorOne recommends. Set only for an approval step while it is current and assigned to the caller.
+ */
+export type ApprovalDetailRecommendation = OpenEnum<
+  typeof ApprovalDetailRecommendation
+>;
 
 /**
  * An approval with the context needed to act on it.
@@ -62,6 +84,10 @@ export type ApprovalDetail = {
   duration?: AccessDuration | null | undefined;
   information?: InformationStepAction | null | undefined;
   /**
+   * Insights about the access, ordered most severe first. Only insights the caller can see are returned.
+   */
+  insights?: Array<ServiceNowInsight> | null | undefined;
+  /**
    * The requester's justification.
    */
   justification?: string | undefined;
@@ -71,12 +97,25 @@ export type ApprovalDetail = {
    */
   reassignReasonRequired?: boolean | undefined;
   /**
+   * The decision ConductorOne recommends. Set only for an approval step while it is current and assigned to the caller.
+   */
+  recommendation?: ApprovalDetailRecommendation | undefined;
+  /**
    * The request ID.
    */
   requestId?: string | undefined;
   step?: ServiceNowPolicyStep | null | undefined;
   summary?: ApprovalSummary | null | undefined;
 };
+
+/** @internal */
+export const ApprovalDetailRecommendation$inboundSchema: z.ZodType<
+  ApprovalDetailRecommendation,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ApprovalDetailRecommendation)
+);
 
 /** @internal */
 export const ApprovalDetail$inboundSchema: z.ZodType<
@@ -91,9 +130,11 @@ export const ApprovalDetail$inboundSchema: z.ZodType<
     context: z.nullable(z.array(ApprovalContextItem$inboundSchema)).optional(),
     duration: z.nullable(AccessDuration$inboundSchema).optional(),
     information: z.nullable(InformationStepAction$inboundSchema).optional(),
+    insights: z.nullable(z.array(ServiceNowInsight$inboundSchema)).optional(),
     justification: z.string().optional(),
     provisioning: z.nullable(ProvisioningStepAction$inboundSchema).optional(),
     reassignReasonRequired: z.boolean().optional(),
+    recommendation: ApprovalDetailRecommendation$inboundSchema.optional(),
     requestId: z.string().optional(),
     step: z.nullable(ServiceNowPolicyStep$inboundSchema).optional(),
     summary: z.nullable(ApprovalSummary$inboundSchema).optional(),

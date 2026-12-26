@@ -28,7 +28,7 @@ import { Result } from "../sdk/types/fp.js";
  * List Inference Pricing History
  *
  * @remarks
- * ListInferencePricingHistory returns synced dated pricing windows for the models configured on an Edge.
+ * ListInferencePricingHistory returns dated pricing for current inference models and historical custom pricing for retired models.
  */
 export function edgeListInferencePricingHistory(
   client: ConductoroneSDKTypescriptCore,

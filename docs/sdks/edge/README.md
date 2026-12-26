@@ -40,6 +40,7 @@
 * [listInferenceCatalog](#listinferencecatalog) - List Inference Catalog
 * [getInferenceUsageSummaryRollup](#getinferenceusagesummaryrollup) - Get Inference Usage Summary Rollup
 * [getInferenceUsageAttributionRollup](#getinferenceusageattributionrollup) - Get Inference Usage Attribution Rollup
+* [exportInferenceUsageRollup](#exportinferenceusagerollup) - Export Inference Usage Rollup
 * [listEdgesRollup](#listedgesrollup) - List Edges Rollup
 * [getMyInferenceUsage](#getmyinferenceusage) - Get My Inference Usage
 * [listUnattributedInferenceTrafficEvents](#listunattributedinferencetrafficevents) - List Unattributed Inference Traffic Events
@@ -287,7 +288,7 @@ run();
 
 ## listInferencePricingHistory
 
-ListInferencePricingHistory returns synced dated pricing windows for the models configured on an Edge.
+ListInferencePricingHistory returns dated pricing for current inference models and historical custom pricing for retired models.
 
 ### Example Usage
 
@@ -2914,6 +2915,81 @@ run();
 ### Response
 
 **Promise\<[operations.C1ApiEdgeV1EdgeServiceGetInferenceUsageAttributionRollupResponse](../../sdk/models/operations/c1apiedgev1edgeservicegetinferenceusageattributionrollupresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## exportInferenceUsageRollup
+
+Exports inference usage and estimated spend across the Edges the caller manages as one file: an Excel workbook with charts, or a zip archive with one CSV file per table. Each table also includes the period of the same length just before the requested window, when that period is within the retention window.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="c1.api.edge.v1.EdgeService.ExportInferenceUsageRollup" method="post" path="/api/v1/edges/inference/usage-export" -->
+```typescript
+import { ConductoroneSDKTypescript } from "conductorone-sdk-typescript";
+
+const conductoroneSDKTypescript = new ConductoroneSDKTypescript({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const result = await conductoroneSDKTypescript.edge.exportInferenceUsageRollup();
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ConductoroneSDKTypescriptCore } from "conductorone-sdk-typescript/core.js";
+import { edgeExportInferenceUsageRollup } from "conductorone-sdk-typescript/funcs/edgeExportInferenceUsageRollup.js";
+
+// Use `ConductoroneSDKTypescriptCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const conductoroneSDKTypescript = new ConductoroneSDKTypescriptCore({
+  security: {
+    bearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+    oauth: "<YOUR_OAUTH_HERE>",
+  },
+});
+
+async function run() {
+  const res = await edgeExportInferenceUsageRollup(conductoroneSDKTypescript);
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("edgeExportInferenceUsageRollup failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [shared.EdgeServiceExportInferenceUsageRollupRequest](../../sdk/models/shared/edgeserviceexportinferenceusagerolluprequest.md)                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.C1ApiEdgeV1EdgeServiceExportInferenceUsageRollupResponse](../../sdk/models/operations/c1apiedgev1edgeserviceexportinferenceusagerollupresponse.md)\>**
 
 ### Errors
 

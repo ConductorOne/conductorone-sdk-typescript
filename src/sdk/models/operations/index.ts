@@ -448,6 +448,7 @@ export * from "./c1apiedgev1edgeservicecheckinferencevaultaccess.js";
 export * from "./c1apiedgev1edgeservicecheckvaultaccess.js";
 export * from "./c1apiedgev1edgeservicecreate.js";
 export * from "./c1apiedgev1edgeservicedelete.js";
+export * from "./c1apiedgev1edgeserviceexportinferenceusagerollup.js";
 export * from "./c1apiedgev1edgeserviceget.js";
 export * from "./c1apiedgev1edgeservicegetauditinclusionproof.js";
 export * from "./c1apiedgev1edgeservicegetegresstrafficevent.js";

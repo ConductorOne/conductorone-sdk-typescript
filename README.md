@@ -741,6 +741,7 @@ run();
 * [listInferenceCatalog](docs/sdks/edge/README.md#listinferencecatalog) - List Inference Catalog
 * [getInferenceUsageSummaryRollup](docs/sdks/edge/README.md#getinferenceusagesummaryrollup) - Get Inference Usage Summary Rollup
 * [getInferenceUsageAttributionRollup](docs/sdks/edge/README.md#getinferenceusageattributionrollup) - Get Inference Usage Attribution Rollup
+* [exportInferenceUsageRollup](docs/sdks/edge/README.md#exportinferenceusagerollup) - Export Inference Usage Rollup
 * [listEdgesRollup](docs/sdks/edge/README.md#listedgesrollup) - List Edges Rollup
 * [getMyInferenceUsage](docs/sdks/edge/README.md#getmyinferenceusage) - Get My Inference Usage
 * [listUnattributedInferenceTrafficEvents](docs/sdks/edge/README.md#listunattributedinferencetrafficevents) - List Unattributed Inference Traffic Events
@@ -2000,6 +2001,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`edgeCheckVaultAccess`](docs/sdks/edge/README.md#checkvaultaccess) - Check Vault Access
 - [`edgeCreate`](docs/sdks/edge/README.md#create) - Create
 - [`edgeDelete`](docs/sdks/edge/README.md#delete) - Delete
+- [`edgeExportInferenceUsageRollup`](docs/sdks/edge/README.md#exportinferenceusagerollup) - Export Inference Usage Rollup
 - [`edgeGet`](docs/sdks/edge/README.md#get) - Get
 - [`edgeGetAuditInclusionProof`](docs/sdks/edge/README.md#getauditinclusionproof) - Get Audit Inclusion Proof
 - [`edgeGetEgressTrafficEvent`](docs/sdks/edge/README.md#getegresstrafficevent) - Get Egress Traffic Event
