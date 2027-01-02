@@ -13,6 +13,12 @@ import {
   EdgeInferenceCustomEndpoint$outboundSchema,
 } from "./edgeinferencecustomendpoint.js";
 import {
+  EdgeInferenceOidcWorkloadIdentity,
+  EdgeInferenceOidcWorkloadIdentity$inboundSchema,
+  EdgeInferenceOidcWorkloadIdentity$Outbound,
+  EdgeInferenceOidcWorkloadIdentity$outboundSchema,
+} from "./edgeinferenceoidcworkloadidentity.js";
+import {
   EdgeInferenceVertexChatConfig,
   EdgeInferenceVertexChatConfig$inboundSchema,
   EdgeInferenceVertexChatConfig$Outbound,
@@ -20,7 +26,7 @@ import {
 } from "./edgeinferencevertexchatconfig.js";
 
 /**
- * EdgeInferenceConnection is a Vault-backed credential for one inference catalog provider.
+ * EdgeInferenceConnection describes credentials for one inference provider.
  */
 export type EdgeInferenceConnection = {
   /**
@@ -40,6 +46,7 @@ export type EdgeInferenceConnection = {
    * Name to show for a custom connection.
    */
   displayName?: string | undefined;
+  oidcWorkloadIdentity?: EdgeInferenceOidcWorkloadIdentity | null | undefined;
   /**
    * The region field.
    */
@@ -72,6 +79,9 @@ export const EdgeInferenceConnection$inboundSchema: z.ZodType<
     customEndpoint: z.nullable(EdgeInferenceCustomEndpoint$inboundSchema)
       .optional(),
     displayName: z.string().optional(),
+    oidcWorkloadIdentity: z.nullable(
+      EdgeInferenceOidcWorkloadIdentity$inboundSchema,
+    ).optional(),
     region: z.string().optional(),
     secretId: z.string().optional(),
     variantId: z.string().optional(),
@@ -87,6 +97,10 @@ export type EdgeInferenceConnection$Outbound = {
   customConnectionId?: string | undefined;
   customEndpoint?: EdgeInferenceCustomEndpoint$Outbound | null | undefined;
   displayName?: string | undefined;
+  oidcWorkloadIdentity?:
+    | EdgeInferenceOidcWorkloadIdentity$Outbound
+    | null
+    | undefined;
   region?: string | undefined;
   secretId?: string | undefined;
   variantId?: string | undefined;
@@ -107,6 +121,9 @@ export const EdgeInferenceConnection$outboundSchema: z.ZodType<
     customEndpoint: z.nullable(EdgeInferenceCustomEndpoint$outboundSchema)
       .optional(),
     displayName: z.string().optional(),
+    oidcWorkloadIdentity: z.nullable(
+      EdgeInferenceOidcWorkloadIdentity$outboundSchema,
+    ).optional(),
     region: z.string().optional(),
     secretId: z.string().optional(),
     variantId: z.string().optional(),

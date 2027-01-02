@@ -6,6 +6,7 @@ import { edgeCheckInferenceVaultAccess } from "../funcs/edgeCheckInferenceVaultA
 import { edgeCheckVaultAccess } from "../funcs/edgeCheckVaultAccess.js";
 import { edgeCreate } from "../funcs/edgeCreate.js";
 import { edgeDelete } from "../funcs/edgeDelete.js";
+import { edgeExportInferenceUsageRollup } from "../funcs/edgeExportInferenceUsageRollup.js";
 import { edgeGet } from "../funcs/edgeGet.js";
 import { edgeGetAuditInclusionProof } from "../funcs/edgeGetAuditInclusionProof.js";
 import { edgeGetEgressTrafficEvent } from "../funcs/edgeGetEgressTrafficEvent.js";
@@ -41,9 +42,12 @@ import { edgeListUsableEdges } from "../funcs/edgeListUsableEdges.js";
 import { edgePreviewEgressHostDecision } from "../funcs/edgePreviewEgressHostDecision.js";
 import { edgePreviewEgressRulesUpdate } from "../funcs/edgePreviewEgressRulesUpdate.js";
 import { edgeRefreshInferenceModelDiscovery } from "../funcs/edgeRefreshInferenceModelDiscovery.js";
+import { edgeRefreshInferencePricing } from "../funcs/edgeRefreshInferencePricing.js";
+import { edgeResetInferenceModelPricing } from "../funcs/edgeResetInferenceModelPricing.js";
 import { edgeUpdate } from "../funcs/edgeUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
+import * as shared from "./models/shared/index.js";
 import { unwrapAsync } from "./types/fp.js";
 
 export class Edge extends ClientSDK {
@@ -106,7 +110,7 @@ export class Edge extends ClientSDK {
    * List Inference Pricing History
    *
    * @remarks
-   * ListInferencePricingHistory returns synced dated pricing windows for the models configured on an Edge.
+   * ListInferencePricingHistory returns dated pricing for current inference models and historical custom pricing for retired models.
    */
   async listInferencePricingHistory(
     request:
@@ -116,6 +120,43 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceListInferencePricingHistoryResponse
   > {
     return unwrapAsync(edgeListInferencePricingHistory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Refresh Inference Pricing
+   *
+   * @remarks
+   * RefreshInferencePricing requests a sync of the tenant's configured inference model pricing.
+   */
+  async refreshInferencePricing(
+    request: operations.C1ApiEdgeV1EdgeServiceRefreshInferencePricingRequest,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiEdgeV1EdgeServiceRefreshInferencePricingResponse> {
+    return unwrapAsync(edgeRefreshInferencePricing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reset Inference Model Pricing
+   *
+   * @remarks
+   * ResetInferenceModelPricing clears synced pricing for an active model across the tenant and requests a fresh all-time baseline.
+   *  Custom overrides are not changed.
+   */
+  async resetInferenceModelPricing(
+    request: operations.C1ApiEdgeV1EdgeServiceResetInferenceModelPricingRequest,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceResetInferenceModelPricingResponse
+  > {
+    return unwrapAsync(edgeResetInferenceModelPricing(
       this,
       request,
       options,
@@ -728,6 +769,25 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceGetInferenceUsageAttributionRollupResponse
   > {
     return unwrapAsync(edgeGetInferenceUsageAttributionRollup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Export Inference Usage Rollup
+   *
+   * @remarks
+   * Exports inference usage and estimated spend across the Edges the caller manages as one file: an Excel workbook with charts, or a zip archive with one CSV file per table. Each table also includes the period of the same length just before the requested window, when that period is within the retention window.
+   */
+  async exportInferenceUsageRollup(
+    request?: shared.EdgeServiceExportInferenceUsageRollupRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceExportInferenceUsageRollupResponse
+  > {
+    return unwrapAsync(edgeExportInferenceUsageRollup(
       this,
       request,
       options,

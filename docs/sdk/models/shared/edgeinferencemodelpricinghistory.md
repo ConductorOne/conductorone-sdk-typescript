@@ -1,7 +1,6 @@
 # EdgeInferenceModelPricingHistory
 
-EdgeInferenceModelPricingHistory holds the synced dated pricing windows for
- one configured (provider_id, model_id) pair on an Edge.
+EdgeInferenceModelPricingHistory holds dated pricing for one current or retired inference model on an Edge.
 
 ## Example Usage
 
@@ -15,6 +14,8 @@ let value: EdgeInferenceModelPricingHistory = {};
 
 | Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
 | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `modelId`                                                                                       | *string*                                                                                        | :heavy_minus_sign:                                                                              | Configured upstream model identifier.                                                           |
+| `modelId`                                                                                       | *string*                                                                                        | :heavy_minus_sign:                                                                              | Upstream model identifier.                                                                      |
 | `providerId`                                                                                    | *string*                                                                                        | :heavy_minus_sign:                                                                              | Canonical provider identifier (e.g. "openai", "anthropic", "vertex", "bedrock").                |
-| `windows`                                                                                       | [shared.EdgeInferencePricingWindow](../../../sdk/models/shared/edgeinferencepricingwindow.md)[] | :heavy_minus_sign:                                                                              | Ordered, non-overlapping forward-only pricing windows.                                          |
+| `retired`                                                                                       | *boolean*                                                                                       | :heavy_minus_sign:                                                                              | True when no current target uses the model and historical custom pricing is still available.    |
+| `retiredAt`                                                                                     | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)   | :heavy_minus_sign:                                                                              | N/A                                                                                             |
+| `windows`                                                                                       | [shared.EdgeInferencePricingWindow](../../../sdk/models/shared/edgeinferencepricingwindow.md)[] | :heavy_minus_sign:                                                                              | Pricing windows in chronological order. Custom overrides from different targets can overlap.    |

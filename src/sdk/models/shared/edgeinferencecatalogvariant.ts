@@ -23,6 +23,8 @@ export const EdgeInferenceCatalogVariantCredentialSource = {
     "EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT",
   EdgeInferenceCredentialSourceAwsWorkloadIdentity:
     "EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY",
+  EdgeInferenceCredentialSourceOidcWorkloadIdentity:
+    "EDGE_INFERENCE_CREDENTIAL_SOURCE_OIDC_WORKLOAD_IDENTITY",
 } as const;
 /**
  * The credentialSource field.

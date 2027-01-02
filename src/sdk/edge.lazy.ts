@@ -4,6 +4,7 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
+import * as shared from "./models/shared/index.js";
 import { APIPromise } from "./types/async.js";
 import { unwrapAsync } from "./types/fp.js";
 
@@ -72,6 +73,46 @@ const edgeListInferencePricingHistory =
         module.edgeListInferencePricingHistory(...args).$inspect()
       ),
     )) as typeof import("../funcs/edgeListInferencePricingHistory.js").edgeListInferencePricingHistory;
+
+let edgeRefreshInferencePricing$module:
+  | Promise<typeof import("../funcs/edgeRefreshInferencePricing.js")>
+  | undefined;
+const edgeRefreshInferencePricing =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/edgeRefreshInferencePricing.js").edgeRefreshInferencePricing
+    >
+  ) =>
+    new APIPromise(
+      (edgeRefreshInferencePricing$module ??= import(
+        "../funcs/edgeRefreshInferencePricing.js"
+      ).catch((error: unknown) => {
+        edgeRefreshInferencePricing$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.edgeRefreshInferencePricing(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/edgeRefreshInferencePricing.js").edgeRefreshInferencePricing;
+
+let edgeResetInferenceModelPricing$module:
+  | Promise<typeof import("../funcs/edgeResetInferenceModelPricing.js")>
+  | undefined;
+const edgeResetInferenceModelPricing =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/edgeResetInferenceModelPricing.js").edgeResetInferenceModelPricing
+    >
+  ) =>
+    new APIPromise(
+      (edgeResetInferenceModelPricing$module ??= import(
+        "../funcs/edgeResetInferenceModelPricing.js"
+      ).catch((error: unknown) => {
+        edgeResetInferenceModelPricing$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.edgeResetInferenceModelPricing(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/edgeResetInferenceModelPricing.js").edgeResetInferenceModelPricing;
 
 let edgeDelete$module:
   | Promise<typeof import("../funcs/edgeDelete.js")>
@@ -680,6 +721,26 @@ const edgeGetInferenceUsageAttributionRollup =
       ),
     )) as typeof import("../funcs/edgeGetInferenceUsageAttributionRollup.js").edgeGetInferenceUsageAttributionRollup;
 
+let edgeExportInferenceUsageRollup$module:
+  | Promise<typeof import("../funcs/edgeExportInferenceUsageRollup.js")>
+  | undefined;
+const edgeExportInferenceUsageRollup =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/edgeExportInferenceUsageRollup.js").edgeExportInferenceUsageRollup
+    >
+  ) =>
+    new APIPromise(
+      (edgeExportInferenceUsageRollup$module ??= import(
+        "../funcs/edgeExportInferenceUsageRollup.js"
+      ).catch((error: unknown) => {
+        edgeExportInferenceUsageRollup$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.edgeExportInferenceUsageRollup(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/edgeExportInferenceUsageRollup.js").edgeExportInferenceUsageRollup;
+
 let edgeListEdgesRollup$module:
   | Promise<typeof import("../funcs/edgeListEdgesRollup.js")>
   | undefined;
@@ -814,7 +875,7 @@ export class Edge extends ClientSDK {
    * List Inference Pricing History
    *
    * @remarks
-   * ListInferencePricingHistory returns synced dated pricing windows for the models configured on an Edge.
+   * ListInferencePricingHistory returns dated pricing for current inference models and historical custom pricing for retired models.
    */
   async listInferencePricingHistory(
     request:
@@ -824,6 +885,43 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceListInferencePricingHistoryResponse
   > {
     return unwrapAsync(edgeListInferencePricingHistory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Refresh Inference Pricing
+   *
+   * @remarks
+   * RefreshInferencePricing requests a sync of the tenant's configured inference model pricing.
+   */
+  async refreshInferencePricing(
+    request: operations.C1ApiEdgeV1EdgeServiceRefreshInferencePricingRequest,
+    options?: RequestOptions,
+  ): Promise<operations.C1ApiEdgeV1EdgeServiceRefreshInferencePricingResponse> {
+    return unwrapAsync(edgeRefreshInferencePricing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reset Inference Model Pricing
+   *
+   * @remarks
+   * ResetInferenceModelPricing clears synced pricing for an active model across the tenant and requests a fresh all-time baseline.
+   *  Custom overrides are not changed.
+   */
+  async resetInferenceModelPricing(
+    request: operations.C1ApiEdgeV1EdgeServiceResetInferenceModelPricingRequest,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceResetInferenceModelPricingResponse
+  > {
+    return unwrapAsync(edgeResetInferenceModelPricing(
       this,
       request,
       options,
@@ -1436,6 +1534,25 @@ export class Edge extends ClientSDK {
     operations.C1ApiEdgeV1EdgeServiceGetInferenceUsageAttributionRollupResponse
   > {
     return unwrapAsync(edgeGetInferenceUsageAttributionRollup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Export Inference Usage Rollup
+   *
+   * @remarks
+   * Exports inference usage and estimated spend across the Edges the caller manages as one file: an Excel workbook with charts, or a zip archive with one CSV file per table. Each table also includes the period of the same length just before the requested window, when that period is within the retention window.
+   */
+  async exportInferenceUsageRollup(
+    request?: shared.EdgeServiceExportInferenceUsageRollupRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    operations.C1ApiEdgeV1EdgeServiceExportInferenceUsageRollupResponse
+  > {
+    return unwrapAsync(edgeExportInferenceUsageRollup(
       this,
       request,
       options,

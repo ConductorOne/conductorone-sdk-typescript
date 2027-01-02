@@ -20,7 +20,7 @@ import {
 /**
  * The bucket field.
  */
-export const Bucket = {
+export const EdgeServiceGetMyInferenceUsageResponseBucket = {
   TbTimeBucketUnspecified: "TB_TIME_BUCKET_UNSPECIFIED",
   TbTimeBucketHour: "TB_TIME_BUCKET_HOUR",
   TbTimeBucketDay: "TB_TIME_BUCKET_DAY",
@@ -30,7 +30,9 @@ export const Bucket = {
 /**
  * The bucket field.
  */
-export type Bucket = OpenEnum<typeof Bucket>;
+export type EdgeServiceGetMyInferenceUsageResponseBucket = OpenEnum<
+  typeof EdgeServiceGetMyInferenceUsageResponseBucket
+>;
 
 /**
  * EdgeServiceGetMyInferenceUsageResponse contains the calling user's inference
@@ -42,7 +44,7 @@ export type EdgeServiceGetMyInferenceUsageResponse = {
   /**
    * The bucket field.
    */
-  bucket?: Bucket | undefined;
+  bucket?: EdgeServiceGetMyInferenceUsageResponseBucket | undefined;
   /**
    * ISO 8601 date of the latest tariff rate in the pricing catalog.
    */
@@ -57,8 +59,14 @@ export type EdgeServiceGetMyInferenceUsageResponse = {
 };
 
 /** @internal */
-export const Bucket$inboundSchema: z.ZodType<Bucket, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Bucket));
+export const EdgeServiceGetMyInferenceUsageResponseBucket$inboundSchema:
+  z.ZodType<
+    EdgeServiceGetMyInferenceUsageResponseBucket,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EdgeServiceGetMyInferenceUsageResponseBucket)
+  );
 
 /** @internal */
 export const EdgeServiceGetMyInferenceUsageResponse$inboundSchema: z.ZodType<
@@ -67,7 +75,8 @@ export const EdgeServiceGetMyInferenceUsageResponse$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    bucket: Bucket$inboundSchema.optional(),
+    bucket: EdgeServiceGetMyInferenceUsageResponseBucket$inboundSchema
+      .optional(),
     pricingAsOf: z.string().optional(),
     rows: z.nullable(z.array(TBMyInferenceUsageRow$inboundSchema)).optional(),
     totals: z.nullable(TBMyInferenceUsageTotals$inboundSchema).optional(),

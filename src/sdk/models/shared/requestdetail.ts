@@ -14,6 +14,10 @@ import {
   RequestActions,
   RequestActions$inboundSchema,
 } from "./requestactions.js";
+import {
+  RequestAwaitingAssignee,
+  RequestAwaitingAssignee$inboundSchema,
+} from "./requestawaitingassignee.js";
 import { RequestDenied, RequestDenied$inboundSchema } from "./requestdenied.js";
 import {
   RequestExpired,
@@ -60,6 +64,10 @@ import {
   RequestWithdrawn,
   RequestWithdrawn$inboundSchema,
 } from "./requestwithdrawn.js";
+import {
+  ServiceNowInsight,
+  ServiceNowInsight$inboundSchema,
+} from "./servicenowinsight.js";
 
 /**
  * A request with its details and available actions. List its history with ListRequestActivity.
@@ -79,6 +87,7 @@ import {
  *   - failed
  *   - revokePending
  *   - revoked
+ *   - awaitingAssignee
  */
 export type RequestDetail = {
   /**
@@ -86,11 +95,16 @@ export type RequestDetail = {
    */
   accountName?: string | undefined;
   actions?: RequestActions | null | undefined;
+  awaitingAssignee?: RequestAwaitingAssignee | null | undefined;
   denied?: RequestDenied | null | undefined;
   duration?: AccessDuration | null | undefined;
   expired?: RequestExpired | null | undefined;
   failed?: RequestFailed | null | undefined;
   granted?: RequestGranted | null | undefined;
+  /**
+   * Insights about the access, ordered most severe first. Only insights the caller can see are returned.
+   */
+  insights?: Array<ServiceNowInsight> | null | undefined;
   /**
    * The justification given by the requester.
    */
@@ -115,11 +129,14 @@ export const RequestDetail$inboundSchema: z.ZodType<
   z.object({
     accountName: z.string().optional(),
     actions: z.nullable(RequestActions$inboundSchema).optional(),
+    awaitingAssignee: z.nullable(RequestAwaitingAssignee$inboundSchema)
+      .optional(),
     denied: z.nullable(RequestDenied$inboundSchema).optional(),
     duration: z.nullable(AccessDuration$inboundSchema).optional(),
     expired: z.nullable(RequestExpired$inboundSchema).optional(),
     failed: z.nullable(RequestFailed$inboundSchema).optional(),
     granted: z.nullable(RequestGranted$inboundSchema).optional(),
+    insights: z.nullable(z.array(ServiceNowInsight$inboundSchema)).optional(),
     justification: z.string().optional(),
     needsInformation: z.nullable(RequestNeedsInformation$inboundSchema)
       .optional(),

@@ -92,6 +92,7 @@ run();
 
 Replace the account merge rules for an application. The request must carry the
  rule set version it was based on; if the rules changed since then, the update is rejected.
+ An account merge preview made from the previous rules that hasn't been confirmed is discarded.
 
 ### Example Usage
 
@@ -171,7 +172,8 @@ run();
 ## resetToDefaults
 
 Replace the account merge rules for an application with the default rules: match on
- primary email, then any email, then username.
+ primary email, then any email, then username. An account merge preview made from the
+ previous rules that hasn't been confirmed is discarded.
 
 ### Example Usage
 

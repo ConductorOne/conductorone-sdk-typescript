@@ -25,6 +25,11 @@ import {
   GatedToolCallTargetInput$outboundSchema,
 } from "./gatedtoolcalltargetinput.js";
 import {
+  GroupUpdateTargetInput,
+  GroupUpdateTargetInput$Outbound,
+  GroupUpdateTargetInput$outboundSchema,
+} from "./groupupdatetargetinput.js";
+import {
   ScopeRoleInput,
   ScopeRoleInput$Outbound,
   ScopeRoleInput$outboundSchema,
@@ -51,12 +56,14 @@ import {
  *   - finding
  *   - credentialIssue
  *   - accessProfileComponent
+ *   - groupUpdate
  */
 export type TaskTypeActionInput = {
   accessProfileComponent?: AccessProfileComponentTargetInput | null | undefined;
   actionInstance?: TaskActionInstanceInput | null | undefined;
   credentialIssue?: CredentialIssueTargetInput | null | undefined;
   finding?: FindingTargetInput | null | undefined;
+  groupUpdate?: GroupUpdateTargetInput | null | undefined;
   scopeRole?: ScopeRoleInput | null | undefined;
   source?: TaskActionSourceInput | null | undefined;
   toolCall?: GatedToolCallTargetInput | null | undefined;
@@ -71,6 +78,7 @@ export type TaskTypeActionInput$Outbound = {
   actionInstance?: TaskActionInstanceInput$Outbound | null | undefined;
   credentialIssue?: CredentialIssueTargetInput$Outbound | null | undefined;
   finding?: FindingTargetInput$Outbound | null | undefined;
+  groupUpdate?: GroupUpdateTargetInput$Outbound | null | undefined;
   scopeRole?: ScopeRoleInput$Outbound | null | undefined;
   source?: TaskActionSourceInput$Outbound | null | undefined;
   toolCall?: GatedToolCallTargetInput$Outbound | null | undefined;
@@ -91,6 +99,7 @@ export const TaskTypeActionInput$outboundSchema: z.ZodType<
     credentialIssue: z.nullable(CredentialIssueTargetInput$outboundSchema)
       .optional(),
     finding: z.nullable(FindingTargetInput$outboundSchema).optional(),
+    groupUpdate: z.nullable(GroupUpdateTargetInput$outboundSchema).optional(),
     scopeRole: z.nullable(ScopeRoleInput$outboundSchema).optional(),
     source: z.nullable(TaskActionSourceInput$outboundSchema).optional(),
     toolCall: z.nullable(GatedToolCallTargetInput$outboundSchema).optional(),

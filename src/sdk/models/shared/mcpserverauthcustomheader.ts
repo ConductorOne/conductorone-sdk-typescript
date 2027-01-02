@@ -4,6 +4,11 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
+import {
+  MCPServerCustomHeader,
+  MCPServerCustomHeader$Outbound,
+  MCPServerCustomHeader$outboundSchema,
+} from "./mcpservercustomheader.js";
 
 /**
  * MCPServerAuthCustomHeader provides custom header authentication.
@@ -17,12 +22,21 @@ export type MCPServerAuthCustomHeader = {
    * HTTP header value.
    */
   headerValue?: string | undefined;
+  /**
+   * Headers to send on every request, up to 5. When set, header_name and
+   *
+   * @remarks
+   *  header_value are ignored. On a catalog server, a header can't reuse the name
+   *  of a header the server already sends for one of its secret settings.
+   */
+  headers?: Array<MCPServerCustomHeader> | null | undefined;
 };
 
 /** @internal */
 export type MCPServerAuthCustomHeader$Outbound = {
   headerName?: string | undefined;
   headerValue?: string | undefined;
+  headers?: Array<MCPServerCustomHeader$Outbound> | null | undefined;
 };
 
 /** @internal */
@@ -34,6 +48,8 @@ export const MCPServerAuthCustomHeader$outboundSchema: z.ZodType<
   z.object({
     headerName: z.string().optional(),
     headerValue: z.string().optional(),
+    headers: z.nullable(z.array(MCPServerCustomHeader$outboundSchema))
+      .optional(),
   })
 );
 

@@ -45,6 +45,12 @@ import {
   ReassignedByErrorAction$outboundSchema,
 } from "./reassignedbyerroraction.js";
 import {
+  RequestSchemaForm,
+  RequestSchemaForm$inboundSchema,
+  RequestSchemaForm$Outbound,
+  RequestSchemaForm$outboundSchema,
+} from "./requestschemaform.js";
+import {
   RestartAction,
   RestartAction$inboundSchema,
   RestartAction$Outbound,
@@ -88,8 +94,10 @@ export type ApprovalInstanceState = OpenEnum<typeof ApprovalInstanceState>;
  */
 export type ApprovalInstance = {
   approval?: Approval | null | undefined;
+  approvalForm?: RequestSchemaForm | null | undefined;
   approved?: ApprovedAction | null | undefined;
   assignedAt?: Date | null | undefined;
+  denialForm?: RequestSchemaForm | null | undefined;
   denied?: DeniedAction | null | undefined;
   escalationInstance?: EscalationInstance | null | undefined;
   reassigned?: ReassignedAction | null | undefined;
@@ -127,10 +135,12 @@ export const ApprovalInstance$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     approval: z.nullable(Approval$inboundSchema).optional(),
+    approvalForm: z.nullable(RequestSchemaForm$inboundSchema).optional(),
     approved: z.nullable(ApprovedAction$inboundSchema).optional(),
     assignedAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
+    denialForm: z.nullable(RequestSchemaForm$inboundSchema).optional(),
     denied: z.nullable(DeniedAction$inboundSchema).optional(),
     escalationInstance: z.nullable(EscalationInstance$inboundSchema).optional(),
     reassigned: z.nullable(ReassignedAction$inboundSchema).optional(),
@@ -144,8 +154,10 @@ export const ApprovalInstance$inboundSchema: z.ZodType<
 /** @internal */
 export type ApprovalInstance$Outbound = {
   approval?: Approval$Outbound | null | undefined;
+  approvalForm?: RequestSchemaForm$Outbound | null | undefined;
   approved?: ApprovedAction$Outbound | null | undefined;
   assignedAt?: string | null | undefined;
+  denialForm?: RequestSchemaForm$Outbound | null | undefined;
   denied?: DeniedAction$Outbound | null | undefined;
   escalationInstance?: EscalationInstance$Outbound | null | undefined;
   reassigned?: ReassignedAction$Outbound | null | undefined;
@@ -163,8 +175,10 @@ export const ApprovalInstance$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     approval: z.nullable(Approval$outboundSchema).optional(),
+    approvalForm: z.nullable(RequestSchemaForm$outboundSchema).optional(),
     approved: z.nullable(ApprovedAction$outboundSchema).optional(),
     assignedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    denialForm: z.nullable(RequestSchemaForm$outboundSchema).optional(),
     denied: z.nullable(DeniedAction$outboundSchema).optional(),
     escalationInstance: z.nullable(EscalationInstance$outboundSchema)
       .optional(),

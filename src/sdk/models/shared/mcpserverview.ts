@@ -8,6 +8,10 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  MCPServerCustomHeaderView,
+  MCPServerCustomHeaderView$inboundSchema,
+} from "./mcpservercustomheaderview.js";
 
 /**
  * Authentication method in use. Read-only; derived from stored config.
@@ -268,6 +272,13 @@ export type MCPServerView = {
    *  irrelevant for PER_USER). Read-only; derived from stored config.
    */
   customHeaderValueConfigured?: boolean | undefined;
+  /**
+   * Custom headers configured for a custom-header server, in order. Secret
+   *
+   * @remarks
+   *  values are never returned. Read-only.
+   */
+  customHeaders?: Array<MCPServerCustomHeaderView> | null | undefined;
   /**
    * Data sensitivity classification.
    */
@@ -704,6 +715,8 @@ export const MCPServerView$inboundSchema: z.ZodType<
     credentialsSetupUrl: z.string().optional(),
     customHeaderName: z.string().optional(),
     customHeaderValueConfigured: z.boolean().optional(),
+    customHeaders: z.nullable(z.array(MCPServerCustomHeaderView$inboundSchema))
+      .optional(),
     dataSensitivity: DataSensitivity$inboundSchema.optional(),
     defaultToolPrefix: z.string().optional(),
     description: z.string().optional(),

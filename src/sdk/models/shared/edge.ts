@@ -50,6 +50,12 @@ import {
   EdgeTokenResources$Outbound,
   EdgeTokenResources$outboundSchema,
 } from "./edgetokenresources.js";
+import {
+  EdgeWorkloadIdentityInfo,
+  EdgeWorkloadIdentityInfo$inboundSchema,
+  EdgeWorkloadIdentityInfo$Outbound,
+  EdgeWorkloadIdentityInfo$outboundSchema,
+} from "./edgeworkloadidentityinfo.js";
 
 export const EnabledKinds = {
   EdgeCapabilityKindUnspecified: "EDGE_CAPABILITY_KIND_UNSPECIFIED",
@@ -189,8 +195,8 @@ export type Edge = {
    *
    * @remarks
    *  "inference_connections" replaces the set. The Edge runtime uses them only to list a provider's
-   *  models; they never serve inference. The Edge runtime service principal must hold each Vault's
-   *  OpenSecret grant.
+   *  models; they never serve inference. For Vault credentials, the Edge runtime service principal
+   *  must hold the Vault's OpenSecret grant.
    */
   inferenceConnections?: Array<EdgeInferenceConnection> | null | undefined;
   /**
@@ -252,6 +258,7 @@ export type Edge = {
    */
   tokenScopes?: Array<string> | null | undefined;
   updatedAt?: Date | null | undefined;
+  workloadIdentity?: EdgeWorkloadIdentityInfo | null | undefined;
 };
 
 /** @internal */
@@ -336,6 +343,8 @@ export const Edge$inboundSchema: z.ZodType<Edge, z.ZodTypeDef, unknown> =
       updatedAt: z.nullable(
         z.string().datetime({ offset: true }).transform(v => new Date(v)),
       ).optional(),
+      workloadIdentity: z.nullable(EdgeWorkloadIdentityInfo$inboundSchema)
+        .optional(),
     })
   );
 /** @internal */
@@ -370,6 +379,7 @@ export type Edge$Outbound = {
   tokenResources?: EdgeTokenResources$Outbound | null | undefined;
   tokenScopes?: Array<string> | null | undefined;
   updatedAt?: string | null | undefined;
+  workloadIdentity?: EdgeWorkloadIdentityInfo$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -409,6 +419,8 @@ export const Edge$outboundSchema: z.ZodType<Edge$Outbound, z.ZodTypeDef, Edge> =
       tokenResources: z.nullable(EdgeTokenResources$outboundSchema).optional(),
       tokenScopes: z.nullable(z.array(z.string())).optional(),
       updatedAt: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+      workloadIdentity: z.nullable(EdgeWorkloadIdentityInfo$outboundSchema)
         .optional(),
     })
   );

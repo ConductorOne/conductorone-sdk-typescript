@@ -12,14 +12,11 @@ import {
 } from "./edgeinferencepricingwindow.js";
 
 /**
- * EdgeInferenceModelPricingHistory holds the synced dated pricing windows for
- *
- * @remarks
- *  one configured (provider_id, model_id) pair on an Edge.
+ * EdgeInferenceModelPricingHistory holds dated pricing for one current or retired inference model on an Edge.
  */
 export type EdgeInferenceModelPricingHistory = {
   /**
-   * Configured upstream model identifier.
+   * Upstream model identifier.
    */
   modelId?: string | undefined;
   /**
@@ -27,7 +24,12 @@ export type EdgeInferenceModelPricingHistory = {
    */
   providerId?: string | undefined;
   /**
-   * Ordered, non-overlapping forward-only pricing windows.
+   * True when no current target uses the model and historical custom pricing is still available.
+   */
+  retired?: boolean | undefined;
+  retiredAt?: Date | null | undefined;
+  /**
+   * Pricing windows in chronological order. Custom overrides from different targets can overlap.
    */
   windows?: Array<EdgeInferencePricingWindow> | null | undefined;
 };
@@ -41,6 +43,10 @@ export const EdgeInferenceModelPricingHistory$inboundSchema: z.ZodType<
   z.object({
     modelId: z.string().optional(),
     providerId: z.string().optional(),
+    retired: z.boolean().optional(),
+    retiredAt: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
     windows: z.nullable(z.array(EdgeInferencePricingWindow$inboundSchema))
       .optional(),
   })

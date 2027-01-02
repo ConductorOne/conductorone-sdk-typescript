@@ -29,7 +29,8 @@ import { Result } from "../sdk/types/fp.js";
  *
  * @remarks
  * Replace the account merge rules for an application with the default rules: match on
- *  primary email, then any email, then username.
+ *  primary email, then any email, then username. An account merge preview made from the
+ *  previous rules that hasn't been confirmed is discarded.
  */
 export function appUserMergeRulesResetToDefaults(
   client: ConductoroneSDKTypescriptCore,

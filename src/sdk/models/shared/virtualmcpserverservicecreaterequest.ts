@@ -82,14 +82,6 @@ export type VirtualMCPServerServiceCreateRequest = {
    */
   requireDpop?: boolean | undefined;
   /**
-   * When true, ConductorOne does not automatically grant the new server's `use`
-   *
-   * @remarks
-   *  entitlement to the members of the mapped source's birthright access profile.
-   *  Valid only with mapped_source. Defaults to false.
-   */
-  skipAutomaticAccess?: boolean | undefined;
-  /**
    * Initial canonical lowercase route segment, unique for the tenant.
    */
   slug?: string | undefined;
@@ -112,7 +104,6 @@ export type VirtualMCPServerServiceCreateRequest$Outbound = {
   presentation?: VirtualMCPPresentation$Outbound | null | undefined;
   requireDeviceTrust?: boolean | undefined;
   requireDpop?: boolean | undefined;
-  skipAutomaticAccess?: boolean | undefined;
   slug?: string | undefined;
 };
 
@@ -132,7 +123,6 @@ export const VirtualMCPServerServiceCreateRequest$outboundSchema: z.ZodType<
     presentation: z.nullable(VirtualMCPPresentation$outboundSchema).optional(),
     requireDeviceTrust: z.boolean().optional(),
     requireDpop: z.boolean().optional(),
-    skipAutomaticAccess: z.boolean().optional(),
     slug: z.string().optional(),
   })
 );

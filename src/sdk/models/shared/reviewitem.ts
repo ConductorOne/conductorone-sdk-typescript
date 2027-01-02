@@ -4,6 +4,8 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Access, Access$inboundSchema } from "./access.js";
@@ -22,6 +24,19 @@ import {
 } from "./submitteddecision.js";
 
 /**
+ * Whether a revoke decision on this item creates a revocation request, so the decision can be described accurately before and after it is submitted.
+ */
+export const RevokeRemediation = {
+  RevokeRemediationUnspecified: "REVOKE_REMEDIATION_UNSPECIFIED",
+  RevokeRemediationCreatesRequest: "REVOKE_REMEDIATION_CREATES_REQUEST",
+  RevokeRemediationNone: "REVOKE_REMEDIATION_NONE",
+} as const;
+/**
+ * Whether a revoke decision on this item creates a revocation request, so the decision can be described accurately before and after it is submitted.
+ */
+export type RevokeRemediation = OpenEnum<typeof RevokeRemediation>;
+
+/**
  * An access grant under review.
  */
 export type ReviewItem = {
@@ -36,10 +51,27 @@ export type ReviewItem = {
    */
   id?: string | undefined;
   lastUsed?: ReviewLastUsed | null | undefined;
+  /**
+   * The task number shown in C1, such as the number in the task's page. Use it to match the review item to its counterpart in C1.
+   */
+  numericId?: number | undefined;
+  /**
+   * Whether a revoke decision on this item creates a revocation request, so the decision can be described accurately before and after it is submitted.
+   */
+  revokeRemediation?: RevokeRemediation | undefined;
   saved?: SavedDecision | null | undefined;
   subject?: ServiceNowReviewSubject | null | undefined;
   submitted?: SubmittedDecision | null | undefined;
 };
+
+/** @internal */
+export const RevokeRemediation$inboundSchema: z.ZodType<
+  RevokeRemediation,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(RevokeRemediation)
+);
 
 /** @internal */
 export const ReviewItem$inboundSchema: z.ZodType<
@@ -55,6 +87,8 @@ export const ReviewItem$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     lastUsed: z.nullable(ReviewLastUsed$inboundSchema).optional(),
+    numericId: z.string().transform(v => parseInt(v, 10)).optional(),
+    revokeRemediation: RevokeRemediation$inboundSchema.optional(),
     saved: z.nullable(SavedDecision$inboundSchema).optional(),
     subject: z.nullable(ServiceNowReviewSubject$inboundSchema).optional(),
     submitted: z.nullable(SubmittedDecision$inboundSchema).optional(),
