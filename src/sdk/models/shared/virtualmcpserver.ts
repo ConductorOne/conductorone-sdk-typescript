@@ -51,6 +51,10 @@ export type VirtualMCPServerState = OpenEnum<typeof VirtualMCPServerState>;
  */
 export type VirtualMCPServer = {
   /**
+   * Access profile that grants use of this server.
+   */
+  accessProfileId?: string | undefined;
+  /**
    * Permit owner-scoped personal MCP sources on supported compositions.
    */
   allowPersonalSources?: boolean | undefined;
@@ -78,14 +82,6 @@ export type VirtualMCPServer = {
    */
   requireDpop?: boolean | undefined;
   /**
-   * When true, ConductorOne does not automatically grant this server's `use`
-   *
-   * @remarks
-   *  entitlement to the members of the mapped source's birthright access profile.
-   *  Set at create time only.
-   */
-  skipAutomaticAccess?: boolean | undefined;
-  /**
    * Current canonical lowercase route segment, unique for the tenant. Renaming
    *
    * @remarks
@@ -97,13 +93,6 @@ export type VirtualMCPServer = {
    */
   state?: VirtualMCPServerState | undefined;
   updatedAt?: Date | null | undefined;
-  /**
-   * Identifier of the governed `use` entitlement for this server. This is the
-   *
-   * @remarks
-   *  same immutable identifier as id and is returned for access-profile setup.
-   */
-  useEntitlementId?: string | undefined;
 };
 
 /** @internal */
@@ -130,6 +119,7 @@ export const VirtualMCPServer$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    accessProfileId: z.string().optional(),
     allowPersonalSources: z.boolean().optional(),
     assignedTools: z.nullable(VirtualMCPAssignedTools$inboundSchema).optional(),
     createdAt: z.nullable(
@@ -141,17 +131,16 @@ export const VirtualMCPServer$inboundSchema: z.ZodType<
     presentation: z.nullable(VirtualMCPPresentation$inboundSchema).optional(),
     requireDeviceTrust: z.boolean().optional(),
     requireDpop: z.boolean().optional(),
-    skipAutomaticAccess: z.boolean().optional(),
     slug: z.string().optional(),
     state: VirtualMCPServerState$inboundSchema.optional(),
     updatedAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
-    useEntitlementId: z.string().optional(),
   })
 );
 /** @internal */
 export type VirtualMCPServer$Outbound = {
+  accessProfileId?: string | undefined;
   allowPersonalSources?: boolean | undefined;
   assignedTools?: VirtualMCPAssignedTools$Outbound | null | undefined;
   createdAt?: string | null | undefined;
@@ -161,11 +150,9 @@ export type VirtualMCPServer$Outbound = {
   presentation?: VirtualMCPPresentation$Outbound | null | undefined;
   requireDeviceTrust?: boolean | undefined;
   requireDpop?: boolean | undefined;
-  skipAutomaticAccess?: boolean | undefined;
   slug?: string | undefined;
   state?: string | undefined;
   updatedAt?: string | null | undefined;
-  useEntitlementId?: string | undefined;
 };
 
 /** @internal */
@@ -175,6 +162,7 @@ export const VirtualMCPServer$outboundSchema: z.ZodType<
   VirtualMCPServer
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    accessProfileId: z.string().optional(),
     allowPersonalSources: z.boolean().optional(),
     assignedTools: z.nullable(VirtualMCPAssignedTools$outboundSchema)
       .optional(),
@@ -185,11 +173,9 @@ export const VirtualMCPServer$outboundSchema: z.ZodType<
     presentation: z.nullable(VirtualMCPPresentation$outboundSchema).optional(),
     requireDeviceTrust: z.boolean().optional(),
     requireDpop: z.boolean().optional(),
-    skipAutomaticAccess: z.boolean().optional(),
     slug: z.string().optional(),
     state: VirtualMCPServerState$outboundSchema.optional(),
     updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-    useEntitlementId: z.string().optional(),
   })
 );
 

@@ -12,12 +12,19 @@ import {
   AppEntitlementReference$Outbound,
   AppEntitlementReference$outboundSchema,
 } from "./appentitlementreference.js";
+import {
+  DecisionFormSubmission,
+  DecisionFormSubmission$inboundSchema,
+  DecisionFormSubmission$Outbound,
+  DecisionFormSubmission$outboundSchema,
+} from "./decisionformsubmission.js";
 
 /**
  * The approved action indicates that the approvalinstance had an outcome of approved.
  */
 export type ApprovedAction = {
   approvedAt?: Date | null | undefined;
+  decisionForm?: DecisionFormSubmission | null | undefined;
   /**
    * The entitlements that were approved. This will only ever be a list of one entitlement.
    */
@@ -42,6 +49,7 @@ export const ApprovedAction$inboundSchema: z.ZodType<
     approvedAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
+    decisionForm: z.nullable(DecisionFormSubmission$inboundSchema).optional(),
     entitlements: z.nullable(z.array(AppEntitlementReference$inboundSchema))
       .optional(),
     stepUpTransactionId: z.string().optional(),
@@ -51,6 +59,7 @@ export const ApprovedAction$inboundSchema: z.ZodType<
 /** @internal */
 export type ApprovedAction$Outbound = {
   approvedAt?: string | null | undefined;
+  decisionForm?: DecisionFormSubmission$Outbound | null | undefined;
   entitlements?: Array<AppEntitlementReference$Outbound> | null | undefined;
   stepUpTransactionId?: string | undefined;
   userId?: string | undefined;
@@ -64,6 +73,7 @@ export const ApprovedAction$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     approvedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    decisionForm: z.nullable(DecisionFormSubmission$outboundSchema).optional(),
     entitlements: z.nullable(z.array(AppEntitlementReference$outboundSchema))
       .optional(),
     stepUpTransactionId: z.string().optional(),

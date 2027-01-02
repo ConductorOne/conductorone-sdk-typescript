@@ -1,6 +1,6 @@
 # Bucket
 
-The bucket field.
+Bucket width for the usage-over-time table. Unspecified uses hourly buckets.
 
 ## Example Usage
 

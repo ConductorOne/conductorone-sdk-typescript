@@ -33,6 +33,12 @@ import {
   GatedToolCallTarget$outboundSchema,
 } from "./gatedtoolcalltarget.js";
 import {
+  GroupUpdateTarget,
+  GroupUpdateTarget$inboundSchema,
+  GroupUpdateTarget$Outbound,
+  GroupUpdateTarget$outboundSchema,
+} from "./groupupdatetarget.js";
+import {
   ScopeRole,
   ScopeRole$inboundSchema,
   ScopeRole$Outbound,
@@ -81,6 +87,7 @@ export const TaskTypeActionType = {
   TypeManual: "TYPE_MANUAL",
   TypeCredentialIssue: "TYPE_CREDENTIAL_ISSUE",
   TypeSpendRemedy: "TYPE_SPEND_REMEDY",
+  TypeGroupUpdate: "TYPE_GROUP_UPDATE",
 } as const;
 /**
  * Flavor of action the ticket represents — mirrors the snapshot's
@@ -101,6 +108,7 @@ export type TaskTypeActionType = OpenEnum<typeof TaskTypeActionType>;
  *   - finding
  *   - credentialIssue
  *   - accessProfileComponent
+ *   - groupUpdate
  */
 export type TaskTypeAction = {
   accessProfileComponent?: AccessProfileComponentTarget | null | undefined;
@@ -147,6 +155,14 @@ export type TaskTypeAction = {
   displayName?: string | undefined;
   finding?: FindingTarget | null | undefined;
   formValues?: { [k: string]: any } | null | undefined;
+  groupUpdate?: GroupUpdateTarget | null | undefined;
+  /**
+   * Some memberships returned by the connected app were not added in ConductorOne when
+   *
+   * @remarks
+   *  the resource was set up. They appear after the next connector sync.
+   */
+  membershipsDeferredToSync?: boolean | undefined;
   /**
    * The outcome field.
    */
@@ -156,6 +172,14 @@ export type TaskTypeAction = {
    * The resource was created, but some requested effects remain unconfirmed.
    */
   partialResult?: boolean | undefined;
+  /**
+   * The resource was created in the connected app, but ConductorOne has not finished
+   *
+   * @remarks
+   *  setting it up. While the task is running, setup is being retried. On a finished
+   *  task, the resource and its entitlements appear after the next connector sync.
+   */
+  resourceMaterializationPending?: boolean | undefined;
   scopeRole?: ScopeRole | null | undefined;
   source?: TaskActionSource | null | undefined;
   toolCall?: GatedToolCallTarget | null | undefined;
@@ -225,11 +249,14 @@ export const TaskTypeAction$inboundSchema: z.ZodType<
     displayName: z.string().optional(),
     finding: z.nullable(FindingTarget$inboundSchema).optional(),
     formValues: z.nullable(z.record(z.any())).optional(),
+    groupUpdate: z.nullable(GroupUpdateTarget$inboundSchema).optional(),
+    membershipsDeferredToSync: z.boolean().optional(),
     outcome: TaskTypeActionOutcome$inboundSchema.optional(),
     outcomeTime: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
     partialResult: z.boolean().optional(),
+    resourceMaterializationPending: z.boolean().optional(),
     scopeRole: z.nullable(ScopeRole$inboundSchema).optional(),
     source: z.nullable(TaskActionSource$inboundSchema).optional(),
     toolCall: z.nullable(GatedToolCallTarget$inboundSchema).optional(),
@@ -252,9 +279,12 @@ export type TaskTypeAction$Outbound = {
   displayName?: string | undefined;
   finding?: FindingTarget$Outbound | null | undefined;
   formValues?: { [k: string]: any } | null | undefined;
+  groupUpdate?: GroupUpdateTarget$Outbound | null | undefined;
+  membershipsDeferredToSync?: boolean | undefined;
   outcome?: string | undefined;
   outcomeTime?: string | null | undefined;
   partialResult?: boolean | undefined;
+  resourceMaterializationPending?: boolean | undefined;
   scopeRole?: ScopeRole$Outbound | null | undefined;
   source?: TaskActionSource$Outbound | null | undefined;
   toolCall?: GatedToolCallTarget$Outbound | null | undefined;
@@ -282,10 +312,13 @@ export const TaskTypeAction$outboundSchema: z.ZodType<
     displayName: z.string().optional(),
     finding: z.nullable(FindingTarget$outboundSchema).optional(),
     formValues: z.nullable(z.record(z.any())).optional(),
+    groupUpdate: z.nullable(GroupUpdateTarget$outboundSchema).optional(),
+    membershipsDeferredToSync: z.boolean().optional(),
     outcome: TaskTypeActionOutcome$outboundSchema.optional(),
     outcomeTime: z.nullable(z.date().transform(v => v.toISOString()))
       .optional(),
     partialResult: z.boolean().optional(),
+    resourceMaterializationPending: z.boolean().optional(),
     scopeRole: z.nullable(ScopeRole$outboundSchema).optional(),
     source: z.nullable(TaskActionSource$outboundSchema).optional(),
     toolCall: z.nullable(GatedToolCallTarget$outboundSchema).optional(),

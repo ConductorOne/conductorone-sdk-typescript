@@ -21,6 +21,12 @@ import {
   EdgeInferenceCredentialFailurePolicy$outboundSchema,
 } from "./edgeinferencecredentialfailurepolicy.js";
 import {
+  EdgeInferenceOidcWorkloadIdentity,
+  EdgeInferenceOidcWorkloadIdentity$inboundSchema,
+  EdgeInferenceOidcWorkloadIdentity$Outbound,
+  EdgeInferenceOidcWorkloadIdentity$outboundSchema,
+} from "./edgeinferenceoidcworkloadidentity.js";
+import {
   EdgeInferenceTokenRates,
   EdgeInferenceTokenRates$inboundSchema,
   EdgeInferenceTokenRates$Outbound,
@@ -43,6 +49,8 @@ export const CredentialSource = {
     "EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT",
   EdgeInferenceCredentialSourceAwsWorkloadIdentity:
     "EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY",
+  EdgeInferenceCredentialSourceOidcWorkloadIdentity:
+    "EDGE_INFERENCE_CREDENTIAL_SOURCE_OIDC_WORKLOAD_IDENTITY",
 } as const;
 /**
  * The credentialSource field.
@@ -109,6 +117,7 @@ export type EdgeInferenceTarget = {
    * The modelIdGrammar field.
    */
   modelIdGrammar?: string | undefined;
+  oidcWorkloadIdentity?: EdgeInferenceOidcWorkloadIdentity | null | undefined;
   /**
    * Empty only when catalog_entry_id and catalog_variant_id expand it; the expanded target is validated in full.
    */
@@ -193,6 +202,9 @@ export const EdgeInferenceTarget$inboundSchema: z.ZodType<
     expectedSecretVersion: z.string().optional(),
     maxOutputTokens: z.number().int().optional(),
     modelIdGrammar: z.string().optional(),
+    oidcWorkloadIdentity: z.nullable(
+      EdgeInferenceOidcWorkloadIdentity$inboundSchema,
+    ).optional(),
     providerProfile: z.string().optional(),
     reasoningEffort: z.string().optional(),
     region: z.string().optional(),
@@ -225,6 +237,10 @@ export type EdgeInferenceTarget$Outbound = {
   expectedSecretVersion?: string | undefined;
   maxOutputTokens?: number | undefined;
   modelIdGrammar?: string | undefined;
+  oidcWorkloadIdentity?:
+    | EdgeInferenceOidcWorkloadIdentity$Outbound
+    | null
+    | undefined;
   providerProfile?: string | undefined;
   reasoningEffort?: string | undefined;
   region?: string | undefined;
@@ -261,6 +277,9 @@ export const EdgeInferenceTarget$outboundSchema: z.ZodType<
     expectedSecretVersion: z.string().optional(),
     maxOutputTokens: z.number().int().optional(),
     modelIdGrammar: z.string().optional(),
+    oidcWorkloadIdentity: z.nullable(
+      EdgeInferenceOidcWorkloadIdentity$outboundSchema,
+    ).optional(),
     providerProfile: z.string().optional(),
     reasoningEffort: z.string().optional(),
     region: z.string().optional(),

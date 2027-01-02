@@ -1,7 +1,6 @@
 # EdgeServiceListInferencePricingHistoryResponse
 
-EdgeServiceListInferencePricingHistoryResponse returns the synced pricing
- history for the Edge's configured inference models.
+EdgeServiceListInferencePricingHistoryResponse returns pricing history for current and retired inference models.
 
 ## Example Usage
 
@@ -15,4 +14,4 @@ let value: EdgeServiceListInferencePricingHistoryResponse = {};
 
 | Field                                                                                                       | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `models`                                                                                                    | [shared.EdgeInferenceModelPricingHistory](../../../sdk/models/shared/edgeinferencemodelpricinghistory.md)[] | :heavy_minus_sign:                                                                                          | Pricing history entries for models configured on this Edge that have synced windows.                        |
+| `models`                                                                                                    | [shared.EdgeInferenceModelPricingHistory](../../../sdk/models/shared/edgeinferencemodelpricinghistory.md)[] | :heavy_minus_sign:                                                                                          | Inference models on this Edge with pricing history.                                                         |

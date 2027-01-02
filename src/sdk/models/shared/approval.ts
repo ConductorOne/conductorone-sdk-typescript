@@ -114,9 +114,17 @@ export type Approval = {
   allowedReassignees?: Array<string> | null | undefined;
   appOwners?: AppOwnerApproval | null | undefined;
   /**
+   * The ID of the form schema the approver fills in when approving. Used only when require_approval_reason is true.
+   */
+  approvalFormSchemaId?: string | undefined;
+  /**
    * A field indicating whether this step is assigned.
    */
   assigned?: boolean | undefined;
+  /**
+   * The ID of the form schema the approver fills in when denying. Used only when require_denial_reason is true.
+   */
+  denialFormSchemaId?: string | undefined;
   entitlementOwners?: EntitlementOwnerApproval | null | undefined;
   escalation?: Escalation | null | undefined;
   /**
@@ -165,7 +173,9 @@ export const Approval$inboundSchema: z.ZodType<
     allowReassignment: z.boolean().optional(),
     allowedReassignees: z.nullable(z.array(z.string())).optional(),
     appOwners: z.nullable(AppOwnerApproval$inboundSchema).optional(),
+    approvalFormSchemaId: z.string().optional(),
     assigned: z.boolean().optional(),
+    denialFormSchemaId: z.string().optional(),
     entitlementOwners: z.nullable(EntitlementOwnerApproval$inboundSchema)
       .optional(),
     escalation: z.nullable(Escalation$inboundSchema).optional(),
@@ -191,7 +201,9 @@ export type Approval$Outbound = {
   allowReassignment?: boolean | undefined;
   allowedReassignees?: Array<string> | null | undefined;
   appOwners?: AppOwnerApproval$Outbound | null | undefined;
+  approvalFormSchemaId?: string | undefined;
   assigned?: boolean | undefined;
+  denialFormSchemaId?: string | undefined;
   entitlementOwners?: EntitlementOwnerApproval$Outbound | null | undefined;
   escalation?: Escalation$Outbound | null | undefined;
   escalationEnabled?: boolean | undefined;
@@ -222,7 +234,9 @@ export const Approval$outboundSchema: z.ZodType<
     allowReassignment: z.boolean().optional(),
     allowedReassignees: z.nullable(z.array(z.string())).optional(),
     appOwners: z.nullable(AppOwnerApproval$outboundSchema).optional(),
+    approvalFormSchemaId: z.string().optional(),
     assigned: z.boolean().optional(),
+    denialFormSchemaId: z.string().optional(),
     entitlementOwners: z.nullable(EntitlementOwnerApproval$outboundSchema)
       .optional(),
     escalation: z.nullable(Escalation$outboundSchema).optional(),

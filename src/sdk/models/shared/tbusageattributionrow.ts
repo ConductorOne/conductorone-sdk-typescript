@@ -64,7 +64,7 @@ export type TBUsageAttributionRow = {
    * Judge (call_role auxiliary) provider attempts that reached a provider on
    *
    * @remarks
-   *  behalf of this group's requests. Only set for the USER and ROUTE
+   *  behalf of this group's requests. Only set for the USER, ROUTE and EDGE
    *  dimensions. Judge usage is extra usage on top of the answer: it is never
    *  included in input_tokens, output_tokens or cost_nano_usd above.
    */

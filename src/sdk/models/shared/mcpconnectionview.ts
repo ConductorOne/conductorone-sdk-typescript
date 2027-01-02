@@ -8,6 +8,10 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  MCPServerUserHeader,
+  MCPServerUserHeader$inboundSchema,
+} from "./mcpserveruserheader.js";
 
 /**
  * Auth method on the connector. Drives the FE connect-flow choice:
@@ -109,6 +113,13 @@ export type MCPConnectionView = {
    * Server type (hosted or external).
    */
   serverType?: MCPConnectionViewServerType | undefined;
+  /**
+   * For custom-header servers, the headers the calling user supplies values
+   *
+   * @remarks
+   *  for when connecting. Empty for other auth methods.
+   */
+  userHeaders?: Array<MCPServerUserHeader> | null | undefined;
 };
 
 /** @internal */
@@ -148,6 +159,8 @@ export const MCPConnectionView$inboundSchema: z.ZodType<
     description: z.string().optional(),
     displayName: z.string().optional(),
     serverType: MCPConnectionViewServerType$inboundSchema.optional(),
+    userHeaders: z.nullable(z.array(MCPServerUserHeader$inboundSchema))
+      .optional(),
   })
 );
 

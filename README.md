@@ -709,6 +709,8 @@ run();
 * [create](docs/sdks/edge/README.md#create) - Create
 * [refreshInferenceModelDiscovery](docs/sdks/edge/README.md#refreshinferencemodeldiscovery) - Refresh Inference Model Discovery
 * [listInferencePricingHistory](docs/sdks/edge/README.md#listinferencepricinghistory) - List Inference Pricing History
+* [refreshInferencePricing](docs/sdks/edge/README.md#refreshinferencepricing) - Refresh Inference Pricing
+* [resetInferenceModelPricing](docs/sdks/edge/README.md#resetinferencemodelpricing) - Reset Inference Model Pricing
 * [delete](docs/sdks/edge/README.md#delete) - Delete
 * [get](docs/sdks/edge/README.md#get) - Get
 * [update](docs/sdks/edge/README.md#update) - Update
@@ -741,6 +743,7 @@ run();
 * [listInferenceCatalog](docs/sdks/edge/README.md#listinferencecatalog) - List Inference Catalog
 * [getInferenceUsageSummaryRollup](docs/sdks/edge/README.md#getinferenceusagesummaryrollup) - Get Inference Usage Summary Rollup
 * [getInferenceUsageAttributionRollup](docs/sdks/edge/README.md#getinferenceusageattributionrollup) - Get Inference Usage Attribution Rollup
+* [exportInferenceUsageRollup](docs/sdks/edge/README.md#exportinferenceusagerollup) - Export Inference Usage Rollup
 * [listEdgesRollup](docs/sdks/edge/README.md#listedgesrollup) - List Edges Rollup
 * [getMyInferenceUsage](docs/sdks/edge/README.md#getmyinferenceusage) - Get My Inference Usage
 * [listUnattributedInferenceTrafficEvents](docs/sdks/edge/README.md#listunattributedinferencetrafficevents) - List Unattributed Inference Traffic Events
@@ -2000,6 +2003,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`edgeCheckVaultAccess`](docs/sdks/edge/README.md#checkvaultaccess) - Check Vault Access
 - [`edgeCreate`](docs/sdks/edge/README.md#create) - Create
 - [`edgeDelete`](docs/sdks/edge/README.md#delete) - Delete
+- [`edgeExportInferenceUsageRollup`](docs/sdks/edge/README.md#exportinferenceusagerollup) - Export Inference Usage Rollup
 - [`edgeGet`](docs/sdks/edge/README.md#get) - Get
 - [`edgeGetAuditInclusionProof`](docs/sdks/edge/README.md#getauditinclusionproof) - Get Audit Inclusion Proof
 - [`edgeGetEgressTrafficEvent`](docs/sdks/edge/README.md#getegresstrafficevent) - Get Egress Traffic Event
@@ -2041,6 +2045,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`edgePreviewEgressHostDecision`](docs/sdks/edge/README.md#previewegresshostdecision) - Preview Egress Host Decision
 - [`edgePreviewEgressRulesUpdate`](docs/sdks/edge/README.md#previewegressrulesupdate) - Preview Egress Rules Update
 - [`edgeRefreshInferenceModelDiscovery`](docs/sdks/edge/README.md#refreshinferencemodeldiscovery) - Refresh Inference Model Discovery
+- [`edgeRefreshInferencePricing`](docs/sdks/edge/README.md#refreshinferencepricing) - Refresh Inference Pricing
+- [`edgeResetInferenceModelPricing`](docs/sdks/edge/README.md#resetinferencemodelpricing) - Reset Inference Model Pricing
 - [`edgeUpdate`](docs/sdks/edge/README.md#update) - Update
 - [`emailCapabilitiesGet`](docs/sdks/emailcapabilities/README.md#get) - Get
 - [`experienceAddRequestComment`](docs/sdks/experience/README.md#addrequestcomment) - Add Request Comment

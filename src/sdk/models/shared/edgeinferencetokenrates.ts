@@ -12,6 +12,13 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  */
 export type EdgeInferenceTokenRates = {
   /**
+   * Apply the override to all historical usage, replacing previous override windows.
+   *
+   * @remarks
+   *  Cannot be combined with effective_from.
+   */
+  applyToAllTime?: boolean | null | undefined;
+  /**
    * Rate for prompt-cache writes. Omit to use the input rate.
    */
   cacheWriteUsd?: number | null | undefined;
@@ -19,6 +26,7 @@ export type EdgeInferenceTokenRates = {
    * Rate for cached input. Omit to use the input rate.
    */
   cachedInputUsd?: number | null | undefined;
+  effectiveFrom?: Date | null | undefined;
   /**
    * Rate for uncached input.
    */
@@ -36,16 +44,22 @@ export const EdgeInferenceTokenRates$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    applyToAllTime: z.nullable(z.boolean()).optional(),
     cacheWriteUsd: z.nullable(z.number()).optional(),
     cachedInputUsd: z.nullable(z.number()).optional(),
+    effectiveFrom: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
     inputUsd: z.number().optional(),
     outputUsd: z.number().optional(),
   })
 );
 /** @internal */
 export type EdgeInferenceTokenRates$Outbound = {
+  applyToAllTime?: boolean | null | undefined;
   cacheWriteUsd?: number | null | undefined;
   cachedInputUsd?: number | null | undefined;
+  effectiveFrom?: string | null | undefined;
   inputUsd?: number | undefined;
   outputUsd?: number | undefined;
 };
@@ -57,8 +71,11 @@ export const EdgeInferenceTokenRates$outboundSchema: z.ZodType<
   EdgeInferenceTokenRates
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    applyToAllTime: z.nullable(z.boolean()).optional(),
     cacheWriteUsd: z.nullable(z.number()).optional(),
     cachedInputUsd: z.nullable(z.number()).optional(),
+    effectiveFrom: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
     inputUsd: z.number().optional(),
     outputUsd: z.number().optional(),
   })

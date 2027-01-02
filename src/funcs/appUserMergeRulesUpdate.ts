@@ -30,6 +30,7 @@ import { Result } from "../sdk/types/fp.js";
  * @remarks
  * Replace the account merge rules for an application. The request must carry the
  *  rule set version it was based on; if the rules changed since then, the update is rejected.
+ *  An account merge preview made from the previous rules that hasn't been confirmed is discarded.
  */
 export function appUserMergeRulesUpdate(
   client: ConductoroneSDKTypescriptCore,
